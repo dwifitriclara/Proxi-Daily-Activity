@@ -953,7 +953,7 @@
           <div class="form-group">
             <label for="wa-template-select">1. Pilih Template Broadcast</label>
             <select id="wa-template-select">
-              <option value="pra_isolir">Tgl 5–8: Pra-Isolir (PROXINET KARIMUN)</option>
+              <option value="pra_isolir">Tgl 1–8: Pra-Isolir (PROXINET KARIMUN)</option>
               <option value="suspend">Tgl 13–15: Terisolir / Suspend (WIFI PROXINET)</option>
               <option value="pra_dc">Tgl 25–27: Pra-DC Singkat (Nunggak 2 Bulan)</option>
             </select>
@@ -961,6 +961,23 @@
           <div class="form-group">
             <label for="wa-excel-file">2. Upload File Excel ERPRO (.xlsx / .csv)</label>
             <input type="file" id="wa-excel-file" accept=".xlsx,.xls,.csv" />
+          </div>
+        </div>
+
+        <!-- Collapsible Direct Template Editor -->
+        <div style="margin-bottom:12px;">
+          <button type="button" class="btn btn-soft btn-sm" id="toggle-edit-template-btn">
+            ✏️ Edit Template Pesan WA (Ubah Tanggal / Kata-kata)
+          </button>
+          <div id="wa-template-editor-box" class="hidden" style="background:var(--bg-cream); padding:13px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-top:8px;">
+            <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">
+              Gunakan variabel <strong>{NAMA}</strong>, <strong>{ID}</strong>, dan <strong>{TAGIHAN}</strong> agar otomatis terisi per pelanggan.
+            </div>
+            <textarea id="wa-template-textarea" style="min-height:135px; background:var(--bg-white);"></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-primary btn-sm" id="save-wa-template-btn">💾 Simpan Template</button>
+              <button type="button" class="btn btn-outline btn-sm" id="reset-wa-template-btn">↺ Reset Default</button>
+            </div>
           </div>
         </div>
 
@@ -1382,6 +1399,7 @@
         },
         wa: {
           template: 'pra_isolir',
+          customTemplates: {},
           filter: 'all',
           search: '',
           sentDate: getTodayISO(),
@@ -1769,6 +1787,55 @@ Update Tanggal ${day} ${monthUpper} ${year}
       // =====================================================================
       // 3. TAB 2: WA BROADCAST
       // =====================================================================
+      const DEFAULT_WA_TEMPLATES = {
+        pra_isolir: `Halo Pak/Ibu *{NAMA}*, pengingat tagihan dari *PROXINET KARIMUN*
+
+- ID Pelanggan: *{ID}*
+- Total Tagihan: *{TAGIHAN}*
+
+Mohon melakukan pembayaran pada masa tenggang *tgl 1-8* agar layanan internet tetap aktif dan tidak terisolir otomatis oleh sistem.
+Pembayaran dapat dilakukan tunai di kantor atau melalui *Aplikasi PROXINET*.
+
+Terima kasih atas kepercayaan Anda!`,
+        suspend: `Halo Pak/Ibu *{NAMA}*, pemberitahuan dari *WIFI PROXINET*
+
+Layanan internet Bapak/Ibu terputus sementara karena tagihan bulan ini belum dibayarkan (jatuh tempo tgl 10). Tidak ada denda keterlambatan ya Kak.
+
+- ID Pelanggan: *{ID}*
+- Total Tagihan: *{TAGIHAN}*
+
+*Kira-kira kapan estimasi Kakak akan melakukan pembayaran?*
+Biar nanti begitu Kakak transfer, internetnya bisa langsung kami nyalakan/aktifkan kembali.
+
+Terima kasih atas kerjasamanya!`,
+        pra_dc: `Halo Pak/Ibu *{NAMA}* (ID: *{ID}*), info dari *WIFI PROXINET*
+
+Karena belum bayar 2 bulan, internet Anda yang sedang mati ini *akan diputus total di akhir bulan ini* kalau belum dibayar.
+
+- Yang harus dibayar: *{TAGIHAN}*
+
+Kalau sudah bayar, kirim foto bukti bayarnya ke WA ini ya. Terima kasih!`
+      };
+
+      function getActiveWaTemplateRaw(tplKey) {
+        const key = tplKey || state.wa.template || 'pra_isolir';
+        const custom = state.wa.customTemplates && state.wa.customTemplates[key];
+        return typeof custom === 'string' && custom.trim().length > 0
+          ? custom
+          : DEFAULT_WA_TEMPLATES[key] || DEFAULT_WA_TEMPLATES.pra_isolir;
+      }
+
+      function sanitizeAsciiForWaUrl(text) {
+        return String(text || '')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, '')
+          .replace(/ +/g, ' ')
+          .replace(/ \n/g, '\n')
+          .trim();
+      }
+
       function normalizePhoneID(raw) {
         let digits = String(raw || '').replace(/\D/g, '');
         if (!digits) return '';
@@ -1778,42 +1845,12 @@ Update Tanggal ${day} ${monthUpper} ${year}
       }
 
       function buildBroadcastMessage(cust) {
-        const billFormatted = (Number(cust.bill) || 0).toLocaleString('id-ID');
-        const tpl = state.wa.template;
-
-        if (tpl === 'suspend') {
-          return `Halo Pak/Ibu *${cust.name}*, pemberitahuan dari *WIFI PROXINET* ⚡
-
-Layanan internet Bapak/Ibu terputus sementara karena tagihan bulan ini belum dibayarkan (jatuh tempo tgl 10). Tidak ada denda keterlambatan ya Kak.
-
-▪ ID Pelanggan: *${cust.id}*
-▪ Total Tagihan: *Rp ${billFormatted}*
-
-*Kira-kira kapan estimasi Kakak akan melakukan pembayaran?*
-Biar nanti begitu Kakak transfer, internetnya bisa langsung kami nyalakan/aktifkan kembali.
-
-Terima kasih atas kerjasamanya! ✅`;
-        }
-
-        if (tpl === 'pra_dc') {
-          return `Halo Pak/Ibu *${cust.name}* (ID: *${cust.id}*), info dari *WIFI PROXINET* ⚡
-
-Karena belum bayar 2 bulan, internet Anda yang sedang mati ini *akan diputus total di akhir bulan ini* kalau belum dibayar.
-
-▪ Yang harus dibayar: *Rp ${billFormatted}*
-
-Kalau sudah bayar, kirim foto bukti bayarnya ke WA ini ya. Terima kasih! ✅`;
-        }
-
-        return `Halo Pak/Ibu *${cust.name}*, pengingat tagihan dari *PROXINET KARIMUN* ✨
-
-▪ ID Pelanggan: *${cust.id}*
-▪ Total Tagihan: *Rp ${billFormatted}*
-
-Mohon melakukan pembayaran pada masa tenggang *tgl 1–10* agar layanan internet tetap aktif dan tidak terisolir otomatis oleh sistem.
-Pembayaran dapat dilakukan tunai di kantor atau melalui *Aplikasi PROXINET*.
-
-Terima kasih atas kepercayaan Anda! ✅`;
+        const billFormatted = `Rp ${(Number(cust.bill) || 0).toLocaleString('id-ID')}`;
+        const rawTpl = getActiveWaTemplateRaw(state.wa.template);
+        return rawTpl
+          .replace(/\{NAMA\}/gi, String(cust.name || '').trim())
+          .replace(/\{ID\}/gi, String(cust.id || '-').trim())
+          .replace(/\{TAGIHAN\}/gi, billFormatted);
       }
 
       function markBroadcastCustomerSent(idx) {
@@ -1835,6 +1872,7 @@ Terima kasih atas kepercayaan Anda! ✅`;
 
       function renderBroadcastTab() {
         document.getElementById('wa-template-select').value = state.wa.template;
+        document.getElementById('wa-template-textarea').value = getActiveWaTemplateRaw(state.wa.template);
         document.getElementById('wa-counter-badge').textContent = `Terkirim Hari Ini: ${state.wa.sentToday} / 50`;
 
         document.querySelectorAll('.wa-filter').forEach((btn) => {
@@ -1879,7 +1917,8 @@ Terima kasih atas kepercayaan Anda! ✅`;
           queueEl.innerHTML = filteredQueue
             .map((c) => {
               const msg = buildBroadcastMessage(c);
-              const waUrl = c.phone ? `https://wa.me/${c.phone}?text=${encodeURIComponent(msg)}` : '#';
+              const safeDirectMsg = sanitizeAsciiForWaUrl(msg);
+              const waUrl = c.phone ? `https://wa.me/${c.phone}?text=${encodeURIComponent(safeDirectMsg)}` : '#';
               return `
                 <div class="wa-row ${c.sent ? 'sent' : ''}">
                   <div>
@@ -2374,6 +2413,36 @@ ${bcaList.length ? bcaList.map((b) => `- ${b.person}: ${formatRupiah(b.amount)} 
           state.wa.template = e.target.value;
           saveState();
           renderBroadcastTab();
+        };
+
+        document.getElementById('toggle-edit-template-btn').onclick = () => {
+          const box = document.getElementById('wa-template-editor-box');
+          box.classList.toggle('hidden');
+          if (!box.classList.contains('hidden')) {
+            document.getElementById('wa-template-textarea').value = getActiveWaTemplateRaw(state.wa.template);
+          }
+        };
+
+        document.getElementById('save-wa-template-btn').onclick = () => {
+          const val = document.getElementById('wa-template-textarea').value.trim();
+          if (!val) {
+            showToast('Isi template tidak boleh kosong.');
+            return;
+          }
+          if (!state.wa.customTemplates) state.wa.customTemplates = {};
+          state.wa.customTemplates[state.wa.template] = val;
+          saveState();
+          renderBroadcastTab();
+          showToast('💾 Template pesan berhasil disimpan!');
+        };
+
+        document.getElementById('reset-wa-template-btn').onclick = () => {
+          if (state.wa.customTemplates) {
+            delete state.wa.customTemplates[state.wa.template];
+          }
+          saveState();
+          renderBroadcastTab();
+          showToast('↺ Template dikembalikan ke bawaan.');
         };
 
         document.querySelectorAll('.wa-filter').forEach((btn) => {
