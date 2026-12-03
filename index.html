@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     /* =====================================================================
        MINDFUL WHITE • CREAM • PINK DESIGN SYSTEM (SELF-CONTAINED CSS)
@@ -116,6 +117,42 @@
       flex-wrap: wrap;
     }
 
+    /* Google Drive Cloud Sync Bar */
+    .cloud-sync-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-cream);
+      border: 1px solid var(--border-warm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cloud-sync-bar.connected {
+      background: linear-gradient(90deg, #F3FBF6 0%, #FFF7FA 100%);
+      border-color: var(--green-border);
+    }
+
+    .cloud-status-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cloud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
     .phase-badge {
       display: inline-flex;
       align-items: center;
@@ -129,17 +166,54 @@
       font-weight: 700;
     }
 
-    /* Navigation Tabs */
+    /* Sticky Navigation Tabs */
     .tab-nav {
+      position: sticky;
+      top: 8px;
+      z-index: 45;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: var(--bg-white);
-      border: 1px solid var(--border-warm);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-pink);
       padding: 6px;
       border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
+      box-shadow: 0 6px 22px rgba(56, 38, 43, 0.08);
       margin-bottom: 16px;
+    }
+
+    /* Floating Scroll to Top Button */
+    .scroll-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 66px;
+      z-index: 90;
+      background: var(--bg-white);
+      color: var(--pink-urgent);
+      border: 1px solid var(--border-pink);
+      box-shadow: 0 6px 18px rgba(56, 38, 43, 0.14);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: all 0.2s ease;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--pink-blush);
     }
 
     .tab-btn {
@@ -803,8 +877,22 @@
           </div>
           <p class="brand-sub" id="today-date-label">Cabang Tanjung Balai Karimun</p>
         </div>
-        <div>
-          <button type="button" class="btn btn-soft btn-sm" id="open-backup-btn">💾 Backup &amp; Restore</button>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary btn-sm" id="google-login-btn">☁️ Login Gmail &amp; Auto-Backup</button>
+          <button type="button" class="btn btn-soft btn-sm" id="open-backup-btn">💾 Backup File</button>
+        </div>
+      </div>
+
+      <!-- Google Drive Cloud Sync Status Bar -->
+      <div class="cloud-sync-bar" id="cloud-sync-bar">
+        <div class="cloud-status-info">
+          <span id="cloud-status-pill" class="pill">☁️ Cloud Belum Terhubung</span>
+          <span id="cloud-user-label" style="color:var(--text-muted); font-weight:600;">Login Gmail untuk auto-backup otomatis ke Google Drive (aman saat mati lampu)</span>
+        </div>
+        <div class="cloud-actions hidden" id="cloud-connected-actions">
+          <button type="button" class="btn btn-outline btn-sm" id="cloud-sync-now-btn">🔄 Sync Sekarang</button>
+          <button type="button" class="btn btn-soft btn-sm" id="cloud-pull-now-btn">⬇️ Tarik dari Drive</button>
+          <button type="button" class="btn btn-outline btn-sm" id="google-logout-btn">Keluar</button>
         </div>
       </div>
 
@@ -1183,12 +1271,34 @@
     </div>
   </div>
 
+  <!-- FLOATING SCROLL TO TOP BUTTON -->
+  <button type="button" class="scroll-top-btn" id="scroll-top-btn" title="Kembali ke paling atas">⬆️ Ke Atas</button>
+
   <!-- TOAST -->
   <div class="toast" id="toast">Tersimpan</div>
 
   <script>
     (function () {
       'use strict';
+
+      // =====================================================================
+      // 0. GOOGLE DRIVE CLOUD AUTO-BACKUP CONFIG
+      // =====================================================================
+      const GOOGLE_CLIENT_ID = '919676223818-g6ffta61e5vmt85sni6p9kjf6ujf56sa.apps.googleusercontent.com';
+      const GOOGLE_DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email';
+      const DRIVE_BACKUP_FILENAME = 'PROXINET_Daily_Backup.json';
+      const DRIVE_SESSION_KEY = 'proxinet_gdrive_session_v1';
+
+      let gdrive = {
+        tokenClient: null,
+        accessToken: null,
+        expiresAt: 0,
+        email: '',
+        fileId: null,
+        isSyncing: false,
+        lastSyncTime: '',
+        syncTimer: null
+      };
 
       // =====================================================================
       // 1. STORAGE & AUTOMATIC MIGRATION (KEY: proxinet_daily_v1_data)
@@ -1387,6 +1497,7 @@
       let state = {
         phasePreview: 'auto',
         burnoutOnly: false,
+        updatedAt: Date.now(),
         tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
         taskHistory: [],
         psb: {
@@ -1529,12 +1640,307 @@
         saveState();
       }
 
-      function saveState() {
+      function saveState(skipCloudSync = false) {
         try {
+          state.updatedAt = Date.now();
           localStorage.setItem(MASTER_KEY, JSON.stringify(state));
         } catch (e) {
           console.warn('Save state warning:', e);
         }
+        if (!skipCloudSync) {
+          scheduleDriveAutoBackup();
+        }
+      }
+
+      // =====================================================================
+      // 1B. GOOGLE DRIVE AUTO-BACKUP & AUTO-RESTORE ENGINE
+      // =====================================================================
+      function updateCloudUI(statusType, customMsg) {
+        const bar = document.getElementById('cloud-sync-bar');
+        const pill = document.getElementById('cloud-status-pill');
+        const label = document.getElementById('cloud-user-label');
+        const loginBtn = document.getElementById('google-login-btn');
+        const connectedActions = document.getElementById('cloud-connected-actions');
+
+        const isSignedIn = Boolean(gdrive.accessToken && Date.now() < gdrive.expiresAt);
+
+        if (!isSignedIn) {
+          bar.classList.remove('connected');
+          loginBtn.classList.remove('hidden');
+          connectedActions.classList.add('hidden');
+          if (statusType === 'expired') {
+            pill.className = 'pill pill-amber';
+            pill.textContent = '⚠️ Sesi Gmail Berakhir';
+            label.textContent = customMsg || 'Klik "Login Gmail & Auto-Backup" untuk menyambungkan kembali.';
+          } else {
+            pill.className = 'pill';
+            pill.textContent = '☁️ Cloud Belum Terhubung';
+            label.textContent = customMsg || 'Login Gmail untuk auto-backup otomatis ke Google Drive (aman saat mati lampu)';
+          }
+          return;
+        }
+
+        bar.classList.add('connected');
+        loginBtn.classList.add('hidden');
+        connectedActions.classList.remove('hidden');
+
+        if (statusType === 'syncing') {
+          pill.className = 'pill pill-amber';
+          pill.textContent = '⏳ Menyimpan ke Drive...';
+        } else if (statusType === 'error') {
+          pill.className = 'pill pill-urgent';
+          pill.textContent = '⚠️ Gagal Sync Drive';
+        } else {
+          pill.className = 'pill pill-green';
+          pill.textContent = `☁️ Tersinkron ke Drive${gdrive.lastSyncTime ? ' • ' + gdrive.lastSyncTime : ''}`;
+        }
+
+        label.textContent = customMsg || (gdrive.email ? `Akun: ${gdrive.email} (${DRIVE_BACKUP_FILENAME})` : `Terhubung ke Google Drive`);
+      }
+
+      function saveDriveSession() {
+        try {
+          sessionStorage.setItem(
+            DRIVE_SESSION_KEY,
+            JSON.stringify({
+              accessToken: gdrive.accessToken,
+              expiresAt: gdrive.expiresAt,
+              email: gdrive.email,
+              fileId: gdrive.fileId,
+              lastSyncTime: gdrive.lastSyncTime
+            })
+          );
+        } catch (e) {
+          console.warn('Session save skipped:', e);
+        }
+      }
+
+      function restoreDriveSession() {
+        try {
+          const raw = sessionStorage.getItem(DRIVE_SESSION_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved && saved.accessToken && Date.now() < saved.expiresAt) {
+            gdrive.accessToken = saved.accessToken;
+            gdrive.expiresAt = saved.expiresAt;
+            gdrive.email = saved.email || '';
+            gdrive.fileId = saved.fileId || null;
+            gdrive.lastSyncTime = saved.lastSyncTime || '';
+            updateCloudUI('synced');
+          } else if (saved && saved.email) {
+            updateCloudUI('expired', `Sesi ${saved.email} habis — klik Login Gmail untuk lanjut auto-sync.`);
+          }
+        } catch (e) {
+          console.warn('Session restore skipped:', e);
+        }
+      }
+
+      function initGoogleAuth() {
+        if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+          setTimeout(initGoogleAuth, 600);
+          return;
+        }
+        gdrive.tokenClient = google.accounts.oauth2.initTokenClient({
+          client_id: GOOGLE_CLIENT_ID,
+          scope: GOOGLE_DRIVE_SCOPE,
+          callback: async (resp) => {
+            if (resp.error) {
+              showToast('Login Google dibatalkan atau gagal.');
+              updateCloudUI('error', `Error login: ${resp.error}`);
+              return;
+            }
+            gdrive.accessToken = resp.access_token;
+            gdrive.expiresAt = Date.now() + ((Number(resp.expires_in) || 3500) - 60) * 1000;
+            updateCloudUI('syncing', 'Menghubungkan ke Google Drive...');
+
+            await fetchGoogleUserEmail();
+            saveDriveSession();
+            await syncWithDriveOnLogin();
+          }
+        });
+      }
+
+      async function fetchGoogleUserEmail() {
+        if (!gdrive.accessToken) return;
+        try {
+          const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+            headers: { Authorization: `Bearer ${gdrive.accessToken}` }
+          });
+          if (res.ok) {
+            const profile = await res.json();
+            gdrive.email = profile.email || '';
+          }
+        } catch (e) {
+          console.warn('Userinfo fetch skipped:', e);
+        }
+      }
+
+      async function findDriveBackupFile() {
+        const q = encodeURIComponent(`name='${DRIVE_BACKUP_FILENAME}' and trashed=false`);
+        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc`;
+        const res = await fetch(url, {
+          headers: { Authorization: `Bearer ${gdrive.accessToken}` }
+        });
+        if (res.status === 401) {
+          gdrive.accessToken = null;
+          updateCloudUI('expired');
+          throw new Error('Token expired');
+        }
+        if (!res.ok) throw new Error('Gagal mencari file di Drive');
+        const data = await res.json();
+        return Array.isArray(data.files) && data.files.length > 0 ? data.files[0] : null;
+      }
+
+      async function downloadDriveBackupContent(fileId) {
+        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+          headers: { Authorization: `Bearer ${gdrive.accessToken}` }
+        });
+        if (!res.ok) throw new Error('Gagal mengunduh backup dari Drive');
+        return await res.json();
+      }
+
+      async function uploadDriveBackup(silent = true) {
+        if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) {
+          if (gdrive.email) updateCloudUI('expired');
+          return;
+        }
+        if (gdrive.isSyncing) return;
+        gdrive.isSyncing = true;
+        updateCloudUI('syncing');
+
+        try {
+          if (!gdrive.fileId) {
+            const existing = await findDriveBackupFile();
+            if (existing) gdrive.fileId = existing.id;
+          }
+
+          const payloadObj = {
+            app: 'PROXINET Daily',
+            exportedAt: new Date().toISOString(),
+            updatedAt: state.updatedAt || Date.now(),
+            state
+          };
+          const jsonStr = JSON.stringify(payloadObj, null, 2);
+
+          const metadata = {
+            name: DRIVE_BACKUP_FILENAME,
+            mimeType: 'application/json'
+          };
+          const boundary = '-------proxinet_drive_boundary_919676';
+          const multipartBody =
+            `--${boundary}\r\n` +
+            `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
+            `${JSON.stringify(metadata)}\r\n` +
+            `--${boundary}\r\n` +
+            `Content-Type: application/json\r\n\r\n` +
+            `${jsonStr}\r\n` +
+            `--${boundary}--`;
+
+          const uploadUrl = gdrive.fileId
+            ? `https://www.googleapis.com/upload/drive/v3/files/${gdrive.fileId}?uploadType=multipart`
+            : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
+          const method = gdrive.fileId ? 'PATCH' : 'POST';
+
+          const res = await fetch(uploadUrl, {
+            method,
+            headers: {
+              Authorization: `Bearer ${gdrive.accessToken}`,
+              'Content-Type': `multipart/related; boundary=${boundary}`
+            },
+            body: multipartBody
+          });
+
+          if (res.status === 401) {
+            gdrive.accessToken = null;
+            updateCloudUI('expired');
+            return;
+          }
+          if (!res.ok) throw new Error('Upload ke Drive gagal');
+
+          const result = await res.json();
+          if (result && result.id) gdrive.fileId = result.id;
+
+          const now = new Date();
+          const pad = (n) => String(n).padStart(2, '0');
+          gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+          saveDriveSession();
+          updateCloudUI('synced');
+          if (!silent) showToast(`☁️ Tersinkron ke Google Drive (${gdrive.lastSyncTime})!`);
+        } catch (err) {
+          console.warn('Drive upload error:', err);
+          updateCloudUI('error', 'Gagal menyimpan ke Drive — klik Sync Sekarang untuk coba lagi.');
+          if (!silent) showToast('⚠️ Gagal sync ke Google Drive.');
+        } finally {
+          gdrive.isSyncing = false;
+        }
+      }
+
+      function applyIncomingCloudState(incoming) {
+        if (!incoming || typeof incoming !== 'object') return false;
+        state = {
+          ...state,
+          ...incoming,
+          psb: { ...state.psb, ...(incoming.psb || {}) },
+          wa: {
+            ...state.wa,
+            ...(incoming.wa || {}),
+            mapping: { ...state.wa.mapping, ...(incoming.wa?.mapping || {}) }
+          },
+          cash: { ...state.cash, ...(incoming.cash || {}) }
+        };
+        state.cash.entries = (state.cash.entries || []).map((item, idx) => normalizeCashEntry(item, idx));
+        saveState(true);
+        renderAll();
+        return true;
+      }
+
+      async function syncWithDriveOnLogin() {
+        try {
+          const existing = await findDriveBackupFile();
+          if (!existing) {
+            // First time connecting this Google Drive: upload current local data immediately
+            await uploadDriveBackup(true);
+            showToast('☁️ Terhubung! Data saat ini otomatis dicadangkan ke Google Drive.');
+            return;
+          }
+
+          gdrive.fileId = existing.id;
+          const cloudData = await downloadDriveBackupContent(existing.id);
+          const incomingState = cloudData?.state ? cloudData.state : cloudData;
+          const cloudTime = Number(cloudData?.updatedAt || incomingState?.updatedAt || 0);
+          const localTime = Number(state.updatedAt || 0);
+
+          const localHasData =
+            (state.cash?.entries?.length || 0) > 0 ||
+            (state.wa?.queue?.length || 0) > 0 ||
+            (state.wa?.history?.length || 0) > 0 ||
+            (state.taskHistory?.length || 0) > 0;
+
+          if (!localHasData || cloudTime > localTime) {
+            applyIncomingCloudState(incomingState);
+            const now = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+            saveDriveSession();
+            updateCloudUI('synced');
+            showToast('☁️ Data terbaru dari Google Drive berhasil dipulihkan!');
+          } else {
+            // Local data is newer than cloud: push local updates to Drive
+            await uploadDriveBackup(true);
+            showToast('☁️ Data lokal terbaru berhasil disinkronkan ke Google Drive!');
+          }
+        } catch (err) {
+          console.warn('Initial Drive sync error:', err);
+          updateCloudUI('error', 'Terhubung, namun gagal memeriksa file Drive.');
+        }
+      }
+
+      function scheduleDriveAutoBackup() {
+        if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) return;
+        clearTimeout(gdrive.syncTimer);
+        gdrive.syncTimer = setTimeout(() => {
+          uploadDriveBackup(true);
+        }, 2000);
       }
 
       // =====================================================================
@@ -1557,7 +1963,7 @@
 
       const PHASE_LABELS = {
         '1-4': 'Tgl 1–4 • Fokus Laporan Bulanan ke Pusat',
-        '5-8': 'Tgl 5–8 • BC Pra-Isolir & Client List LO',
+        '5-8': 'Tgl 1–8 • Masa Tenggang Pra-Isolir & Rekap LO',
         '9-11': 'Tgl 9–11 • Puncak Bayar, Invoice LO & Isolir',
         '10-12': 'Tgl 10–12+ • Setor Bank BCA & Cetak Voucher',
         '13-15': 'Tgl 13–15 • BC Pelanggan Terisolir / Suspend',
@@ -1788,15 +2194,20 @@ Update Tanggal ${day} ${monthUpper} ${year}
       // 3. TAB 2: WA BROADCAST
       // =====================================================================
       const DEFAULT_WA_TEMPLATES = {
-        pra_isolir: `Halo Pak/Ibu *{NAMA}*, pengingat tagihan dari *PROXINET KARIMUN*
+        pra_isolir: `Selamat Pagi pelanggan terbaik PROXINET KARIMUN☺️
 
-- ID Pelanggan: *{ID}*
-- Total Tagihan: *{TAGIHAN}*
+Berikut kami informasikan tagihan bulanan Anda:
+👤 Bapak/Ibu: *{NAMA}*
+🆔 ID Pelanggan: *{ID}*
+💰 Tagihan: *{TAGIHAN}*
 
-Mohon melakukan pembayaran pada masa tenggang *tgl 1-8* agar layanan internet tetap aktif dan tidak terisolir otomatis oleh sistem.
-Pembayaran dapat dilakukan tunai di kantor atau melalui *Aplikasi PROXINET*.
+Mohon lakukan pelunasan sebelum jatuh tempo ya. Pembayaran dapat dilakukan setiap awal bulan antara tanggal 1 - 8 setiap bulannya guna menghindari suspend (isolir internet sementara) otomatis oleh sistem.
 
-Terima kasih atas kepercayaan Anda!`,
+Pembayaran bisa tunai langsung di kantor, atau lebih praktis via transfer melalui Aplikasi PROXINET:📲 https://play.google.com/store/apps/details?id=id.erpro.proxinet
+
+Jika sudah bayar, mohon kirimkan bukti transfernya ke nomor ini. Kalau ada pertanyaan atau kendala seputar jaringan, langsung balas pesan ini saja ya.
+
+Terima kasih banyak atas kerja samanya! 🙏🏼😊`,
         suspend: `Halo Pak/Ibu *{NAMA}*, pemberitahuan dari *WIFI PROXINET*
 
 Layanan internet Bapak/Ibu terputus sementara karena tagihan bulan ini belum dibayarkan (jatuh tempo tgl 10). Tidak ada denda keterlambatan ya Kak.
@@ -2299,6 +2710,78 @@ ${bcaList.length ? bcaList.map((b) => `- ${b.person}: ${formatRupiah(b.amount)} 
       }
 
       function bindEvents() {
+        // Google Drive Login & Sync Controls
+        document.getElementById('google-login-btn').onclick = () => {
+          if (!gdrive.tokenClient) {
+            initGoogleAuth();
+            showToast('Menyiapkan login Google, coba klik sekali lagi...');
+            return;
+          }
+          gdrive.tokenClient.requestAccessToken({ prompt: gdrive.email ? '' : 'consent' });
+        };
+
+        document.getElementById('cloud-sync-now-btn').onclick = () => {
+          uploadDriveBackup(false);
+        };
+
+        document.getElementById('cloud-pull-now-btn').onclick = async () => {
+          if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) {
+            updateCloudUI('expired');
+            showToast('Sesi Gmail habis, silakan login ulang.');
+            return;
+          }
+          updateCloudUI('syncing', 'Menarik backup terbaru dari Google Drive...');
+          try {
+            const existing = await findDriveBackupFile();
+            if (!existing) {
+              updateCloudUI('synced');
+              showToast('Belum ada file backup tersimpan di Google Drive.');
+              return;
+            }
+            gdrive.fileId = existing.id;
+            const cloudData = await downloadDriveBackupContent(existing.id);
+            const incomingState = cloudData?.state ? cloudData.state : cloudData;
+            if (applyIncomingCloudState(incomingState)) {
+              const now = new Date();
+              const pad = (n) => String(n).padStart(2, '0');
+              gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+              saveDriveSession();
+              updateCloudUI('synced');
+              showToast('⬇️ Data berhasil dipulihkan dari Google Drive!');
+            }
+          } catch (e) {
+            updateCloudUI('error', 'Gagal menarik data dari Google Drive.');
+            showToast('⚠️ Gagal menarik data dari Drive.');
+          }
+        };
+
+        document.getElementById('google-logout-btn').onclick = () => {
+          if (gdrive.accessToken && typeof google !== 'undefined' && google.accounts?.oauth2) {
+            google.accounts.oauth2.revoke(gdrive.accessToken, () => {});
+          }
+          gdrive.accessToken = null;
+          gdrive.expiresAt = 0;
+          gdrive.fileId = null;
+          gdrive.lastSyncTime = '';
+          sessionStorage.removeItem(DRIVE_SESSION_KEY);
+          updateCloudUI('disconnected');
+          showToast('Keluar dari sinkronisasi Google Drive.');
+        };
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scroll-top-btn');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 280) {
+            scrollTopBtn.classList.add('visible');
+          } else {
+            scrollTopBtn.classList.remove('visible');
+          }
+        }, { passive: true });
+
+        scrollTopBtn.onclick = () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+
         // Tabs
         document.querySelectorAll('.tab-btn').forEach((btn) => {
           btn.onclick = () => {
@@ -2736,6 +3219,8 @@ ${bcaList.length ? bcaList.map((b) => `- ${b.person}: ${formatRupiah(b.amount)} 
       setCashFormFlow('in');
       bindEvents();
       renderAll();
+      restoreDriveSession();
+      initGoogleAuth();
     })();
   </script>
 </body>
