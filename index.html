@@ -1001,6 +1001,14 @@
         <div class="card-header">
           <div class="card-title">📨 Antrean Kirim (<span id="wa-queue-count">0</span>)</div>
         </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <input type="text" id="wa-search-input" placeholder="🔍 Cari nama atau ID pelanggan..." />
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
+          <button type="button" class="btn btn-sm btn-active-filter wa-filter" data-filter="all">Semua</button>
+          <button type="button" class="btn btn-sm btn-outline wa-filter" data-filter="unsent">Belum Dikirim</button>
+          <button type="button" class="btn btn-sm btn-outline wa-filter" data-filter="sent">Terkirim ✓</button>
+        </div>
         <div class="ledger-list" id="wa-customer-list"></div>
       </div>
 
@@ -1374,6 +1382,8 @@
         },
         wa: {
           template: 'pra_isolir',
+          filter: 'all',
+          search: '',
           sentDate: getTodayISO(),
           sentToday: 0,
           rawHeaders: [],
@@ -1772,40 +1782,67 @@ Update Tanggal ${day} ${monthUpper} ${year}
         const tpl = state.wa.template;
 
         if (tpl === 'suspend') {
-          return `Halo Pak/Ibu ${cust.name}, Pemberitahuan dari *WIFI PROXINET* 📱
+          return `Halo Pak/Ibu *${cust.name}*, pemberitahuan dari *WIFI PROXINET* ⚡
+
 Layanan internet Bapak/Ibu terputus sementara karena tagihan bulan ini belum dibayarkan (jatuh tempo tgl 10). Tidak ada denda keterlambatan ya Kak.
 
-Total Tagihan: Rp ${billFormatted}
+▪ ID Pelanggan: *${cust.id}*
+▪ Total Tagihan: *Rp ${billFormatted}*
 
 *Kira-kira kapan estimasi Kakak akan melakukan pembayaran?*
 Biar nanti begitu Kakak transfer, internetnya bisa langsung kami nyalakan/aktifkan kembali.
-⚡Terima kasih atas kerjasamanya! 🙏`;
+
+Terima kasih atas kerjasamanya! ✅`;
         }
 
         if (tpl === 'pra_dc') {
-          return `Halo Pak/Ibu ${cust.name} (ID: ${cust.id}), info dari *WIFI PROXINET* 📱
+          return `Halo Pak/Ibu *${cust.name}* (ID: *${cust.id}*), info dari *WIFI PROXINET* ⚡
 
 Karena belum bayar 2 bulan, internet Anda yang sedang mati ini *akan diputus total di akhir bulan ini* kalau belum dibayar.
 
-Yang harus dibayar: *Rp ${billFormatted}*
+▪ Yang harus dibayar: *Rp ${billFormatted}*
 
-Kalau sudah bayar, kirim foto bukti bayarnya ke WA ini ya. Terima kasih! 🙏`;
+Kalau sudah bayar, kirim foto bukti bayarnya ke WA ini ya. Terima kasih! ✅`;
         }
 
-        return `Halo Pak/Ibu *${cust.name}*, pengingat tagihan dari *PROXINET KARIMUN* 📱
+        return `Halo Pak/Ibu *${cust.name}*, pengingat tagihan dari *PROXINET KARIMUN* ✨
 
-🆔 ID Pelanggan: *${cust.id}*
-💳 Total Tagihan: *Rp ${billFormatted}*
+▪ ID Pelanggan: *${cust.id}*
+▪ Total Tagihan: *Rp ${billFormatted}*
 
 Mohon melakukan pembayaran pada masa tenggang *tgl 1–10* agar layanan internet tetap aktif dan tidak terisolir otomatis oleh sistem.
 Pembayaran dapat dilakukan tunai di kantor atau melalui *Aplikasi PROXINET*.
 
-Terima kasih atas kepercayaan Anda! 🙏`;
+Terima kasih atas kepercayaan Anda! ✅`;
+      }
+
+      function markBroadcastCustomerSent(idx) {
+        const c = state.wa.queue[idx];
+        if (!c || c.sent) return;
+        c.sent = true;
+        state.wa.sentToday += 1;
+        state.wa.history.unshift({
+          id: `wah_${Date.now()}_${idx}`,
+          name: c.name,
+          custId: c.id,
+          bill: c.bill,
+          template: state.wa.template,
+          sentAt: Date.now()
+        });
+        saveState();
+        renderBroadcastTab();
       }
 
       function renderBroadcastTab() {
         document.getElementById('wa-template-select').value = state.wa.template;
         document.getElementById('wa-counter-badge').textContent = `Terkirim Hari Ini: ${state.wa.sentToday} / 50`;
+
+        document.querySelectorAll('.wa-filter').forEach((btn) => {
+          btn.className =
+            btn.dataset.filter === (state.wa.filter || 'all')
+              ? 'btn btn-sm btn-active-filter wa-filter'
+              : 'btn btn-sm btn-outline wa-filter';
+        });
 
         const mapBox = document.getElementById('wa-mapping-box');
         if (state.wa.rawHeaders.length > 0) {
@@ -1823,31 +1860,47 @@ Terima kasih atas kepercayaan Anda! 🙏`;
         }
 
         const queueEl = document.getElementById('wa-customer-list');
-        document.getElementById('wa-queue-count').textContent = state.wa.queue.length;
+        const qSearch = (state.wa.search || '').toLowerCase().trim();
+        const qFilter = state.wa.filter || 'all';
+        const filteredQueue = state.wa.queue
+          .map((c, origIdx) => ({ ...c, origIdx }))
+          .filter((c) => {
+            if (qFilter === 'unsent' && c.sent) return false;
+            if (qFilter === 'sent' && !c.sent) return false;
+            if (qSearch && !`${c.name} ${c.id} ${c.phone}`.toLowerCase().includes(qSearch)) return false;
+            return true;
+          });
 
-        if (state.wa.queue.length === 0) {
-          queueEl.innerHTML = `<div class="empty-state">Belum ada daftar pelanggan. Upload Excel ERPRO atau tempel data di atas, lalu klik <strong>Proses Data Pelanggan</strong>.</div>`;
+        document.getElementById('wa-queue-count').textContent = `${filteredQueue.length} / ${state.wa.queue.length}`;
+
+        if (filteredQueue.length === 0) {
+          queueEl.innerHTML = `<div class="empty-state">Tidak ada daftar pelanggan di filter ini. Upload Excel ERPRO atau tempel data di atas, lalu klik <strong>Proses Data Pelanggan</strong>.</div>`;
         } else {
-          queueEl.innerHTML = state.wa.queue
-            .map((c, idx) => {
+          queueEl.innerHTML = filteredQueue
+            .map((c) => {
               const msg = buildBroadcastMessage(c);
               const waUrl = c.phone ? `https://wa.me/${c.phone}?text=${encodeURIComponent(msg)}` : '#';
               return `
                 <div class="wa-row ${c.sent ? 'sent' : ''}">
                   <div>
-                    <div style="font-weight:700; font-size:0.88rem;">
-                      ${escapeHtml(c.name)} <span class="pill">${escapeHtml(c.id)}</span>
-                      ${c.sent ? '<span class="pill pill-green">Terkirim ✓</span>' : ''}
+                    <div style="font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                      <span>${escapeHtml(c.name)}</span>
+                      <span class="pill">${escapeHtml(c.id)}</span>
+                      ${
+                        c.sent
+                          ? `<button type="button" class="pill pill-green" style="border:none; cursor:pointer;" data-undo-wa="${c.origIdx}" title="Klik untuk batalkan status terkirim">Terkirim ✓ (Batal)</button>`
+                          : ''
+                      }
                     </div>
                     <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">
                       Tagihan: <strong>${formatRupiah(c.bill)}</strong> • WA: ${escapeHtml(c.phone || 'Nomor kosong')}
                     </div>
                   </div>
                   <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-outline btn-sm" data-copy-wa="${idx}">📋 Copy Teks</button>
+                    <button type="button" class="btn btn-outline btn-sm" data-copy-wa="${c.origIdx}">📋 Copy Teks</button>
                     ${
                       c.phone
-                        ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-send-wa="${idx}">Kirim WA ↗</a>`
+                        ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-send-wa="${c.origIdx}">Kirim WA ↗</a>`
                         : `<span class="pill pill-urgent">No. WA Invalid</span>`
                     }
                   </div>
@@ -1859,27 +1912,36 @@ Terima kasih atas kepercayaan Anda! 🙏`;
 
         queueEl.querySelectorAll('[data-copy-wa]').forEach((btn) => {
           btn.onclick = () => {
-            const c = state.wa.queue[Number(btn.dataset.copyWa)];
-            if (c) copyToClipboard(buildBroadcastMessage(c), `📋 Teks untuk ${c.name} disalin!`);
+            const idx = Number(btn.dataset.copyWa);
+            const c = state.wa.queue[idx];
+            if (c) {
+              copyToClipboard(buildBroadcastMessage(c), `📋 Teks ${c.name} disalin & ditandai Terkirim ✓`);
+              markBroadcastCustomerSent(idx);
+            }
           };
         });
 
         queueEl.querySelectorAll('[data-send-wa]').forEach((link) => {
           link.onclick = () => {
-            const c = state.wa.queue[Number(link.dataset.sendWa)];
-            if (c && !c.sent) {
-              c.sent = true;
-              state.wa.sentToday += 1;
-              state.wa.history.unshift({
-                id: `wah_${Date.now()}`,
-                name: c.name,
-                custId: c.id,
-                bill: c.bill,
-                template: state.wa.template,
-                sentAt: Date.now()
-              });
+            const idx = Number(link.dataset.sendWa);
+            const c = state.wa.queue[idx];
+            if (c) {
+              copyToClipboard(buildBroadcastMessage(c), `↗ Membuka WA ${c.name}...`);
+              markBroadcastCustomerSent(idx);
+            }
+          };
+        });
+
+        queueEl.querySelectorAll('[data-undo-wa]').forEach((btn) => {
+          btn.onclick = () => {
+            const idx = Number(btn.dataset.undoWa);
+            const c = state.wa.queue[idx];
+            if (c && c.sent) {
+              c.sent = false;
+              if (state.wa.sentToday > 0) state.wa.sentToday -= 1;
               saveState();
               renderBroadcastTab();
+              showToast(`Status terkirim ${c.name} dibatalkan.`);
             }
           };
         });
@@ -2311,6 +2373,19 @@ ${bcaList.length ? bcaList.map((b) => `- ${b.person}: ${formatRupiah(b.amount)} 
         document.getElementById('wa-template-select').onchange = (e) => {
           state.wa.template = e.target.value;
           saveState();
+          renderBroadcastTab();
+        };
+
+        document.querySelectorAll('.wa-filter').forEach((btn) => {
+          btn.onclick = () => {
+            state.wa.filter = btn.dataset.filter;
+            saveState();
+            renderBroadcastTab();
+          };
+        });
+
+        document.getElementById('wa-search-input').oninput = (e) => {
+          state.wa.search = e.target.value;
           renderBroadcastTab();
         };
 
