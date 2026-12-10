@@ -8,23 +8,22 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     /* =====================================================================
        MINDFUL WHITE • CREAM • PINK DESIGN SYSTEM (SELF-CONTAINED CSS)
        ===================================================================== */
     :root {
-      --bg-cream: #FAF6F3;
-      --bg-cream-soft: #F5EDE8;
+      --bg-cream: #FFF5F7;
+      --bg-cream-soft: #FDF2F8;
       --bg-white: #FFFFFF;
-      --border-warm: #EFE2DC;
-      --border-pink: #F3C4D1;
-      --pink-blush: #FCECF0;
-      --pink-soft: #F8D5DF;
-      --pink-primary: #E26D8C;
-      --pink-primary-hover: #CC5877;
-      --pink-urgent: #B82E52;
-      --pink-urgent-bg: #FDF0F4;
+      --border-warm: #F5E1E8;
+      --border-pink: #FBCFE8;
+      --pink-blush: #FCE7F3;
+      --pink-soft: #F9A8D4;
+      --pink-primary: #DB2777;
+      --pink-primary-hover: #BE185D;
+      --pink-urgent: #E11D48;
+      --pink-urgent-bg: #FFF1F2;
       --text-main: #38262B;
       --text-muted: #786369;
       --text-light: #9E8A90;
@@ -37,7 +36,7 @@
       --radius-md: 12px;
       --radius-sm: 8px;
       --shadow-card: 0 4px 18px rgba(56, 38, 43, 0.045);
-      --shadow-pink: 0 6px 20px rgba(226, 109, 140, 0.14);
+      --shadow-pink: 0 6px 20px rgba(219, 39, 119, 0.16);
     }
 
     * {
@@ -52,7 +51,7 @@
       color: var(--text-main);
       line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 52px;
+      padding-bottom: 64px;
     }
 
     .app-container {
@@ -64,7 +63,7 @@
     /* Header */
     .app-header {
       background: var(--bg-white);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-pink);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
       box-shadow: var(--shadow-card);
@@ -117,13 +116,13 @@
       flex-wrap: wrap;
     }
 
-    /* Google Drive Cloud Sync Bar */
+    /* Firebase Auth Status Bar */
     .cloud-sync-bar {
       margin-top: 12px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-md);
-      background: var(--bg-cream);
-      border: 1px solid var(--border-warm);
+      background: var(--bg-cream-soft);
+      border: 1px solid var(--border-pink);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -132,7 +131,7 @@
     }
 
     .cloud-sync-bar.connected {
-      background: linear-gradient(90deg, #F3FBF6 0%, #FFF7FA 100%);
+      background: linear-gradient(90deg, #F0FDF4 0%, #FDF2F8 100%);
       border-color: var(--green-border);
     }
 
@@ -158,7 +157,7 @@
       align-items: center;
       gap: 6px;
       background: var(--pink-blush);
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
       border: 1px solid var(--border-pink);
       padding: 5px 12px;
       border-radius: 999px;
@@ -170,11 +169,11 @@
     .tab-nav {
       position: sticky;
       top: 8px;
-      z-index: 45;
+      z-index: 40;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border-pink);
@@ -191,7 +190,7 @@
       bottom: 66px;
       z-index: 90;
       background: var(--bg-white);
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
       border: 1px solid var(--border-pink);
       box-shadow: 0 6px 18px rgba(56, 38, 43, 0.14);
       padding: 9px 14px;
@@ -240,7 +239,7 @@
 
     .tab-btn.active {
       background: var(--pink-blush);
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
       box-shadow: inset 0 0 0 1px var(--border-pink);
     }
 
@@ -255,7 +254,7 @@
     /* Cards & Surfaces */
     .card {
       background: var(--bg-white);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-pink);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
       box-shadow: var(--shadow-card);
@@ -263,7 +262,7 @@
     }
 
     .card-mindful {
-      background: linear-gradient(180deg, #FFFFFF 0%, #FFF7FA 100%);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDF2F8 100%);
       border: 1px solid var(--border-pink);
     }
 
@@ -320,12 +319,13 @@
 
     .btn-soft {
       background: var(--pink-blush);
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
       border-color: var(--border-pink);
     }
 
     .btn-soft:hover {
       background: var(--pink-soft);
+      color: #FFFFFF;
     }
 
     .btn-outline {
@@ -389,8 +389,8 @@
       font-family: inherit;
       font-size: 0.85rem;
       color: var(--text-main);
-      background: var(--bg-cream);
-      border: 1px solid var(--border-warm);
+      background: var(--bg-cream-soft);
+      border: 1px solid var(--border-pink);
       border-radius: var(--radius-md);
       padding: 9px 12px;
       transition: border-color 0.15s, background 0.15s;
@@ -414,10 +414,10 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      background: var(--bg-cream);
+      background: var(--bg-cream-soft);
       padding: 6px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-pink);
       margin-bottom: 14px;
     }
 
@@ -449,7 +449,7 @@
       background: var(--pink-blush);
       color: var(--pink-urgent);
       border-color: var(--border-pink);
-      box-shadow: 0 2px 8px rgba(184, 46, 82, 0.09);
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.09);
     }
 
     /* Mindful Next Step Box */
@@ -504,8 +504,8 @@
     }
 
     .task-item.done {
-      background: var(--bg-cream);
-      opacity: 0.78;
+      background: var(--bg-cream-soft);
+      opacity: 0.8;
     }
 
     .task-checkbox {
@@ -569,7 +569,7 @@
 
     .pill-pink {
       background: var(--pink-blush);
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
     }
 
     .pill-green {
@@ -596,7 +596,7 @@
 
     /* PSB Preview Box */
     .preview-box {
-      background: var(--bg-cream);
+      background: var(--bg-cream-soft);
       border: 1px dashed var(--border-pink);
       border-radius: var(--radius-md);
       padding: 12px 14px;
@@ -606,9 +606,9 @@
       margin-top: 10px;
     }
 
-    /* 4-Card Cash Summary Grid */
+    /* Cash Summary Grid */
     .cash-hero-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #FCECF0 100%);
+      background: linear-gradient(135deg, #FFFFFF 0%, #FCE7F3 100%);
       border: 1px solid var(--border-pink);
       border-radius: var(--radius-lg);
       padding: 18px 20px;
@@ -619,7 +619,7 @@
     .cash-hero-label {
       font-size: 0.8rem;
       font-weight: 700;
-      color: var(--pink-urgent);
+      color: var(--pink-primary);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -628,7 +628,7 @@
     }
 
     .cash-hero-value {
-      font-size: 1.65rem;
+      font-size: 1.75rem;
       font-weight: 800;
       color: var(--text-main);
       letter-spacing: -0.02em;
@@ -636,7 +636,7 @@
     }
 
     .cash-hero-formula {
-      font-size: 0.75rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -650,7 +650,7 @@
 
     .stat-card {
       background: var(--bg-white);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-pink);
       border-radius: var(--radius-lg);
       padding: 13px 15px;
       box-shadow: var(--shadow-card);
@@ -675,6 +675,10 @@
 
     .stat-value.out {
       color: var(--pink-urgent);
+    }
+
+    .stat-value.amber {
+      color: var(--amber-text);
     }
 
     /* Quick Amount Pills */
@@ -705,16 +709,16 @@
     }
 
     .ledger-item.flow-in {
-      border-left: 4px solid #3AA662;
+      border-left: 4px solid #22C55E;
     }
 
     .ledger-item.flow-out {
-      border-left: 4px solid var(--pink-primary);
+      border-left: 4px solid var(--pink-urgent);
     }
 
     .ledger-item.settled {
-      background: var(--bg-cream);
-      opacity: 0.84;
+      background: var(--bg-cream-soft);
+      opacity: 0.85;
     }
 
     .ledger-main {
@@ -775,8 +779,8 @@
     }
 
     .wa-row.sent {
-      background: var(--bg-cream);
-      opacity: 0.78;
+      background: var(--bg-cream-soft);
+      opacity: 0.8;
     }
 
     /* Modal */
@@ -797,9 +801,9 @@
 
     .modal-box {
       background: var(--bg-white);
-      border: 1px solid var(--border-warm);
+      border: 1px solid var(--border-pink);
       border-radius: var(--radius-lg);
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       padding: 20px;
       box-shadow: 0 12px 32px rgba(56, 38, 43, 0.16);
@@ -822,6 +826,8 @@
       transition: all 0.22s ease;
       z-index: 200;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+      max-width: 92vw;
+      text-align: center;
     }
 
     .toast.show {
@@ -838,9 +844,9 @@
       padding: 22px 14px;
       font-size: 0.83rem;
       color: var(--text-muted);
-      background: var(--bg-cream);
+      background: var(--bg-cream-soft);
       border-radius: var(--radius-md);
-      border: 1px dashed var(--border-warm);
+      border: 1px dashed var(--border-pink);
     }
 
     /* Responsive Mobile Adjustments (iPhone) */
@@ -860,7 +866,7 @@
         padding: 9px 6px;
       }
       .cash-hero-value {
-        font-size: 1.4rem;
+        font-size: 1.45rem;
       }
     }
   </style>
@@ -878,42 +884,39 @@
           <p class="brand-sub" id="today-date-label">Cabang Tanjung Balai Karimun</p>
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="google-login-btn">☁️ Login Gmail &amp; Auto-Backup</button>
           <button type="button" class="btn btn-soft btn-sm" id="open-backup-btn">💾 Backup File</button>
         </div>
       </div>
 
-      <!-- Google Drive Cloud Sync Status Bar -->
+      <!-- Firebase Cloud Real-Time Auth Bar -->
       <div class="cloud-sync-bar" id="cloud-sync-bar">
         <div class="cloud-status-info">
-          <span id="cloud-status-pill" class="pill">☁️ Cloud Belum Terhubung</span>
-          <span id="cloud-user-label" style="color:var(--text-muted); font-weight:600;">Login Gmail untuk auto-backup otomatis ke Google Drive (aman saat mati lampu)</span>
+          <span id="cloud-status-pill" class="pill pill-pink">🔥 Belum Login Firebase</span>
+          <span id="cloud-user-label" style="color:var(--text-muted); font-weight:600;">Login Gmail untuk penyimpanan real-time anti-hilang di PC &amp; HP</span>
+        </div>
+        <div class="cloud-actions" id="cloud-loggedout-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="firebase-login-btn">🔥 Login Gmail (Firebase Cloud Sync)</button>
         </div>
         <div class="cloud-actions hidden" id="cloud-connected-actions">
-          <button type="button" class="btn btn-outline btn-sm" id="cloud-sync-now-btn">🔄 Sync Sekarang</button>
-          <button type="button" class="btn btn-soft btn-sm" id="cloud-pull-now-btn">⬇️ Tarik dari Drive</button>
-          <button type="button" class="btn btn-outline btn-sm" id="google-logout-btn">Keluar</button>
+          <button type="button" class="btn btn-outline btn-sm" id="firebase-logout-btn">Keluar</button>
         </div>
       </div>
 
       <div class="phase-bar">
         <span class="phase-badge" id="active-phase-badge">🌸 Fase Siklus Aktif</span>
-        <div style="min-width: 220px;">
+        <div style="min-width: 240px;">
           <select id="phase-selector" aria-label="Pilih Fase Siklus">
             <option value="auto">Otomatis Sesuai Tanggal</option>
-            <option value="1-4">Tgl 1–4: Laporan Bulanan ke Pusat</option>
-            <option value="5-8">Tgl 5–8: BC Pra-Isolir &amp; Client List LO</option>
-            <option value="9-11">Tgl 9–11: Puncak Bayar, Invoice LO &amp; Isolir</option>
-            <option value="10-12">Tgl 10–12+: Setor Bank BCA &amp; Cetak Voucher</option>
-            <option value="13-15">Tgl 13–15: BC Pelanggan Terisolir / Suspend</option>
-            <option value="25-27">Tgl 25–27: BC Pra-DC (Nunggak 2 Bulan)</option>
-            <option value="end">Tgl 25–Akhir Bulan: Cicilan &amp; Hard Lock DC</option>
+            <option value="5-8">Tgl 1–8 • Masa Tenggang Pra-Isolir &amp; Rekap LO</option>
+            <option value="13-15">Tgl 13–15 • Suspend / Isolir</option>
+            <option value="25-27">Tgl 25–27 • Pra-DC</option>
+            <option value="daily">Harian Umum</option>
           </select>
         </div>
       </div>
     </header>
 
-    <!-- NAVIGATION TABS -->
+    <!-- STICKY NAVIGATION TABS -->
     <nav class="tab-nav" aria-label="Menu Utama">
       <button type="button" class="tab-btn active" data-tab="today">🌸 Hari Ini</button>
       <button type="button" class="tab-btn" data-tab="broadcast">💬 WA Broadcast</button>
@@ -929,71 +932,38 @@
         <div class="card-header">
           <div class="card-title">✨ Mulai Dari 1 Langkah Ini</div>
           <button type="button" class="btn btn-outline btn-sm" id="burnout-toggle-btn">
-            🌿 Lagi Burn Out? Tugas Ringan (&lt;15m)
+            🌿 Mode Ringan (&lt;15m)
           </button>
         </div>
         <div class="next-step-box">
           <div>
             <div class="next-step-tag" id="next-step-tag">FOKUS SAAT INI</div>
-            <div class="next-step-title" id="next-step-title">Semua tugas utama sudah beres!</div>
+            <div class="next-step-title" id="next-step-title">Memuat daftar tugas...</div>
           </div>
           <button type="button" class="btn btn-primary btn-sm" id="next-step-done-btn">✓ Centang Selesai</button>
-        </div>
-      </div>
-
-      <!-- Wajib 15.50 - 16.00 WIB PSB & Disconnect -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">⏰ Wajib 15.50–16.00 WIB — Laporan PSB &amp; Disconnect</div>
-          <span class="pill pill-pink" id="psb-status-pill">Wajib Sebelum 16.00</span>
-        </div>
-        <div class="form-grid-4">
-          <div class="form-group">
-            <label for="psb-today-input">PSB Hari Ini</label>
-            <input type="number" id="psb-today-input" min="0" value="1" />
-          </div>
-          <div class="form-group">
-            <label for="psb-total-input">Total PSB Bulan Ini</label>
-            <input type="number" id="psb-total-input" min="0" value="29" />
-          </div>
-          <div class="form-group">
-            <label for="dc-today-input">Disconnect</label>
-            <input type="number" id="dc-today-input" min="0" value="0" />
-          </div>
-          <div class="form-group">
-            <label for="dc-massal-input">Disconnect Massal</label>
-            <input type="number" id="dc-massal-input" min="0" value="0" />
-          </div>
-        </div>
-
-        <div class="preview-box" id="psb-preview-text"></div>
-
-        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
-          <button type="button" class="btn btn-primary btn-sm" id="copy-psb-btn">📋 Copy Format PSB</button>
-          <button type="button" class="btn btn-soft btn-sm" id="mark-psb-sent-btn">✓ Tandai Sudah Terkirim</button>
         </div>
       </div>
 
       <!-- Task List & Ad-Hoc Input -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📋 Daftar Tugas (Urgent First)</div>
+          <div class="card-title">📋 Checklist Tugas Operasional</div>
           <button type="button" class="btn btn-primary btn-sm" id="toggle-add-task-btn">+ Tambah Tugas</button>
         </div>
 
-        <form id="custom-task-form" class="hidden" style="background:var(--bg-cream); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-warm); margin-bottom:14px;">
+        <form id="custom-task-form" class="hidden" style="background:var(--bg-cream-soft); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-bottom:14px;">
           <input type="hidden" id="edit-task-id" value="" />
           <div class="form-grid">
             <div class="form-group full">
               <label for="task-title-input">Nama Tugas / Permintaan Atasan</label>
-              <input type="text" id="task-title-input" placeholder="Contoh: Buat Data A untuk kantor pusat" required />
+              <input type="text" id="task-title-input" placeholder="Contoh: Rekap setoran teknisi & kirim laporan ke pusat" required />
             </div>
             <div class="form-group">
               <label for="task-priority-input">Tingkat Urgensi</label>
               <select id="task-priority-input">
                 <option value="1">🔴 Urgent Hari Ini</option>
-                <option value="2">🌸 Minggu Ini / Deadline Dekat</option>
-                <option value="3">🌿 Ringan (&lt;15m) / Cicilan</option>
+                <option value="2">🌸 Rutin / Fase Berjalan</option>
+                <option value="3">🌿 Ringan (&lt;15m)</option>
               </select>
             </div>
             <div class="form-group">
@@ -1002,7 +972,7 @@
             </div>
             <div class="form-group full">
               <label for="task-note-input">Catatan Singkat (Opsional)</label>
-              <input type="text" id="task-note-input" placeholder="Detail tambahan atau batas waktu..." />
+              <input type="text" id="task-note-input" placeholder="Detail tambahan..." />
             </div>
           </div>
           <div style="display:flex; gap:8px; margin-top:10px;">
@@ -1014,18 +984,46 @@
         <div class="task-list" id="active-task-list"></div>
       </div>
 
-      <!-- Completed Tasks History -->
+      <!-- Quick Daily Summary / Catatan Operasional -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">🗂️ Riwayat Tugas Selesai (<span id="task-history-count">0</span>)</div>
-          <button type="button" class="btn btn-outline btn-sm" id="clear-task-history-btn">Bersihkan Riwayat</button>
+          <div class="card-title">📝 Ringkasan Harian &amp; Laporan PSB / DC</div>
+          <span class="pill pill-pink" id="psb-status-pill">Wajib 15.50–16.00 WIB</span>
         </div>
-        <div class="task-list" id="completed-task-history"></div>
+        <div class="form-grid-4">
+          <div class="form-group">
+            <label for="psb-today-input">PSB Hari Ini</label>
+            <input type="number" id="psb-today-input" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="psb-total-input">Total PSB Bulan Ini</label>
+            <input type="number" id="psb-total-input" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="dc-today-input">Disconnect</label>
+            <input type="number" id="dc-today-input" min="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label for="dc-massal-input">Disconnect Massal</label>
+            <input type="number" id="dc-massal-input" min="0" value="0" />
+          </div>
+          <div class="form-group full" style="margin-top:4px;">
+            <label for="daily-office-note">Catatan Operasional Kantor (Tersimpan Otomatis)</label>
+            <textarea id="daily-office-note" style="min-height:66px;" placeholder="Catat info penting kantor, kendala teknisi, atau reminder besok..."></textarea>
+          </div>
+        </div>
+
+        <div class="preview-box" id="psb-preview-text"></div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+          <button type="button" class="btn btn-primary btn-sm" id="copy-psb-btn">📋 Copy Format PSB</button>
+          <button type="button" class="btn btn-soft btn-sm" id="save-daily-summary-btn">💾 Simpan Ringkasan Hari Ini</button>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         TAB 2: WA BROADCAST
+         TAB 2: WA BROADCAST (ANTI-BAN)
          =================================================================== -->
     <section id="panel-broadcast" class="tab-panel">
       <div class="card">
@@ -1034,7 +1032,7 @@
           <span class="pill pill-pink" id="wa-counter-badge">Terkirim Hari Ini: 0 / 50</span>
         </div>
         <p class="card-desc">
-          Upload file Excel ERPRO atau tempel baris data pelanggan, lalu klik kirim satu per satu dengan jeda wajar agar akun WA Business tetap aman.
+          Upload file Excel ERPRO atau tempel baris data pelanggan, lalu klik kirim satu per satu. Status terkirim langsung tersimpan real-time di Firebase.
         </p>
 
         <div class="form-grid" style="margin-bottom:12px;">
@@ -1042,8 +1040,8 @@
             <label for="wa-template-select">1. Pilih Template Broadcast</label>
             <select id="wa-template-select">
               <option value="pra_isolir">Tgl 1–8: Pra-Isolir (PROXINET KARIMUN)</option>
-              <option value="suspend">Tgl 13–15: Terisolir / Suspend (WIFI PROXINET)</option>
-              <option value="pra_dc">Tgl 25–27: Pra-DC Singkat (Nunggak 2 Bulan)</option>
+              <option value="suspend">Tgl 13–15: Pemberitahuan Isolir / Suspend</option>
+              <option value="pra_dc">Tgl 25–27: Pengingat Pra-DC</option>
             </select>
           </div>
           <div class="form-group">
@@ -1055,13 +1053,13 @@
         <!-- Collapsible Direct Template Editor -->
         <div style="margin-bottom:12px;">
           <button type="button" class="btn btn-soft btn-sm" id="toggle-edit-template-btn">
-            ✏️ Edit Template Pesan WA (Ubah Tanggal / Kata-kata)
+            ✏️ Edit Template Pesan WA (Simpan ke Cloud)
           </button>
-          <div id="wa-template-editor-box" class="hidden" style="background:var(--bg-cream); padding:13px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-top:8px;">
+          <div id="wa-template-editor-box" class="hidden" style="background:var(--bg-cream-soft); padding:13px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-top:8px;">
             <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">
-              Gunakan variabel <strong>{NAMA}</strong>, <strong>{ID}</strong>, dan <strong>{TAGIHAN}</strong> agar otomatis terisi per pelanggan.
+              Variabel tersedia: <strong>{nama}</strong>, <strong>{id}</strong>, dan <strong>{tagihan}</strong>.
             </div>
-            <textarea id="wa-template-textarea" style="min-height:135px; background:var(--bg-white);"></textarea>
+            <textarea id="wa-template-textarea" style="min-height:140px; background:var(--bg-white);"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
               <button type="button" class="btn btn-primary btn-sm" id="save-wa-template-btn">💾 Simpan Template</button>
               <button type="button" class="btn btn-outline btn-sm" id="reset-wa-template-btn">↺ Reset Default</button>
@@ -1074,7 +1072,7 @@
           <textarea id="wa-paste-area" placeholder="Contoh:&#10;Budi Santoso&#9;PRX-1024&#9;150000&#9;081234567890"></textarea>
         </div>
 
-        <div id="wa-mapping-box" class="hidden" style="background:var(--bg-cream); padding:12px; border-radius:var(--radius-md); border:1px solid var(--border-warm); margin-bottom:12px;">
+        <div id="wa-mapping-box" class="hidden" style="background:var(--bg-cream-soft); padding:12px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-bottom:12px;">
           <div class="form-grid-4">
             <div class="form-group">
               <label for="map-name">Kolom Nama</label>
@@ -1096,7 +1094,7 @@
         </div>
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" class="btn btn-primary btn-sm" id="parse-wa-btn">⚡ Proses Data Pelanggan</button>
+          <button type="button" class="btn btn-primary btn-sm" id="parse-wa-btn">⚡ Proses &amp; Simpan ke Antrean</button>
           <button type="button" class="btn btn-outline btn-sm" id="clear-wa-list-btn">Kosongkan Antrean</button>
         </div>
       </div>
@@ -1111,24 +1109,15 @@
         </div>
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;">
           <button type="button" class="btn btn-sm btn-active-filter wa-filter" data-filter="all">Semua</button>
-          <button type="button" class="btn btn-sm btn-outline wa-filter" data-filter="unsent">Belum Dikirim</button>
+          <button type="button" class="btn btn-sm btn-outline wa-filter" data-filter="pending">Belum Dikirim</button>
           <button type="button" class="btn btn-sm btn-outline wa-filter" data-filter="sent">Terkirim ✓</button>
         </div>
         <div class="ledger-list" id="wa-customer-list"></div>
       </div>
-
-      <!-- Broadcast History -->
-      <div class="card">
-        <div class="card-header">
-          <div class="card-title">🗂️ Riwayat Broadcast Terkirim (<span id="wa-history-count">0</span>)</div>
-          <button type="button" class="btn btn-outline btn-sm" id="clear-wa-history-btn">Hapus Riwayat</button>
-        </div>
-        <div class="ledger-list" id="wa-history-list"></div>
-      </div>
     </section>
 
     <!-- ===================================================================
-         TAB 3: CASH & HISTORY (PEMASUKAN VS PENGELUARAN / SETOR BCA)
+         TAB 3: CASH & HISTORY
          =================================================================== -->
     <section id="panel-cash" class="tab-panel">
       <!-- Hero Card: Saldo Cash in Hand -->
@@ -1139,7 +1128,7 @@
         </div>
         <div class="cash-hero-value" id="stat-cash-net">Rp 0</div>
         <div class="cash-hero-formula" id="cash-formula-caption">
-          Pemasukan Diterima (Rp 0) − Pengeluaran/Setor BCA (Rp 0) − Pinjaman Aktif (Rp 0)
+          Pemasukan Diterima (Rp 0) – Pengeluaran/Setor BCA (Rp 0) – Pinjaman Aktif (Rp 0)
         </div>
       </div>
 
@@ -1155,7 +1144,7 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">🤝 Pinjaman Kantor Aktif</div>
-          <div class="stat-value out" id="stat-cash-loans">Rp 0</div>
+          <div class="stat-value amber" id="stat-cash-loans">Rp 0</div>
         </div>
       </div>
 
@@ -1163,7 +1152,7 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">✍️ Catat Pemasukan / Pengeluaran Kas</div>
-          <span class="pill pill-pink">Otomatis Update Saldo</span>
+          <span class="pill pill-green" id="cash-sync-indicator">🔥 Auto-Save Firebase</span>
         </div>
 
         <!-- Segmented Toggle: Pemasukan vs Pengeluaran -->
@@ -1183,13 +1172,22 @@
           <div class="form-grid">
             <div class="form-group">
               <label for="cash-category">Kategori Transaksi</label>
-              <select id="cash-category"></select>
+              <select id="cash-category">
+                <option value="Setoran Teknisi (Pro-rata / Tagihan)">Setoran Teknisi (Pro-rata / Tagihan)</option>
+                <option value="Pembayaran Pelanggan Tunai">Pembayaran Pelanggan Tunai</option>
+                <option value="Penyesuaian / Selisih Saldo">Penyesuaian / Selisih Saldo</option>
+                <option value="Setor Tunai ke BCA">Setor Tunai ke BCA</option>
+                <option value="Pinjaman / Kasbon Kantor">Pinjaman / Kasbon Kantor</option>
+                <option value="Pengembalian Pinjaman Kantor">Pengembalian Pinjaman Kantor</option>
+                <option value="Biaya Operasional Kantor">Biaya Operasional Kantor</option>
+              </select>
             </div>
-            <div class="form-group" id="cash-status-group">
+            <div class="form-group">
               <label for="cash-status">Status Uang</label>
               <select id="cash-status">
                 <option value="received">✅ Sudah di Tangan (+Cash in Hand)</option>
-                <option value="pending">⏳ Belum Disetor Teknisi (Pending)</option>
+                <option value="pending">⏳ Pending di Teknisi</option>
+                <option value="loan_active">🤝 Pinjaman Kantor Aktif</option>
               </select>
             </div>
             <div class="form-group">
@@ -1198,7 +1196,7 @@
             </div>
             <div class="form-group">
               <label for="cash-amount">Nominal (Rp)</label>
-              <input type="text" id="cash-amount" inputmode="numeric" placeholder="Contoh: 12.500.000" required />
+              <input type="text" id="cash-amount" inputmode="numeric" placeholder="Contoh: 2.462.000" required />
               <div class="quick-pills">
                 <button type="button" class="btn btn-outline btn-sm quick-amt" data-amt="10000">10rb</button>
                 <button type="button" class="btn btn-outline btn-sm quick-amt" data-amt="20000">20rb</button>
@@ -1214,7 +1212,7 @@
             </div>
             <div class="form-group">
               <label for="cash-note">Catatan (Opsional)</label>
-              <input type="text" id="cash-note" placeholder="Contoh: Setor tunai ke Bank BCA Karimun" />
+              <input type="text" id="cash-note" placeholder="Contoh: Penyesuaian fisik cash / Setor BCA" />
             </div>
           </div>
 
@@ -1228,21 +1226,26 @@
       <!-- Persistent History List -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📚 Riwayat Transaksi Cash in Hand (<span id="cash-history-count">0</span>)</div>
+          <div class="card-title">📜 Riwayat Transaksi Kas (<span id="cash-history-count">0</span>)</div>
           <button type="button" class="btn btn-soft btn-sm" id="copy-cash-rekap-btn">📋 Copy Rekap Cash</button>
         </div>
 
-        <div class="form-group" style="margin-bottom:10px;">
-          <input type="text" id="cash-search-input" placeholder="🔍 Cari nama teknisi, Bank BCA, anak kantor, atau catatan..." />
+        <div class="form-grid" style="margin-bottom:10px;">
+          <div class="form-group">
+            <input type="text" id="cash-search-input" placeholder="🔍 Cari nama teknisi, BCA, atau catatan..." />
+          </div>
+          <div class="form-group">
+            <input type="date" id="cash-date-filter" aria-label="Filter Tanggal Transaksi" />
+          </div>
         </div>
 
         <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px;">
           <button type="button" class="btn btn-sm btn-active-filter cash-filter" data-filter="all">Semua</button>
           <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="in">Pemasukan (+)</button>
           <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="out">Pengeluaran (-)</button>
-          <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="bca_deposit">Setor BCA</button>
           <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="loan_active">Pinjaman Aktif</button>
-          <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="tech_pending">Pending Teknisi</button>
+          <button type="button" class="btn btn-sm btn-outline cash-filter" data-filter="pending">Pending Teknisi</button>
+          <button type="button" class="btn btn-sm btn-outline hidden" id="clear-date-filter-btn">Reset Tanggal ✕</button>
         </div>
 
         <div class="ledger-list" id="cash-history-list"></div>
@@ -1254,19 +1257,33 @@
   <div class="modal-backdrop" id="backup-modal">
     <div class="modal-box">
       <div class="card-header">
-        <div class="card-title">💾 Backup &amp; Restore Data</div>
+        <div class="card-title">💾 Backup &amp; Restore File JSON</div>
         <button type="button" class="btn btn-outline btn-sm" id="close-backup-btn">✕</button>
       </div>
       <p class="card-desc" id="backup-summary-info">
-        Simpan cadangan file agar data Cash in Hand dan tugas bisa dipindah atau dipulihkan kapan saja antara PC kantor dan iPhone.
+        Ekspor seluruh data ke file JSON atau impor file cadangan lama langsung ke Firebase Firestore agar tidak ada data yang terlewat.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button type="button" class="btn btn-soft" id="copy-all-recap-btn">📋 Copy Rekap Kas &amp; PSB (Untuk WA / Notes)</button>
         <button type="button" class="btn btn-primary" id="download-json-btn">⬇️ Download Backup (.json)</button>
         <label class="btn btn-outline" style="cursor:pointer;">
-          ⬆️ Restore Backup (.json)
+          ⬆️ Restore / Import Backup (.json) ke Firebase
           <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden" />
         </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL (NO BROWSER confirm()) -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title" id="confirm-modal-title">Konfirmasi</div>
+      </div>
+      <p class="card-desc" id="confirm-modal-desc">Yakin ingin melanjutkan tindakan ini?</p>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="confirm-cancel-btn">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-ok-btn">Ya, Lanjutkan</button>
       </div>
     </div>
   </div>
@@ -1277,929 +1294,67 @@
   <!-- TOAST -->
   <div class="toast" id="toast">Tersimpan</div>
 
-  <script>
-    (function () {
-      'use strict';
-
-      // =====================================================================
-      // 0. GOOGLE DRIVE CLOUD AUTO-BACKUP CONFIG
-      // =====================================================================
-      const GOOGLE_CLIENT_ID = '919676223818-g6ffta61e5vmt85sni6p9kjf6ujf56sa.apps.googleusercontent.com';
-      const GOOGLE_DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email';
-      const DRIVE_BACKUP_FILENAME = 'PROXINET_Daily_Backup.json';
-      const DRIVE_SESSION_KEY = 'proxinet_gdrive_session_v1';
-
-      let gdrive = {
-        tokenClient: null,
-        accessToken: null,
-        expiresAt: 0,
-        email: '',
-        fileId: null,
-        isSyncing: false,
-        lastSyncTime: '',
-        syncTimer: null
-      };
-
-      // =====================================================================
-      // 1. STORAGE & AUTOMATIC MIGRATION (KEY: proxinet_daily_v1_data)
-      // =====================================================================
-      const MASTER_KEY = 'proxinet_daily_v1_data';
-      const LEGACY_KEYS = [
-        'proxinet_daily_master_v2',
-        'proxinet_daily_data',
-        'proxinetDaily',
-        'proxinet_mindful_state_v1'
-      ];
-
-      const MONTHS_ID = [
-        'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
-        'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
-      ];
-      const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
-
-      function getTodayISO() {
-        const d = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-      }
-
-      function getNowDateTimeLocal() {
-        const d = new Date();
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      }
-
-      function formatRupiah(num) {
-        const val = Number(num) || 0;
-        const sign = val < 0 ? '-' : '';
-        return `${sign}Rp ${Math.abs(val).toLocaleString('id-ID')}`;
-      }
-
-      function parseCleanNumber(raw) {
-        const digits = String(raw || '').replace(/[^\d]/g, '');
-        return Number(digits) || 0;
-      }
-
-      function formatDateTimeID(dtStr, fallbackTs) {
-        const d = dtStr ? new Date(dtStr) : new Date(fallbackTs || Date.now());
-        if (Number.isNaN(d.getTime())) return dtStr || '-';
-        const pad = (n) => String(n).padStart(2, '0');
-        return `${d.getDate()} ${MONTHS_ID[d.getMonth()].slice(0, 3)} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-      }
-
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(window.__toastTimer);
-        window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
-      }
-
-      function copyToClipboard(text, successMsg = '📋 Berhasil disalin!') {
-        if (navigator.clipboard && window.isSecureContext) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
-
-      function fallbackCopy(text, successMsg) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg);
-        } catch (e) {
-          showToast('Gagal menyalin teks.');
-        }
-        document.body.removeChild(ta);
-      }
-
-      function escapeHtml(str) {
-        return String(str || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
-
-      const DEFAULT_TASKS = [
-        {
-          id: 'def_1',
-          title: 'Input No. Seri ONU dari WA Teknisi ke Setting ERPRO',
-          priority: 2,
-          phases: ['all'],
-          note: 'Cek chat teknisi PSB hari ini agar perangkat langsung terdata.',
-          done: false
-        },
-        {
-          id: 'def_2',
-          title: 'Cek Status Paid ERPRO vs Mutasi Bank + Cek Ulang Angka (Anti-Typo)',
-          priority: 2,
-          phases: ['all'],
-          note: 'Pastikan nominal laporan bank & revenue klop sebelum dicentang.',
-          done: false
-        },
-        {
-          id: 'def_3',
-          title: 'Selesaikan Laporan Bulanan Billing Cabang & Kirim Email ke Pusat',
-          priority: 1,
-          phases: ['1-4'],
-          note: 'Batas maksimal tanggal 3–4 awal bulan.',
-          done: false
-        },
-        {
-          id: 'def_4',
-          title: 'Kirim Client List & Revenue Sharing LO ke Grup (Batas Konfirmasi 2 Hari)',
-          priority: 1,
-          phases: ['5-8'],
-          note: 'Tulis tegas: lewat 2 hari tanpa respon = data dianggap sudah benar.',
-          done: false
-        },
-        {
-          id: 'def_5',
-          title: 'Broadcast WA Pra-Isolir Bertahap (40–60 Pelanggan / Hari)',
-          priority: 2,
-          phases: ['5-8'],
-          note: 'Tgl 5 fokus pelanggan baru pasang bulan lalu; tgl 6–8 pelanggan reguler.',
-          done: false
-        },
-        {
-          id: 'def_6',
-          title: 'Terbitkan & Kirim Invoice Local Operator (Target Tgl 10)',
-          priority: 1,
-          phases: ['9-11'],
-          note: 'Susun di tgl 9, keluarkan invoice resmi ke PIC LO di tgl 10.',
-          done: false
-        },
-        {
-          id: 'def_7',
-          title: 'Rekonsiliasi Puncak Pembayaran & Setoran Tim Lapangan (Isolir 00.00)',
-          priority: 1,
-          phases: ['9-11'],
-          note: 'Amankan total fisik cash dulu, cocokkan skema paid, lalu input bertahap.',
-          done: false
-        },
-        {
-          id: 'def_8',
-          title: 'Hitung Uang Cash & Setor ke Kantor Bank BCA Terdekat',
-          priority: 1,
-          phases: ['10-12'],
-          note: 'Catat sebagai Pengeluaran -> Setor Tunai ke Bank BCA di tab Cash & History.',
-          done: false
-        },
-        {
-          id: 'def_9',
-          title: 'Cetak Voucher Received & Voucher Payment (Cicil Terukur Anti-Burnout)',
-          priority: 3,
-          phases: ['10-12'],
-          note: 'Bagi sesi 30–45 menit per batch agar selesai 1–2 hari tanpa kelelahan.',
-          done: false
-        },
-        {
-          id: 'def_10',
-          title: 'Broadcast WA Pelanggan Terisolir / Suspend (Tgl 13–15)',
-          priority: 1,
-          phases: ['13-15'],
-          note: 'Gunakan template WIFI PROXINET + lampirkan nominal tagihan.',
-          done: false
-        },
-        {
-          id: 'def_11',
-          title: 'Broadcast WA Pra-DC Pelanggan Nunggak 2 Bulan (Tgl 25–27)',
-          priority: 1,
-          phases: ['25-27', 'end'],
-          note: 'Gunakan template singkat mudah dipahami sebelum putus total akhir bulan.',
-          done: false
-        },
-        {
-          id: 'def_12',
-          title: 'HARD LOCK: Putus / DC Pelanggan Nunggak 2 Bulan di ERPRO (Max 23.59)',
-          priority: 1,
-          phases: ['25-27', 'end'],
-          note: 'Wajib beres sebelum ganti tanggal 1 di sistem ERPRO!',
-          done: false
-        },
-        {
-          id: 'def_13',
-          title: 'Cicilan 60–80% Laporan Bulanan Billing Sesuai Mutasi yang Ada',
-          priority: 3,
-          phases: ['25-27', 'end'],
-          note: 'Mulai 1 langkah kecil setelah kirim voucher fisik ke pusat.',
-          done: false
-        }
-      ];
-
-      let state = {
-        phasePreview: 'auto',
-        burnoutOnly: false,
-        updatedAt: Date.now(),
-        tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
-        taskHistory: [],
-        psb: {
-          date: getTodayISO(),
-          todayCount: 1,
-          monthTotal: 29,
-          dcCount: 0,
-          dcMassal: 0,
-          status: 'waiting'
-        },
-        wa: {
-          template: 'pra_isolir',
-          customTemplates: {},
-          filter: 'all',
-          search: '',
-          sentDate: getTodayISO(),
-          sentToday: 0,
-          rawHeaders: [],
-          rawRows: [],
-          mapping: { name: 0, id: 1, bill: 2, phone: 3 },
-          queue: [],
-          history: []
-        },
-        cash: {
-          filter: 'all',
-          search: '',
-          entries: []
-        }
-      };
-
-      function normalizeCashEntry(item, idx) {
-        // Support both new schema (flow: 'in'|'out', subCategory) and older schemas
-        if (item.flow === 'in' || item.flow === 'out') {
-          return {
-            id: item.id || `cash_${Date.now()}_${idx}`,
-            flow: item.flow,
-            subCategory: item.subCategory || (item.flow === 'in' ? 'tech_deposit' : 'bca_deposit'),
-            status: item.status || 'received', // for 'in': 'received' | 'pending'; for 'out' loan: 'active' | 'returned'; for 'out' expense/bca: 'completed'
-            person: String(item.person || 'Tanpa Nama').trim(),
-            amount: Number(item.amount) || 0,
-            dateTime: item.dateTime || getNowDateTimeLocal(),
-            note: String(item.note || '').trim(),
-            createdAt: Number(item.createdAt) || Date.now() - idx * 1000
-          };
-        }
-
-        const rawCat = item.category || item.type || 'tech_deposit';
-        let flow = 'in';
-        let subCategory = 'tech_deposit';
-        let status = 'received';
-
-        if (rawCat === 'bank_deposit' || rawCat === 'bank_out' || rawCat === 'expense') {
-          flow = 'out';
-          subCategory = 'bca_deposit';
-          status = 'completed';
-        } else if (rawCat === 'staff_loan' || rawCat === 'loan') {
-          flow = 'out';
-          subCategory = 'staff_loan';
-          status = item.done || item.settled ? 'returned' : 'active';
-        } else if (rawCat === 'customer_cash' || rawCat === 'customer') {
-          flow = 'in';
-          subCategory = 'customer_cash';
-          status = 'received';
-        } else {
-          flow = 'in';
-          subCategory = 'tech_deposit';
-          status = item.status === 'pending' ? 'pending' : 'received';
-        }
-
-        const ts = Number(item.createdAt) || Date.now() - idx * 1000;
-        return {
-          id: item.id || `cash_${ts}_${idx}`,
-          flow,
-          subCategory,
-          status,
-          person: String(item.person || item.name || 'Tanpa Nama').trim(),
-          amount: Number(item.amount) || 0,
-          dateTime: item.dateTime || item.dateTimeStr || getNowDateTimeLocal(),
-          note: String(item.note || '').trim(),
-          createdAt: ts
-        };
-      }
-
-      function loadAndMigrateState() {
-        try {
-          const rawMaster = localStorage.getItem(MASTER_KEY);
-          if (rawMaster) {
-            const parsed = JSON.parse(rawMaster);
-            state = {
-              ...state,
-              ...parsed,
-              psb: { ...state.psb, ...(parsed.psb || {}) },
-              wa: { ...state.wa, ...(parsed.wa || {}), mapping: { ...state.wa.mapping, ...(parsed.wa?.mapping || {}) } },
-              cash: { ...state.cash, ...(parsed.cash || {}) }
-            };
-            state.cash.entries = (state.cash.entries || []).map((e, i) => normalizeCashEntry(e, i));
-          }
-        } catch (e) {
-          console.warn('Master load warning:', e);
-        }
-
-        // Recover any legacy entries from previous versions
-        const existingIds = new Set((state.cash.entries || []).map((e) => e.id));
-        const recovered = [];
-
-        LEGACY_KEYS.forEach((key) => {
-          try {
-            const raw = localStorage.getItem(key);
-            if (!raw) return;
-            const parsed = JSON.parse(raw);
-            const oldCash = parsed?.cash?.entries || parsed?.cashEntries || [];
-            if (Array.isArray(oldCash)) {
-              oldCash.forEach((entry, idx) => {
-                const norm = normalizeCashEntry(entry, idx);
-                if (norm.amount > 0 && !existingIds.has(norm.id)) {
-                  existingIds.add(norm.id);
-                  recovered.push(norm);
-                }
-              });
-            }
-          } catch (e) {
-            console.warn('Legacy skip:', key);
-          }
-        });
-
-        if (recovered.length > 0) {
-          state.cash.entries = [...recovered, ...(state.cash.entries || [])];
-        }
-
-        const today = getTodayISO();
-        if (state.psb.date !== today) {
-          state.psb.date = today;
-          state.psb.status = 'waiting';
-        }
-        if (state.wa.sentDate !== today) {
-          state.wa.sentDate = today;
-          state.wa.sentToday = 0;
-        }
-
-        saveState();
-      }
-
-      function saveState(skipCloudSync = false) {
-        try {
-          state.updatedAt = Date.now();
-          localStorage.setItem(MASTER_KEY, JSON.stringify(state));
-        } catch (e) {
-          console.warn('Save state warning:', e);
-        }
-        if (!skipCloudSync) {
-          scheduleDriveAutoBackup();
-        }
-      }
-
-      // =====================================================================
-      // 1B. GOOGLE DRIVE AUTO-BACKUP & AUTO-RESTORE ENGINE
-      // =====================================================================
-      function updateCloudUI(statusType, customMsg) {
-        const bar = document.getElementById('cloud-sync-bar');
-        const pill = document.getElementById('cloud-status-pill');
-        const label = document.getElementById('cloud-user-label');
-        const loginBtn = document.getElementById('google-login-btn');
-        const connectedActions = document.getElementById('cloud-connected-actions');
-
-        const isSignedIn = Boolean(gdrive.accessToken && Date.now() < gdrive.expiresAt);
-
-        if (!isSignedIn) {
-          bar.classList.remove('connected');
-          loginBtn.classList.remove('hidden');
-          connectedActions.classList.add('hidden');
-          if (statusType === 'expired') {
-            pill.className = 'pill pill-amber';
-            pill.textContent = '⚠️ Sesi Gmail Berakhir';
-            label.textContent = customMsg || 'Klik "Login Gmail & Auto-Backup" untuk menyambungkan kembali.';
-          } else {
-            pill.className = 'pill';
-            pill.textContent = '☁️ Cloud Belum Terhubung';
-            label.textContent = customMsg || 'Login Gmail untuk auto-backup otomatis ke Google Drive (aman saat mati lampu)';
-          }
-          return;
-        }
-
-        bar.classList.add('connected');
-        loginBtn.classList.add('hidden');
-        connectedActions.classList.remove('hidden');
-
-        if (statusType === 'syncing') {
-          pill.className = 'pill pill-amber';
-          pill.textContent = '⏳ Menyimpan ke Drive...';
-        } else if (statusType === 'error') {
-          pill.className = 'pill pill-urgent';
-          pill.textContent = '⚠️ Gagal Sync Drive';
-        } else {
-          pill.className = 'pill pill-green';
-          pill.textContent = `☁️ Tersinkron ke Drive${gdrive.lastSyncTime ? ' • ' + gdrive.lastSyncTime : ''}`;
-        }
-
-        label.textContent = customMsg || (gdrive.email ? `Akun: ${gdrive.email} (${DRIVE_BACKUP_FILENAME})` : `Terhubung ke Google Drive`);
-      }
-
-      function saveDriveSession() {
-        try {
-          sessionStorage.setItem(
-            DRIVE_SESSION_KEY,
-            JSON.stringify({
-              accessToken: gdrive.accessToken,
-              expiresAt: gdrive.expiresAt,
-              email: gdrive.email,
-              fileId: gdrive.fileId,
-              lastSyncTime: gdrive.lastSyncTime
-            })
-          );
-        } catch (e) {
-          console.warn('Session save skipped:', e);
-        }
-      }
-
-      function restoreDriveSession() {
-        try {
-          const raw = sessionStorage.getItem(DRIVE_SESSION_KEY);
-          if (!raw) return;
-          const saved = JSON.parse(raw);
-          if (saved && saved.accessToken && Date.now() < saved.expiresAt) {
-            gdrive.accessToken = saved.accessToken;
-            gdrive.expiresAt = saved.expiresAt;
-            gdrive.email = saved.email || '';
-            gdrive.fileId = saved.fileId || null;
-            gdrive.lastSyncTime = saved.lastSyncTime || '';
-            updateCloudUI('synced');
-          } else if (saved && saved.email) {
-            updateCloudUI('expired', `Sesi ${saved.email} habis — klik Login Gmail untuk lanjut auto-sync.`);
-          }
-        } catch (e) {
-          console.warn('Session restore skipped:', e);
-        }
-      }
-
-      function initGoogleAuth() {
-        if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
-          setTimeout(initGoogleAuth, 600);
-          return;
-        }
-        gdrive.tokenClient = google.accounts.oauth2.initTokenClient({
-          client_id: GOOGLE_CLIENT_ID,
-          scope: GOOGLE_DRIVE_SCOPE,
-          callback: async (resp) => {
-            if (resp.error) {
-              showToast('Login Google dibatalkan atau gagal.');
-              updateCloudUI('error', `Error login: ${resp.error}`);
-              return;
-            }
-            gdrive.accessToken = resp.access_token;
-            gdrive.expiresAt = Date.now() + ((Number(resp.expires_in) || 3500) - 60) * 1000;
-            updateCloudUI('syncing', 'Menghubungkan ke Google Drive...');
-
-            await fetchGoogleUserEmail();
-            saveDriveSession();
-            await syncWithDriveOnLogin();
-          }
-        });
-      }
-
-      async function fetchGoogleUserEmail() {
-        if (!gdrive.accessToken) return;
-        try {
-          const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-            headers: { Authorization: `Bearer ${gdrive.accessToken}` }
-          });
-          if (res.ok) {
-            const profile = await res.json();
-            gdrive.email = profile.email || '';
-          }
-        } catch (e) {
-          console.warn('Userinfo fetch skipped:', e);
-        }
-      }
-
-      async function findDriveBackupFile() {
-        const q = encodeURIComponent(`name='${DRIVE_BACKUP_FILENAME}' and trashed=false`);
-        const url = `https://www.googleapis.com/drive/v3/files?q=${q}&spaces=drive&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc`;
-        const res = await fetch(url, {
-          headers: { Authorization: `Bearer ${gdrive.accessToken}` }
-        });
-        if (res.status === 401) {
-          gdrive.accessToken = null;
-          updateCloudUI('expired');
-          throw new Error('Token expired');
-        }
-        if (!res.ok) throw new Error('Gagal mencari file di Drive');
-        const data = await res.json();
-        return Array.isArray(data.files) && data.files.length > 0 ? data.files[0] : null;
-      }
-
-      async function downloadDriveBackupContent(fileId) {
-        const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
-          headers: { Authorization: `Bearer ${gdrive.accessToken}` }
-        });
-        if (!res.ok) throw new Error('Gagal mengunduh backup dari Drive');
-        return await res.json();
-      }
-
-      async function uploadDriveBackup(silent = true) {
-        if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) {
-          if (gdrive.email) updateCloudUI('expired');
-          return;
-        }
-        if (gdrive.isSyncing) return;
-        gdrive.isSyncing = true;
-        updateCloudUI('syncing');
-
-        try {
-          if (!gdrive.fileId) {
-            const existing = await findDriveBackupFile();
-            if (existing) gdrive.fileId = existing.id;
-          }
-
-          const payloadObj = {
-            app: 'PROXINET Daily',
-            exportedAt: new Date().toISOString(),
-            updatedAt: state.updatedAt || Date.now(),
-            state
-          };
-          const jsonStr = JSON.stringify(payloadObj, null, 2);
-
-          const metadata = {
-            name: DRIVE_BACKUP_FILENAME,
-            mimeType: 'application/json'
-          };
-          const boundary = '-------proxinet_drive_boundary_919676';
-          const multipartBody =
-            `--${boundary}\r\n` +
-            `Content-Type: application/json; charset=UTF-8\r\n\r\n` +
-            `${JSON.stringify(metadata)}\r\n` +
-            `--${boundary}\r\n` +
-            `Content-Type: application/json\r\n\r\n` +
-            `${jsonStr}\r\n` +
-            `--${boundary}--`;
-
-          const uploadUrl = gdrive.fileId
-            ? `https://www.googleapis.com/upload/drive/v3/files/${gdrive.fileId}?uploadType=multipart`
-            : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart`;
-          const method = gdrive.fileId ? 'PATCH' : 'POST';
-
-          const res = await fetch(uploadUrl, {
-            method,
-            headers: {
-              Authorization: `Bearer ${gdrive.accessToken}`,
-              'Content-Type': `multipart/related; boundary=${boundary}`
-            },
-            body: multipartBody
-          });
-
-          if (res.status === 401) {
-            gdrive.accessToken = null;
-            updateCloudUI('expired');
-            return;
-          }
-          if (!res.ok) throw new Error('Upload ke Drive gagal');
-
-          const result = await res.json();
-          if (result && result.id) gdrive.fileId = result.id;
-
-          const now = new Date();
-          const pad = (n) => String(n).padStart(2, '0');
-          gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
-          saveDriveSession();
-          updateCloudUI('synced');
-          if (!silent) showToast(`☁️ Tersinkron ke Google Drive (${gdrive.lastSyncTime})!`);
-        } catch (err) {
-          console.warn('Drive upload error:', err);
-          updateCloudUI('error', 'Gagal menyimpan ke Drive — klik Sync Sekarang untuk coba lagi.');
-          if (!silent) showToast('⚠️ Gagal sync ke Google Drive.');
-        } finally {
-          gdrive.isSyncing = false;
-        }
-      }
-
-      function applyIncomingCloudState(incoming) {
-        if (!incoming || typeof incoming !== 'object') return false;
-        state = {
-          ...state,
-          ...incoming,
-          psb: { ...state.psb, ...(incoming.psb || {}) },
-          wa: {
-            ...state.wa,
-            ...(incoming.wa || {}),
-            mapping: { ...state.wa.mapping, ...(incoming.wa?.mapping || {}) }
-          },
-          cash: { ...state.cash, ...(incoming.cash || {}) }
-        };
-        state.cash.entries = (state.cash.entries || []).map((item, idx) => normalizeCashEntry(item, idx));
-        saveState(true);
-        renderAll();
-        return true;
-      }
-
-      async function syncWithDriveOnLogin() {
-        try {
-          const existing = await findDriveBackupFile();
-          if (!existing) {
-            // First time connecting this Google Drive: upload current local data immediately
-            await uploadDriveBackup(true);
-            showToast('☁️ Terhubung! Data saat ini otomatis dicadangkan ke Google Drive.');
-            return;
-          }
-
-          gdrive.fileId = existing.id;
-          const cloudData = await downloadDriveBackupContent(existing.id);
-          const incomingState = cloudData?.state ? cloudData.state : cloudData;
-          const cloudTime = Number(cloudData?.updatedAt || incomingState?.updatedAt || 0);
-          const localTime = Number(state.updatedAt || 0);
-
-          const localHasData =
-            (state.cash?.entries?.length || 0) > 0 ||
-            (state.wa?.queue?.length || 0) > 0 ||
-            (state.wa?.history?.length || 0) > 0 ||
-            (state.taskHistory?.length || 0) > 0;
-
-          if (!localHasData || cloudTime > localTime) {
-            applyIncomingCloudState(incomingState);
-            const now = new Date();
-            const pad = (n) => String(n).padStart(2, '0');
-            gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
-            saveDriveSession();
-            updateCloudUI('synced');
-            showToast('☁️ Data terbaru dari Google Drive berhasil dipulihkan!');
-          } else {
-            // Local data is newer than cloud: push local updates to Drive
-            await uploadDriveBackup(true);
-            showToast('☁️ Data lokal terbaru berhasil disinkronkan ke Google Drive!');
-          }
-        } catch (err) {
-          console.warn('Initial Drive sync error:', err);
-          updateCloudUI('error', 'Terhubung, namun gagal memeriksa file Drive.');
-        }
-      }
-
-      function scheduleDriveAutoBackup() {
-        if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) return;
-        clearTimeout(gdrive.syncTimer);
-        gdrive.syncTimer = setTimeout(() => {
-          uploadDriveBackup(true);
-        }, 2000);
-      }
-
-      // =====================================================================
-      // 2. TAB 1: HARI INI
-      // =====================================================================
-      function detectCurrentPhase() {
-        if (state.phasePreview !== 'auto') return state.phasePreview;
-        const d = new Date();
-        const day = d.getDate();
-        const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
-        if (day <= 4) return '1-4';
-        if (day <= 8) return '5-8';
-        if (day <= 11) return '9-11';
-        if (day <= 12) return '10-12';
-        if (day <= 15) return '13-15';
-        if (day >= 25 && day <= 27) return '25-27';
-        if (day >= lastDay - 3) return 'end';
-        return 'daily';
-      }
-
-      const PHASE_LABELS = {
-        '1-4': 'Tgl 1–4 • Fokus Laporan Bulanan ke Pusat',
-        '5-8': 'Tgl 1–8 • Masa Tenggang Pra-Isolir & Rekap LO',
-        '9-11': 'Tgl 9–11 • Puncak Bayar, Invoice LO & Isolir',
-        '10-12': 'Tgl 10–12+ • Setor Bank BCA & Cetak Voucher',
-        '13-15': 'Tgl 13–15 • BC Pelanggan Terisolir / Suspend',
-        '25-27': 'Tgl 25–27 • BC Pra-DC (Nunggak 2 Bulan)',
-        'end': 'Tgl 25–Akhir Bulan • Cicilan & Hard Lock DC',
-        'daily': 'Ritme Harian • Anti-Freeze & Anti-Typo'
-      };
-
-      function getVisibleTasks() {
-        const phase = detectCurrentPhase();
-        return state.tasks
-          .filter((t) => {
-            if (t.custom) return true;
-            if (t.phases.includes('all')) return true;
-            if (phase === '10-12' && t.phases.includes('9-11') && new Date().getDate() <= 11) return true;
-            return t.phases.includes(phase);
-          })
-          .filter((t) => (!state.burnoutOnly ? true : t.priority === 3))
-          .sort((a, b) => {
-            if (a.done !== b.done) return a.done ? 1 : -1;
-            if (a.priority !== b.priority) return a.priority - b.priority;
-            return 0;
-          });
-      }
-
-      function buildPsbFormattedText() {
-        const now = new Date();
-        const day = now.getDate();
-        const monthName = MONTHS_ID[now.getMonth()];
-        const monthUpper = monthName.toUpperCase();
-        const year = now.getFullYear();
-
-        return `Berikut Terlampir Data Summary Client List, Data Disconnect & Data Pelanggan PSB Waiting List terupdate
-Cabang Tanjung Balai Karimun
-
-Update Tanggal ${day} ${monthUpper} ${year}
-* PSB ${state.psb.todayCount}
-* *Total PSB ${monthName}= ${state.psb.monthTotal}*
-* Disconnect ${state.psb.dcCount} Pelanggan
-* Disconnect Massal ${state.psb.dcMassal} Pelanggan (Data Tunggakan Putus bulan ${monthName} ${year})`;
-      }
-
-      function renderTodayTab() {
-        const now = new Date();
-        const dateStr = `${DAYS_ID[now.getDay()]}, ${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
-        document.getElementById('today-date-label').textContent = `${dateStr} • Cabang Tanjung Balai Karimun`;
-
-        const phase = detectCurrentPhase();
-        document.getElementById('active-phase-badge').textContent = `🌸 ${PHASE_LABELS[phase] || PHASE_LABELS.daily}`;
-        document.getElementById('phase-selector').value = state.phasePreview;
-
-        const burnoutBtn = document.getElementById('burnout-toggle-btn');
-        if (state.burnoutOnly) {
-          burnoutBtn.classList.add('btn-active-filter');
-          burnoutBtn.textContent = '🌿 Mode Ringan Aktif (Tampilkan Semua)';
-        } else {
-          burnoutBtn.classList.remove('btn-active-filter');
-          burnoutBtn.textContent = '🌿 Lagi Burn Out? Tugas Ringan (<15m)';
-        }
-
-        const visibleTasks = getVisibleTasks();
-        const nextTask = visibleTasks.find((t) => !t.done);
-        const nextTitleEl = document.getElementById('next-step-title');
-        const nextTagEl = document.getElementById('next-step-tag');
-        const nextDoneBtn = document.getElementById('next-step-done-btn');
-
-        if (nextTask) {
-          nextTagEl.textContent =
-            nextTask.priority === 1
-              ? 'PRIORITAS URGENT PERTAMA'
-              : nextTask.priority === 3
-              ? 'LANGKAH RINGAN (<15 MENIT)'
-              : 'LANGKAH BERIKUTNYA';
-          nextTitleEl.textContent = nextTask.title;
-          nextDoneBtn.classList.remove('hidden');
-          nextDoneBtn.onclick = () => toggleTaskDone(nextTask.id);
-        } else {
-          nextTagEl.textContent = 'TENANG & TERKENDALI';
-          nextTitleEl.textContent = state.burnoutOnly
-            ? 'Tidak ada tugas ringan tersisa. Tarik napas sebentar!'
-            : 'Semua tugas di fase ini sudah beres!';
-          nextDoneBtn.classList.add('hidden');
-        }
-
-        document.getElementById('psb-today-input').value = state.psb.todayCount;
-        document.getElementById('psb-total-input').value = state.psb.monthTotal;
-        document.getElementById('dc-today-input').value = state.psb.dcCount;
-        document.getElementById('dc-massal-input').value = state.psb.dcMassal;
-        document.getElementById('psb-preview-text').textContent = buildPsbFormattedText();
-
-        const psbPill = document.getElementById('psb-status-pill');
-        if (state.psb.status === 'sent') {
-          psbPill.textContent = '✓ Sudah Terkirim';
-          psbPill.className = 'pill pill-green';
-        } else {
-          psbPill.textContent = 'Wajib Sebelum 16.00';
-          psbPill.className = 'pill pill-pink';
-        }
-
-        const listEl = document.getElementById('active-task-list');
-        if (visibleTasks.length === 0) {
-          listEl.innerHTML = `<div class="empty-state">Tidak ada tugas di filter ini. Klik <strong>+ Tambah Tugas</strong> jika ada permintaan dadakan dari atasan.</div>`;
-        } else {
-          listEl.innerHTML = visibleTasks
-            .map((t) => {
-              const prioPill =
-                t.priority === 1
-                  ? '<span class="pill pill-urgent">Urgent</span>'
-                  : t.priority === 3
-                  ? '<span class="pill pill-green">Ringan &lt;15m</span>'
-                  : '<span class="pill pill-pink">Rutin / Minggu Ini</span>';
-              const duePill = t.dueDate ? `<span class="pill">Tenggat: ${t.dueDate}</span>` : '';
-              const customPill = t.custom ? '<span class="pill">Tugas Tambahan</span>' : '';
-
-              return `
-                <div class="task-item ${t.priority === 1 && !t.done ? 'urgent' : ''} ${t.done ? 'done' : ''}">
-                  <button type="button" class="task-checkbox" data-toggle-task="${t.id}" aria-label="Centang tugas">${t.done ? '✓' : ''}</button>
-                  <div class="task-body">
-                    <div class="task-title">${escapeHtml(t.title)}</div>
-                    <div class="task-meta">${prioPill}${duePill}${customPill}</div>
-                    ${t.note ? `<div class="task-note">${escapeHtml(t.note)}</div>` : ''}
-                  </div>
-                  ${
-                    t.custom
-                      ? `<div class="task-actions">
-                          <button type="button" class="btn btn-outline btn-sm" data-edit-task="${t.id}" title="Edit">✎</button>
-                          <button type="button" class="btn btn-outline btn-sm" data-del-task="${t.id}" title="Hapus">✕</button>
-                        </div>`
-                      : ''
-                  }
-                </div>
-              `;
-            })
-            .join('');
-        }
-
-        listEl.querySelectorAll('[data-toggle-task]').forEach((btn) => {
-          btn.onclick = () => toggleTaskDone(btn.dataset.toggleTask);
-        });
-        listEl.querySelectorAll('[data-edit-task]').forEach((btn) => {
-          btn.onclick = () => openEditTaskForm(btn.dataset.editTask);
-        });
-        listEl.querySelectorAll('[data-del-task]').forEach((btn) => {
-          btn.onclick = () => {
-            state.tasks = state.tasks.filter((x) => x.id !== btn.dataset.delTask);
-            saveState();
-            renderTodayTab();
-            showToast('Tugas dihapus.');
-          };
-        });
-
-        // Completed History
-        const histCountEl = document.getElementById('task-history-count');
-        const histEl = document.getElementById('completed-task-history');
-        histCountEl.textContent = state.taskHistory.length;
-
-        if (state.taskHistory.length === 0) {
-          histEl.innerHTML = `<div class="empty-state">Belum ada riwayat tugas yang dicentang selesai.</div>`;
-        } else {
-          histEl.innerHTML = state.taskHistory
-            .slice(0, 40)
-            .map(
-              (h) => `
-              <div class="task-item done">
-                <span class="task-checkbox" style="cursor:default;">✓</span>
-                <div class="task-body">
-                  <div class="task-title">${escapeHtml(h.title)}</div>
-                  <div class="task-meta">
-                    <span class="pill pill-green">Selesai: ${formatDateTimeID(null, h.completedAt)}</span>
-                  </div>
-                </div>
-                ${
-                  h.taskId
-                    ? `<button type="button" class="btn btn-outline btn-sm" data-restore-hist="${h.id}" title="Kembalikan">↺</button>`
-                    : ''
-                }
-              </div>
-            `
-            )
-            .join('');
-
-          histEl.querySelectorAll('[data-restore-hist]').forEach((btn) => {
-            btn.onclick = () => {
-              const histItem = state.taskHistory.find((x) => x.id === btn.dataset.restoreHist);
-              if (histItem) {
-                const task = state.tasks.find((t) => t.id === histItem.taskId);
-                if (task) task.done = false;
-                state.taskHistory = state.taskHistory.filter((x) => x.id !== histItem.id);
-                saveState();
-                renderTodayTab();
-                showToast('↺ Tugas dikembalikan ke daftar aktif.');
-              }
-            };
-          });
-        }
-      }
-
-      function toggleTaskDone(id) {
-        const task = state.tasks.find((t) => t.id === id);
-        if (!task) return;
-        task.done = !task.done;
-        if (task.done) {
-          state.taskHistory.unshift({
-            id: `hist_${Date.now()}`,
-            taskId: task.id,
-            title: task.title,
-            completedAt: Date.now()
-          });
-          showToast('✓ Mantap! Tugas dicentang selesai.');
-        }
-        saveState();
-        renderTodayTab();
-      }
-
-      function openEditTaskForm(id) {
-        const task = state.tasks.find((t) => t.id === id);
-        if (!task) return;
-        document.getElementById('custom-task-form').classList.remove('hidden');
-        document.getElementById('edit-task-id').value = task.id;
-        document.getElementById('task-title-input').value = task.title;
-        document.getElementById('task-priority-input').value = String(task.priority);
-        document.getElementById('task-due-input').value = task.dueDate || '';
-        document.getElementById('task-note-input').value = task.note || '';
-        document.getElementById('save-task-btn').textContent = 'Update Tugas';
-      }
-
-      // =====================================================================
-      // 3. TAB 2: WA BROADCAST
-      // =====================================================================
-      const DEFAULT_WA_TEMPLATES = {
-        pra_isolir: `Selamat Pagi pelanggan terbaik PROXINET KARIMUN☺️
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signOut,
+      onAuthStateChanged,
+      setPersistence,
+      browserLocalPersistence
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      collection,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =====================================================================
+    // 1. FIREBASE CONFIGURATION & INITIALIZATION
+    // =====================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAugbmJSH9gCh03Ixbd740IkattfaKc4KM",
+      authDomain: "proxi-daily-todolist.firebaseapp.com",
+      projectId: "proxi-daily-todolist",
+      storageBucket: "proxi-daily-todolist.firebasestorage.app",
+      messagingSenderId: "579678377373",
+      appId: "1:579678377373:web:0d2e2f7eb3488e7ccd0b74"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: 'select_account' });
+
+    // Ensure session stays logged in across browser restarts on PC & iPhone
+    setPersistence(auth, browserLocalPersistence).catch((err) => {
+      console.warn('Persistence setup warning:', err);
+    });
+
+    // =====================================================================
+    // 2. CONSTANTS, DEFAULTS & HELPERS
+    // =====================================================================
+    const MONTHS_ID = [
+      'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
+      'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
+    ];
+    const DAYS_ID = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    const DEFAULT_WA_TEMPLATES = {
+      pra_isolir: `Selamat Pagi pelanggan terbaik PROXINET KARIMUN☺️
 
 Berikut kami informasikan tagihan bulanan Anda:
-👤 Bapak/Ibu: *{NAMA}*
-🆔 ID Pelanggan: *{ID}*
-💰 Tagihan: *{TAGIHAN}*
+👤 Bapak/Ibu: *{nama}*
+🆔 ID Pelanggan: *{id}*
+💰 Tagihan: *{tagihan}*
 
 Mohon lakukan pelunasan sebelum jatuh tempo ya. Pembayaran dapat dilakukan setiap awal bulan antara tanggal 1 - 8 setiap bulannya guna menghindari suspend (isolir internet sementara) otomatis oleh sistem.
 
@@ -2208,1020 +1363,1514 @@ Pembayaran bisa tunai langsung di kantor, atau lebih praktis via transfer melalu
 Jika sudah bayar, mohon kirimkan bukti transfernya ke nomor ini. Kalau ada pertanyaan atau kendala seputar jaringan, langsung balas pesan ini saja ya.
 
 Terima kasih banyak atas kerja samanya! 🙏🏼😊`,
-        suspend: `Halo Pak/Ibu *{NAMA}*, pemberitahuan dari *WIFI PROXINET*
+      suspend: `Halo Kak *{nama}* (ID: *{id}*), pemberitahuan dari *PROXINET KARIMUN* 🙏🏼
 
-Layanan internet Bapak/Ibu terputus sementara karena tagihan bulan ini belum dibayarkan (jatuh tempo tgl 10). Tidak ada denda keterlambatan ya Kak.
+Layanan internet Kakak saat ini sedang terisolir (suspend) sementara karena tagihan bulan ini belum terbayarkan.
 
-- ID Pelanggan: *{ID}*
-- Total Tagihan: *{TAGIHAN}*
+Kira-kira kapan estimasi Kakak bisa melakukan pembayaran? Biar begitu pembayaran masuk, internetnya bisa langsung kami aktifkan kembali ya Kak. Jika ada kendala atau butuh info lebih lanjut, langsung balas pesan ini saja. Terima kasih 😊`,
+      pra_dc: `Halo Kak *{nama}* (ID: *{id}*), pengingat dari *PROXINET KARIMUN* 🙏🏼
 
-*Kira-kira kapan estimasi Kakak akan melakukan pembayaran?*
-Biar nanti begitu Kakak transfer, internetnya bisa langsung kami nyalakan/aktifkan kembali.
+Karena tagihan sudah menunggak 2 bulan, layanan internet Kakak yang sedang terisolir akan diputus permanen (DC) di akhir bulan ini apabila belum ada pembayaran.
 
-Terima kasih atas kerjasamanya!`,
-        pra_dc: `Halo Pak/Ibu *{NAMA}* (ID: *{ID}*), info dari *WIFI PROXINET*
+Mohon konfirmasinya ya Kak kalau berencana melakukan pelunasan agar nomor pelanggan tidak terhapus dari sistem. Terima kasih atas perhatiannya 😊`
+    };
 
-Karena belum bayar 2 bulan, internet Anda yang sedang mati ini *akan diputus total di akhir bulan ini* kalau belum dibayar.
+    const DEFAULT_TASKS = [
+      {
+        id: 'def_setoran',
+        title: 'Cek setoran teknisi & cocokkan dengan uang fisik di tangan',
+        priority: 1,
+        phases: ['all'],
+        note: 'Pastikan setiap setoran langsung dicatat di tab Cash & History.'
+      },
+      {
+        id: 'def_onu',
+        title: 'Input No. Seri ONU dari WA Teknisi ke Setting ERPRO',
+        priority: 2,
+        phases: ['all'],
+        note: 'Cek chat teknisi PSB hari ini agar perangkat langsung terdata.'
+      },
+      {
+        id: 'def_psb_dc',
+        title: 'Update data PSB & DC harian (Kirim ke grup sebelum 16.00 WIB)',
+        priority: 1,
+        phases: ['all'],
+        note: 'Gunakan format ringkasan di bawah agar angka konsisten.'
+      },
+      {
+        id: 'def_gudang',
+        title: 'Cek stok ONT / Dropcore gudang bersama tim teknis',
+        priority: 3,
+        phases: ['all'],
+        note: 'Pastikan stok perangkat pemasangan baru aman.'
+      },
+      {
+        id: 'def_rekap_lo',
+        title: 'Rekap laporan LO & kirim sebelum tanggal 5',
+        priority: 1,
+        phases: ['5-8'],
+        note: 'Sertakan batas konfirmasi agar tim LO segera cross-check.'
+      },
+      {
+        id: 'def_bc_pra_isolir',
+        title: 'Kirim broadcast WA Pra-Isolir bertahap (Tgl 1–8)',
+        priority: 1,
+        phases: ['5-8'],
+        note: 'Gunakan template PROXINET KARIMUN dengan nominal tagihan.'
+      },
+      {
+        id: 'def_bc_suspend',
+        title: 'Kirim broadcast WA Pemberitahuan Isolir / Suspend (Tgl 13–15)',
+        priority: 1,
+        phases: ['13-15'],
+        note: 'Pesan sopan tanpa nominal agar bisa disesuaikan jika ada diskon.'
+      },
+      {
+        id: 'def_bc_pradc',
+        title: 'Kirim broadcast WA Pengingat Pra-DC (Tgl 25–27)',
+        priority: 1,
+        phases: ['25-27'],
+        note: 'Ingatkan pelanggan tunggakan 2 bulan sebelum pemutusan akhir bulan.'
+      }
+    ];
 
-- Yang harus dibayar: *{TAGIHAN}*
+    let currentUser = null;
+    let unsubscribers = [];
 
-Kalau sudah bayar, kirim foto bukti bayarnya ke WA ini ya. Terima kasih!`
+    // Local reactive cache fed by Firestore onSnapshot (or local fallback if logged out)
+    let appState = {
+      phasePreview: 'auto',
+      burnoutOnly: false,
+      cashTransactions: [],
+      broadcastQueue: [],
+      checklistDoc: {
+        completedIds: [],
+        customTasks: [],
+        psbToday: 0,
+        psbTotal: 0,
+        dcToday: 0,
+        dcMassal: 0,
+        officeNote: ''
+      },
+      templates: { ...DEFAULT_WA_TEMPLATES },
+      waTemplateSelected: 'pra_isolir',
+      waFilter: 'all',
+      waSearch: '',
+      waRawHeaders: [],
+      waRawRows: [],
+      waMapping: { name: 0, id: 1, bill: 2, phone: 3 },
+      cashFilter: 'all',
+      cashSearch: '',
+      cashDateFilter: ''
+    };
+
+    function getTodayISO() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function getNowDateTimeLocal() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function formatRupiah(num) {
+      const val = Number(num) || 0;
+      const sign = val < 0 ? '-' : '';
+      return `${sign}Rp ${Math.abs(val).toLocaleString('id-ID')}`;
+    }
+
+    function parseCleanNumber(raw) {
+      const digits = String(raw || '').replace(/[^\d]/g, '');
+      return Number(digits) || 0;
+    }
+
+    function formatDateTimeID(dtStr, fallbackTs) {
+      const d = dtStr ? new Date(dtStr) : new Date(fallbackTs || Date.now());
+      if (Number.isNaN(d.getTime())) return dtStr || '-';
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getDate()} ${MONTHS_ID[d.getMonth()].slice(0, 3)} ${d.getFullYear()}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    function copyToClipboard(text, successMsg = '📋 Berhasil disalin!') {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function showConfirmDialog(title, desc, onConfirm) {
+      const modal = document.getElementById('confirm-modal');
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-desc').textContent = desc;
+      modal.classList.add('open');
+
+      const cancelBtn = document.getElementById('confirm-cancel-btn');
+      const okBtn = document.getElementById('confirm-ok-btn');
+
+      const cleanup = () => {
+        modal.classList.remove('open');
+        cancelBtn.onclick = null;
+        okBtn.onclick = null;
       };
 
-      function getActiveWaTemplateRaw(tplKey) {
-        const key = tplKey || state.wa.template || 'pra_isolir';
-        const custom = state.wa.customTemplates && state.wa.customTemplates[key];
-        return typeof custom === 'string' && custom.trim().length > 0
-          ? custom
-          : DEFAULT_WA_TEMPLATES[key] || DEFAULT_WA_TEMPLATES.pra_isolir;
+      cancelBtn.onclick = cleanup;
+      okBtn.onclick = () => {
+        cleanup();
+        onConfirm();
+      };
+    }
+
+    // =====================================================================
+    // 3. FIREBASE REAL-TIME LISTENERS & WRITE OPERATIONS
+    // =====================================================================
+    function detachAllListeners() {
+      unsubscribers.forEach((unsub) => {
+        try { unsub(); } catch (e) {}
+      });
+      unsubscribers = [];
+    }
+
+    function updateAuthUI(user) {
+      const bar = document.getElementById('cloud-sync-bar');
+      const pill = document.getElementById('cloud-status-pill');
+      const label = document.getElementById('cloud-user-label');
+      const loggedOutActions = document.getElementById('cloud-loggedout-actions');
+      const connectedActions = document.getElementById('cloud-connected-actions');
+
+      if (!user) {
+        bar.classList.remove('connected');
+        pill.className = 'pill pill-pink';
+        pill.textContent = '🔥 Belum Login Firebase';
+        label.textContent = 'Login Gmail untuk penyimpanan real-time anti-hilang di PC & HP';
+        loggedOutActions.classList.remove('hidden');
+        connectedActions.classList.add('hidden');
+        return;
       }
 
-      function sanitizeAsciiForWaUrl(text) {
-        return String(text || '')
-          .replace(/[\u2013\u2014]/g, '-')
-          .replace(/[\u2018\u2019]/g, "'")
-          .replace(/[\u201C\u201D]/g, '"')
-          .replace(/[^\x09\x0A\x0D\x20-\x7E]/g, '')
-          .replace(/ +/g, ' ')
-          .replace(/ \n/g, '\n')
-          .trim();
-      }
+      bar.classList.add('connected');
+      pill.className = 'pill pill-green';
+      pill.textContent = '🔥 Terhubung Real-Time (Firebase)';
+      label.textContent = `${user.email}`;
+      loggedOutActions.classList.add('hidden');
+      connectedActions.classList.remove('hidden');
+    }
 
-      function normalizePhoneID(raw) {
-        let digits = String(raw || '').replace(/\D/g, '');
-        if (!digits) return '';
-        if (digits.startsWith('0')) digits = '62' + digits.slice(1);
-        else if (digits.startsWith('8')) digits = '62' + digits;
-        return digits;
-      }
+    function subscribeUserFirestore(uid) {
+      detachAllListeners();
+      const todayStr = getTodayISO();
 
-      function buildBroadcastMessage(cust) {
-        const billFormatted = `Rp ${(Number(cust.bill) || 0).toLocaleString('id-ID')}`;
-        const rawTpl = getActiveWaTemplateRaw(state.wa.template);
-        return rawTpl
-          .replace(/\{NAMA\}/gi, String(cust.name || '').trim())
-          .replace(/\{ID\}/gi, String(cust.id || '-').trim())
-          .replace(/\{TAGIHAN\}/gi, billFormatted);
-      }
-
-      function markBroadcastCustomerSent(idx) {
-        const c = state.wa.queue[idx];
-        if (!c || c.sent) return;
-        c.sent = true;
-        state.wa.sentToday += 1;
-        state.wa.history.unshift({
-          id: `wah_${Date.now()}_${idx}`,
-          name: c.name,
-          custId: c.id,
-          bill: c.bill,
-          template: state.wa.template,
-          sentAt: Date.now()
-        });
-        saveState();
-        renderBroadcastTab();
-      }
-
-      function renderBroadcastTab() {
-        document.getElementById('wa-template-select').value = state.wa.template;
-        document.getElementById('wa-template-textarea').value = getActiveWaTemplateRaw(state.wa.template);
-        document.getElementById('wa-counter-badge').textContent = `Terkirim Hari Ini: ${state.wa.sentToday} / 50`;
-
-        document.querySelectorAll('.wa-filter').forEach((btn) => {
-          btn.className =
-            btn.dataset.filter === (state.wa.filter || 'all')
-              ? 'btn btn-sm btn-active-filter wa-filter'
-              : 'btn btn-sm btn-outline wa-filter';
-        });
-
-        const mapBox = document.getElementById('wa-mapping-box');
-        if (state.wa.rawHeaders.length > 0) {
-          mapBox.classList.remove('hidden');
-          ['map-name', 'map-id', 'map-bill', 'map-phone'].forEach((selId, idx) => {
-            const sel = document.getElementById(selId);
-            const keys = ['name', 'id', 'bill', 'phone'];
-            sel.innerHTML = state.wa.rawHeaders
-              .map((h, colIdx) => `<option value="${colIdx}">${escapeHtml(String(h || `Kolom ${colIdx + 1}`))}</option>`)
-              .join('');
-            sel.value = String(state.wa.mapping[keys[idx]] ?? idx);
+      // 1. Real-time Cash Transactions (users/{uid}/cashTransactions)
+      const cashColRef = collection(db, 'users', uid, 'cashTransactions');
+      const unsubCash = onSnapshot(
+        cashColRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ id: docSnap.id, ...docSnap.data() });
           });
-        } else {
-          mapBox.classList.add('hidden');
+          appState.cashTransactions = items;
+          renderCashTab();
+        },
+        (err) => {
+          console.error('Firestore cashTransactions error:', err);
+          showToast('⚠️ Gagal memuat data kas dari Firebase. Cek koneksi atau Rules Firestore.');
         }
+      );
+      unsubscribers.push(unsubCash);
 
-        const queueEl = document.getElementById('wa-customer-list');
-        const qSearch = (state.wa.search || '').toLowerCase().trim();
-        const qFilter = state.wa.filter || 'all';
-        const filteredQueue = state.wa.queue
-          .map((c, origIdx) => ({ ...c, origIdx }))
-          .filter((c) => {
-            if (qFilter === 'unsent' && c.sent) return false;
-            if (qFilter === 'sent' && !c.sent) return false;
-            if (qSearch && !`${c.name} ${c.id} ${c.phone}`.toLowerCase().includes(qSearch)) return false;
-            return true;
+      // 2. Real-time Broadcast Queue (users/{uid}/broadcastQueue)
+      const bcColRef = collection(db, 'users', uid, 'broadcastQueue');
+      const unsubBc = onSnapshot(
+        bcColRef,
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach((docSnap) => {
+            items.push({ docId: docSnap.id, ...docSnap.data() });
           });
-
-        document.getElementById('wa-queue-count').textContent = `${filteredQueue.length} / ${state.wa.queue.length}`;
-
-        if (filteredQueue.length === 0) {
-          queueEl.innerHTML = `<div class="empty-state">Tidak ada daftar pelanggan di filter ini. Upload Excel ERPRO atau tempel data di atas, lalu klik <strong>Proses Data Pelanggan</strong>.</div>`;
-        } else {
-          queueEl.innerHTML = filteredQueue
-            .map((c) => {
-              const msg = buildBroadcastMessage(c);
-              const safeDirectMsg = sanitizeAsciiForWaUrl(msg);
-              const waUrl = c.phone ? `https://wa.me/${c.phone}?text=${encodeURIComponent(safeDirectMsg)}` : '#';
-              return `
-                <div class="wa-row ${c.sent ? 'sent' : ''}">
-                  <div>
-                    <div style="font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                      <span>${escapeHtml(c.name)}</span>
-                      <span class="pill">${escapeHtml(c.id)}</span>
-                      ${
-                        c.sent
-                          ? `<button type="button" class="pill pill-green" style="border:none; cursor:pointer;" data-undo-wa="${c.origIdx}" title="Klik untuk batalkan status terkirim">Terkirim ✓ (Batal)</button>`
-                          : ''
-                      }
-                    </div>
-                    <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">
-                      Tagihan: <strong>${formatRupiah(c.bill)}</strong> • WA: ${escapeHtml(c.phone || 'Nomor kosong')}
-                    </div>
-                  </div>
-                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-outline btn-sm" data-copy-wa="${c.origIdx}">📋 Copy Teks</button>
-                    ${
-                      c.phone
-                        ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-send-wa="${c.origIdx}">Kirim WA ↗</a>`
-                        : `<span class="pill pill-urgent">No. WA Invalid</span>`
-                    }
-                  </div>
-                </div>
-              `;
-            })
-            .join('');
+          appState.broadcastQueue = items.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
+          renderBroadcastTab();
+        },
+        (err) => {
+          console.error('Firestore broadcastQueue error:', err);
         }
+      );
+      unsubscribers.push(unsubBc);
 
-        queueEl.querySelectorAll('[data-copy-wa]').forEach((btn) => {
-          btn.onclick = () => {
-            const idx = Number(btn.dataset.copyWa);
-            const c = state.wa.queue[idx];
-            if (c) {
-              copyToClipboard(buildBroadcastMessage(c), `📋 Teks ${c.name} disalin & ditandai Terkirim ✓`);
-              markBroadcastCustomerSent(idx);
-            }
-          };
+      // 3. Real-time Daily Checklist & Summary (users/{uid}/checklists/{dateStr})
+      const checklistDocRef = doc(db, 'users', uid, 'checklists', todayStr);
+      const unsubCheck = onSnapshot(
+        checklistDocRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const d = docSnap.data();
+            appState.checklistDoc = {
+              completedIds: Array.isArray(d.completedIds) ? d.completedIds : [],
+              customTasks: Array.isArray(d.customTasks) ? d.customTasks : [],
+              psbToday: Number(d.psbToday) || 0,
+              psbTotal: Number(d.psbTotal) || 0,
+              dcToday: Number(d.dcToday) || 0,
+              dcMassal: Number(d.dcMassal) || 0,
+              officeNote: d.officeNote || ''
+            };
+          } else {
+            appState.checklistDoc = {
+              completedIds: [],
+              customTasks: [],
+              psbToday: 0,
+              psbTotal: 0,
+              dcToday: 0,
+              dcMassal: 0,
+              officeNote: ''
+            };
+          }
+          renderTodayTab();
+        },
+        (err) => {
+          console.error('Firestore checklist error:', err);
+        }
+      );
+      unsubscribers.push(unsubCheck);
+
+      // 4. Real-time Custom WA Templates (users/{uid}/settings/templates)
+      const tplDocRef = doc(db, 'users', uid, 'settings', 'templates');
+      const unsubTpl = onSnapshot(
+        tplDocRef,
+        (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            appState.templates = {
+              pra_isolir: data.pra_isolir || DEFAULT_WA_TEMPLATES.pra_isolir,
+              suspend: data.suspend || DEFAULT_WA_TEMPLATES.suspend,
+              pra_dc: data.pra_dc || DEFAULT_WA_TEMPLATES.pra_dc
+            };
+          } else {
+            appState.templates = { ...DEFAULT_WA_TEMPLATES };
+          }
+          renderBroadcastTab();
+        },
+        (err) => {
+          console.error('Firestore templates error:', err);
+        }
+      );
+      unsubscribers.push(unsubTpl);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      updateAuthUI(user);
+      if (user) {
+        subscribeUserFirestore(user.uid);
+      } else {
+        detachAllListeners();
+        renderAll();
+      }
+    });
+
+    function requireLogin() {
+      if (!currentUser) {
+        showToast('🔥 Silakan klik "Login Gmail (Firebase Cloud Sync)" terlebih dahulu.');
+        return false;
+      }
+      return true;
+    }
+
+    // =====================================================================
+    // 4. TAB 1: HARI INI (CHECKLIST & SUMMARY)
+    // =====================================================================
+    function detectCurrentPhase() {
+      if (appState.phasePreview !== 'auto') return appState.phasePreview;
+      const day = new Date().getDate();
+      if (day <= 8) return '5-8';
+      if (day >= 13 && day <= 15) return '13-15';
+      if (day >= 25 && day <= 27) return '25-27';
+      return 'daily';
+    }
+
+    const PHASE_LABELS = {
+      '5-8': 'Tgl 1–8 • Masa Tenggang Pra-Isolir & Rekap LO',
+      '13-15': 'Tgl 13–15 • Suspend / Isolir',
+      '25-27': 'Tgl 25–27 • Pra-DC',
+      'daily': 'Harian Umum'
+    };
+
+    function getCombinedTasks() {
+      const phase = detectCurrentPhase();
+      const completedSet = new Set(appState.checklistDoc.completedIds || []);
+      const customList = (appState.checklistDoc.customTasks || []).map((t) => ({
+        ...t,
+        custom: true,
+        done: completedSet.has(t.id)
+      }));
+
+      const baseList = DEFAULT_TASKS.filter((t) => t.phases.includes('all') || t.phases.includes(phase)).map((t) => ({
+        ...t,
+        custom: false,
+        done: completedSet.has(t.id)
+      }));
+
+      return [...customList, ...baseList]
+        .filter((t) => (!appState.burnoutOnly ? true : Number(t.priority) === 3))
+        .sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return (Number(a.priority) || 2) - (Number(b.priority) || 2);
         });
+    }
 
-        queueEl.querySelectorAll('[data-send-wa]').forEach((link) => {
-          link.onclick = () => {
-            const idx = Number(link.dataset.sendWa);
-            const c = state.wa.queue[idx];
-            if (c) {
-              copyToClipboard(buildBroadcastMessage(c), `↗ Membuka WA ${c.name}...`);
-              markBroadcastCustomerSent(idx);
-            }
-          };
-        });
+    function buildPsbFormattedText() {
+      const now = new Date();
+      const day = now.getDate();
+      const monthName = MONTHS_ID[now.getMonth()];
+      const monthUpper = monthName.toUpperCase();
+      const year = now.getFullYear();
+      const d = appState.checklistDoc;
 
-        queueEl.querySelectorAll('[data-undo-wa]').forEach((btn) => {
-          btn.onclick = () => {
-            const idx = Number(btn.dataset.undoWa);
-            const c = state.wa.queue[idx];
-            if (c && c.sent) {
-              c.sent = false;
-              if (state.wa.sentToday > 0) state.wa.sentToday -= 1;
-              saveState();
-              renderBroadcastTab();
-              showToast(`Status terkirim ${c.name} dibatalkan.`);
-            }
-          };
-        });
+      return `Berikut Terlampir Data Summary Client List, Data Disconnect & Data Pelanggan PSB Waiting List terupdate
+Cabang Tanjung Balai Karimun
 
-        const histCountEl = document.getElementById('wa-history-count');
-        const histEl = document.getElementById('wa-history-list');
-        histCountEl.textContent = state.wa.history.length;
+Update Tanggal ${day} ${monthUpper} ${year}
+* PSB ${d.psbToday}
+* *Total PSB ${monthName}= ${d.psbTotal}*
+* Disconnect ${d.dcToday} Pelanggan
+* Disconnect Massal ${d.dcMassal} Pelanggan (Data Tunggakan Putus bulan ${monthName} ${year})`;
+    }
 
-        if (state.wa.history.length === 0) {
-          histEl.innerHTML = `<div class="empty-state">Belum ada riwayat broadcast terkirim.</div>`;
-        } else {
-          const tplNames = { pra_isolir: 'Pra-Isolir (5–8)', suspend: 'Suspend (13–15)', pra_dc: 'Pra-DC (25–27)' };
-          histEl.innerHTML = state.wa.history
-            .slice(0, 50)
-            .map(
-              (h) => `
-              <div class="wa-row sent">
-                <div>
-                  <div style="font-weight:700; font-size:0.85rem;">${escapeHtml(h.name)} (${escapeHtml(h.custId)})</div>
-                  <div style="font-size:0.75rem; color:var(--text-muted);">${tplNames[h.template] || h.template} • ${formatRupiah(h.bill)} • ${formatDateTimeID(null, h.sentAt)}</div>
-                </div>
-                <span class="pill pill-green">Terkirim ✓</span>
+    async function saveChecklistDocToFirestore() {
+      if (!currentUser) return;
+      const todayStr = getTodayISO();
+      const ref = doc(db, 'users', currentUser.uid, 'checklists', todayStr);
+      await setDoc(
+        ref,
+        {
+          ...appState.checklistDoc,
+          updatedAt: Date.now()
+        },
+        { merge: true }
+      );
+    }
+
+    function renderTodayTab() {
+      const now = new Date();
+      const dateStr = `${DAYS_ID[now.getDay()]}, ${now.getDate()} ${MONTHS_ID[now.getMonth()]} ${now.getFullYear()}`;
+      document.getElementById('today-date-label').textContent = `${dateStr} • Cabang Tanjung Balai Karimun`;
+
+      const phase = detectCurrentPhase();
+      document.getElementById('active-phase-badge').textContent = `🌸 ${PHASE_LABELS[phase] || PHASE_LABELS.daily}`;
+      document.getElementById('phase-selector').value = appState.phasePreview;
+
+      const burnoutBtn = document.getElementById('burnout-toggle-btn');
+      if (appState.burnoutOnly) {
+        burnoutBtn.classList.add('btn-active-filter');
+        burnoutBtn.textContent = '🌿 Mode Ringan Aktif (Tampilkan Semua)';
+      } else {
+        burnoutBtn.classList.remove('btn-active-filter');
+        burnoutBtn.textContent = '🌿 Mode Ringan (<15m)';
+      }
+
+      const visibleTasks = getCombinedTasks();
+      const nextTask = visibleTasks.find((t) => !t.done);
+      const nextTitleEl = document.getElementById('next-step-title');
+      const nextTagEl = document.getElementById('next-step-tag');
+      const nextDoneBtn = document.getElementById('next-step-done-btn');
+
+      if (nextTask) {
+        nextTagEl.textContent =
+          Number(nextTask.priority) === 1
+            ? 'PRIORITAS URGENT PERTAMA'
+            : Number(nextTask.priority) === 3
+            ? 'LANGKAH RINGAN (<15 MENIT)'
+            : 'LANGKAH BERIKUTNYA';
+        nextTitleEl.textContent = nextTask.title;
+        nextDoneBtn.classList.remove('hidden');
+        nextDoneBtn.onclick = () => toggleTaskDone(nextTask.id);
+      } else {
+        nextTagEl.textContent = 'TENANG & TERKENDALI';
+        nextTitleEl.textContent = 'Semua checklist di fase ini sudah selesai!';
+        nextDoneBtn.classList.add('hidden');
+      }
+
+      document.getElementById('psb-today-input').value = appState.checklistDoc.psbToday;
+      document.getElementById('psb-total-input').value = appState.checklistDoc.psbTotal;
+      document.getElementById('dc-today-input').value = appState.checklistDoc.dcToday;
+      document.getElementById('dc-massal-input').value = appState.checklistDoc.dcMassal;
+      document.getElementById('daily-office-note').value = appState.checklistDoc.officeNote || '';
+      document.getElementById('psb-preview-text').textContent = buildPsbFormattedText();
+
+      const listEl = document.getElementById('active-task-list');
+      if (visibleTasks.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Tidak ada tugas di filter ini. Klik <strong>+ Tambah Tugas</strong> untuk menambahkan tugas baru.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = visibleTasks
+        .map((t) => {
+          const prio = Number(t.priority) || 2;
+          const prioPill =
+            prio === 1
+              ? '<span class="pill pill-urgent">Urgent</span>'
+              : prio === 3
+              ? '<span class="pill pill-green">Ringan &lt;15m</span>'
+              : '<span class="pill pill-pink">Rutin / Fase Ini</span>';
+          const duePill = t.dueDate ? `<span class="pill">Tenggat: ${escapeHtml(t.dueDate)}</span>` : '';
+          const customPill = t.custom ? '<span class="pill">Tugas Tambahan</span>' : '';
+
+          return `
+            <div class="task-item ${prio === 1 && !t.done ? 'urgent' : ''} ${t.done ? 'done' : ''}">
+              <button type="button" class="task-checkbox" data-toggle-task="${escapeHtml(t.id)}" aria-label="Centang tugas">${t.done ? '✓' : ''}</button>
+              <div class="task-body">
+                <div class="task-title">${escapeHtml(t.title)}</div>
+                <div class="task-meta">${prioPill}${duePill}${customPill}</div>
+                ${t.note ? `<div class="task-note">${escapeHtml(t.note)}</div>` : ''}
               </div>
-            `
-            )
+              ${
+                t.custom
+                  ? `<div class="task-actions">
+                      <button type="button" class="btn btn-outline btn-sm" data-del-task="${escapeHtml(t.id)}" title="Hapus">✕</button>
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        })
+        .join('');
+
+      listEl.querySelectorAll('[data-toggle-task]').forEach((btn) => {
+        btn.onclick = () => toggleTaskDone(btn.dataset.toggleTask);
+      });
+
+      listEl.querySelectorAll('[data-del-task]').forEach((btn) => {
+        btn.onclick = async () => {
+          if (!requireLogin()) return;
+          const id = btn.dataset.delTask;
+          appState.checklistDoc.customTasks = (appState.checklistDoc.customTasks || []).filter((x) => x.id !== id);
+          appState.checklistDoc.completedIds = (appState.checklistDoc.completedIds || []).filter((x) => x !== id);
+          renderTodayTab();
+          await saveChecklistDocToFirestore();
+          showToast('Tugas tambahan dihapus.');
+        };
+      });
+    }
+
+    async function toggleTaskDone(id) {
+      if (!requireLogin()) return;
+      const set = new Set(appState.checklistDoc.completedIds || []);
+      if (set.has(id)) {
+        set.delete(id);
+      } else {
+        set.add(id);
+        showToast('✓ Checklist disimpan ke Firebase!');
+      }
+      appState.checklistDoc.completedIds = Array.from(set);
+      renderTodayTab();
+      await saveChecklistDocToFirestore();
+    }
+
+    // =====================================================================
+    // 5. TAB 2: WA BROADCAST (ANTI-BAN)
+    // =====================================================================
+    function normalizePhoneID(raw) {
+      let digits = String(raw || '').replace(/\D/g, '');
+      if (!digits) return '';
+      if (digits.startsWith('0')) digits = '62' + digits.slice(1);
+      else if (digits.startsWith('8')) digits = '62' + digits;
+      return digits;
+    }
+
+    function buildBroadcastMessage(cust) {
+      const billFormatted = `Rp ${(Number(cust.amount) || 0).toLocaleString('id-ID')}`;
+      const tplKey = appState.waTemplateSelected || 'pra_isolir';
+      const rawTpl = appState.templates[tplKey] || DEFAULT_WA_TEMPLATES[tplKey] || DEFAULT_WA_TEMPLATES.pra_isolir;
+      return rawTpl
+        .replace(/\{nama\}/gi, String(cust.name || '').trim())
+        .replace(/\{id\}/gi, String(cust.customerId || '-').trim())
+        .replace(/\{tagihan\}/gi, billFormatted);
+    }
+
+    function renderBroadcastTab() {
+      const tplKey = appState.waTemplateSelected || 'pra_isolir';
+      document.getElementById('wa-template-select').value = tplKey;
+      document.getElementById('wa-template-textarea').value =
+        appState.templates[tplKey] || DEFAULT_WA_TEMPLATES[tplKey];
+
+      const todayStr = getTodayISO();
+      const sentTodayCount = appState.broadcastQueue.filter(
+        (item) => item.status === 'sent' && item.sentDate === todayStr
+      ).length;
+      document.getElementById('wa-counter-badge').textContent = `Terkirim Hari Ini: ${sentTodayCount} / 50`;
+
+      document.querySelectorAll('.wa-filter').forEach((btn) => {
+        btn.className =
+          btn.dataset.filter === appState.waFilter
+            ? 'btn btn-sm btn-active-filter wa-filter'
+            : 'btn btn-sm btn-outline wa-filter';
+      });
+
+      const mapBox = document.getElementById('wa-mapping-box');
+      if (appState.waRawHeaders.length > 0) {
+        mapBox.classList.remove('hidden');
+        ['map-name', 'map-id', 'map-bill', 'map-phone'].forEach((selId, idx) => {
+          const sel = document.getElementById(selId);
+          const keys = ['name', 'id', 'bill', 'phone'];
+          sel.innerHTML = appState.waRawHeaders
+            .map((h, colIdx) => `<option value="${colIdx}">${escapeHtml(String(h || `Kolom ${colIdx + 1}`))}</option>`)
             .join('');
+          sel.value = String(appState.waMapping[keys[idx]] ?? idx);
+        });
+      } else {
+        mapBox.classList.add('hidden');
+      }
+
+      const qSearch = (appState.waSearch || '').toLowerCase().trim();
+      const qFilter = appState.waFilter || 'all';
+      const filteredQueue = appState.broadcastQueue.filter((c) => {
+        if (qFilter === 'pending' && c.status === 'sent') return false;
+        if (qFilter === 'sent' && c.status !== 'sent') return false;
+        if (qSearch && !`${c.name} ${c.customerId} ${c.phone}`.toLowerCase().includes(qSearch)) return false;
+        return true;
+      });
+
+      document.getElementById('wa-queue-count').textContent = `${filteredQueue.length} / ${appState.broadcastQueue.length}`;
+      const queueEl = document.getElementById('wa-customer-list');
+
+      if (filteredQueue.length === 0) {
+        queueEl.innerHTML = `<div class="empty-state">Belum ada daftar pelanggan di filter ini. Upload Excel ERPRO atau tempel data di atas, lalu klik <strong>Proses &amp; Simpan ke Antrean</strong>.</div>`;
+        return;
+      }
+
+      queueEl.innerHTML = filteredQueue
+        .map((c) => {
+          const isSent = c.status === 'sent';
+          const msg = buildBroadcastMessage(c);
+          const waUrl = c.phone ? `https://wa.me/${c.phone}?text=${encodeURIComponent(msg)}` : '#';
+          return `
+            <div class="wa-row ${isSent ? 'sent' : ''}">
+              <div>
+                <div style="font-weight:700; font-size:0.88rem; display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                  <span>${escapeHtml(c.name)}</span>
+                  <span class="pill">${escapeHtml(c.customerId || '-')}</span>
+                  ${
+                    isSent
+                      ? `<button type="button" class="pill pill-green" style="border:none; cursor:pointer;" data-undo-wa="${escapeHtml(c.docId)}" title="Klik untuk ubah kembali ke Belum Dikirim">Terkirim ✓ (Batal)</button>`
+                      : ''
+                  }
+                </div>
+                <div style="font-size:0.78rem; color:var(--text-muted); margin-top:3px;">
+                  Tagihan: <strong>${formatRupiah(c.amount)}</strong> • WA: ${escapeHtml(c.phone || 'Nomor kosong')}
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" data-copy-wa="${escapeHtml(c.docId)}">📋 Copy Teks</button>
+                ${
+                  c.phone
+                    ? `<a href="${waUrl}" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-send-wa="${escapeHtml(c.docId)}">Kirim WA ↗</a>`
+                    : `<span class="pill pill-urgent">No. WA Invalid</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      queueEl.querySelectorAll('[data-copy-wa]').forEach((btn) => {
+        btn.onclick = async () => {
+          const item = appState.broadcastQueue.find((x) => x.docId === btn.dataset.copyWa);
+          if (!item) return;
+          copyToClipboard(buildBroadcastMessage(item), `📋 Teks ${item.name} disalin & ditandai Terkirim ✓`);
+          await updateBroadcastItemStatus(item.docId, 'sent');
+        };
+      });
+
+      queueEl.querySelectorAll('[data-send-wa]').forEach((link) => {
+        link.onclick = async () => {
+          const item = appState.broadcastQueue.find((x) => x.docId === link.dataset.sendWa);
+          if (!item) return;
+          copyToClipboard(buildBroadcastMessage(item), `↗ Membuka WA ${item.name}...`);
+          await updateBroadcastItemStatus(item.docId, 'sent');
+        };
+      });
+
+      queueEl.querySelectorAll('[data-undo-wa]').forEach((btn) => {
+        btn.onclick = async () => {
+          await updateBroadcastItemStatus(btn.dataset.undoWa, 'pending');
+          showToast('Status broadcast dikembalikan ke Belum Dikirim.');
+        };
+      });
+    }
+
+    async function updateBroadcastItemStatus(docId, newStatus) {
+      if (!currentUser) return;
+      const ref = doc(db, 'users', currentUser.uid, 'broadcastQueue', docId);
+      await updateDoc(ref, {
+        status: newStatus,
+        sentDate: newStatus === 'sent' ? getTodayISO() : '',
+        updatedAt: Date.now()
+      });
+    }
+
+    async function saveBatchBroadcastQueue(items) {
+      if (!requireLogin()) return;
+      const CHUNK_SIZE = 400;
+      for (let i = 0; i < items.length; i += CHUNK_SIZE) {
+        const chunk = items.slice(i, i + CHUNK_SIZE);
+        const batch = writeBatch(db);
+        chunk.forEach((item, idx) => {
+          const docId = item.docId || `bc_${Date.now()}_${i + idx}`;
+          const ref = doc(db, 'users', currentUser.uid, 'broadcastQueue', docId);
+          batch.set(ref, {
+            name: item.name,
+            customerId: item.customerId || '-',
+            amount: Number(item.amount) || 0,
+            phone: item.phone || '',
+            status: item.status || 'pending',
+            sentDate: item.sentDate || '',
+            orderIndex: i + idx,
+            createdAt: Date.now()
+          });
+        });
+        await batch.commit();
+      }
+    }
+
+    // =====================================================================
+    // 6. TAB 3: CASH & HISTORY
+    // =====================================================================
+    function setCashFormFlow(flow) {
+      document.getElementById('cash-flow-type').value = flow;
+      const btnIn = document.getElementById('toggle-flow-in');
+      const btnOut = document.getElementById('toggle-flow-out');
+      const catSel = document.getElementById('cash-category');
+      const statusSel = document.getElementById('cash-status');
+      const submitBtn = document.getElementById('cash-submit-btn');
+      const isEditing = Boolean(document.getElementById('cash-edit-id').value);
+
+      if (flow === 'in') {
+        btnIn.className = 'flow-btn active-in';
+        btnOut.className = 'flow-btn';
+        if (!isEditing) {
+          catSel.value = 'Setoran Teknisi (Pro-rata / Tagihan)';
+          statusSel.value = 'received';
+          submitBtn.textContent = '+ Simpan Pemasukan';
+        }
+      } else {
+        btnIn.className = 'flow-btn';
+        btnOut.className = 'flow-btn active-out';
+        if (!isEditing) {
+          catSel.value = 'Setor Tunai ke BCA';
+          statusSel.value = 'received';
+          submitBtn.textContent = '− Simpan Pengeluaran / Setor';
         }
       }
+    }
 
-      function rebuildQueueFromRawRows() {
-        const m = state.wa.mapping;
-        state.wa.queue = state.wa.rawRows
-          .map((row) => ({
-            name: String(row[m.name] ?? '').trim(),
-            id: String(row[m.id] ?? '-').trim(),
-            bill: parseCleanNumber(row[m.bill]),
-            phone: normalizePhoneID(row[m.phone]),
-            sent: false
-          }))
-          .filter((c) => c.name.length > 0);
-      }
+    function calculateCashStats() {
+      let totalInReceived = 0;
+      let pendingTech = 0;
+      let totalOutExpense = 0;
+      let activeLoans = 0;
 
-      // =====================================================================
-      // 4. TAB 3: CASH & HISTORY (PEMASUKAN VS PENGELUARAN / SETOR BCA)
-      // =====================================================================
-      const SUBCAT_OPTIONS = {
-        in: [
-          { value: 'tech_deposit', label: '🛵 Setoran Teknisi (Pro-rata / Tagihan)' },
-          { value: 'customer_cash', label: '💵 Pembayaran Tunai Pelanggan' },
-          { value: 'other_in', label: '🌸 Pemasukan Cash Lainnya' }
-        ],
-        out: [
-          { value: 'bca_deposit', label: '🏦 Setor Tunai ke Bank BCA (-Cash in Hand)' },
-          { value: 'staff_loan', label: '🤝 Pinjaman Anak Kantor (Sementara)' },
-          { value: 'ops_expense', label: '🧾 Pengeluaran Operasional / Lainnya (-Cash)' }
-        ]
-      };
-
-      const SUBCAT_LABELS = {
-        tech_deposit: '🛵 Setoran Teknisi',
-        customer_cash: '💵 Tunai Pelanggan',
-        other_in: '🌸 Pemasukan Lain',
-        bca_deposit: '🏦 Setor Bank BCA',
-        staff_loan: '🤝 Pinjaman Kantor',
-        ops_expense: '🧾 Pengeluaran Ops'
-      };
-
-      function setCashFormFlow(flow, selectedSubCat) {
-        document.getElementById('cash-flow-type').value = flow;
-        const btnIn = document.getElementById('toggle-flow-in');
-        const btnOut = document.getElementById('toggle-flow-out');
-        const catSel = document.getElementById('cash-category');
-        const statusGroup = document.getElementById('cash-status-group');
-        const personLabel = document.getElementById('cash-person-label');
-        const personInput = document.getElementById('cash-person');
-        const submitBtn = document.getElementById('cash-submit-btn');
-        const isEditing = Boolean(document.getElementById('cash-edit-id').value);
+      appState.cashTransactions.forEach((e) => {
+        const amt = Number(e.amount) || 0;
+        const flow = e.flow === 'out' ? 'out' : 'in';
+        const status = e.status || 'received';
+        const cat = String(e.category || '');
 
         if (flow === 'in') {
-          btnIn.className = 'flow-btn active-in';
-          btnOut.className = 'flow-btn';
-          catSel.innerHTML = SUBCAT_OPTIONS.in.map((o) => `<option value="${o.value}">${o.label}</option>`).join('');
-          if (selectedSubCat) catSel.value = selectedSubCat;
-          statusGroup.classList.remove('hidden');
-          personLabel.textContent = 'Nama Teknisi / Pelanggan';
-          personInput.placeholder = 'Contoh: Rian (Teknisi) / Pelanggan Tunai';
-          if (!isEditing) submitBtn.textContent = '+ Simpan Pemasukan';
-        } else {
-          btnIn.className = 'flow-btn';
-          btnOut.className = 'flow-btn active-out';
-          catSel.innerHTML = SUBCAT_OPTIONS.out.map((o) => `<option value="${o.value}">${o.label}</option>`).join('');
-          if (selectedSubCat) catSel.value = selectedSubCat;
-          statusGroup.classList.add('hidden');
-          updateOutSubCategoryUI();
-          if (!isEditing) submitBtn.textContent = '− Simpan Pengeluaran / Setor';
-        }
-      }
-
-      function updateOutSubCategoryUI() {
-        const sub = document.getElementById('cash-category').value;
-        const personLabel = document.getElementById('cash-person-label');
-        const personInput = document.getElementById('cash-person');
-        if (sub === 'bca_deposit') {
-          personLabel.textContent = 'Tujuan Setoran / Bank';
-          personInput.placeholder = 'Contoh: Setor Tunai Bank BCA Karimun';
-        } else if (sub === 'staff_loan') {
-          personLabel.textContent = 'Nama Anak Kantor yang Pinjam';
-          personInput.placeholder = 'Contoh: Dini / Andi';
-        } else {
-          personLabel.textContent = 'Keterangan / Penerima';
-          personInput.placeholder = 'Contoh: Beli ATK / Keperluan Kantor';
-        }
-      }
-
-      function calculateCashStats() {
-        let totalInReceived = 0;
-        let pendingTech = 0;
-        let totalOutExpense = 0; // Setor BCA + Pengeluaran Operasional
-        let activeLoans = 0; // Pinjaman anak kantor yang belum kembali
-
-        state.cash.entries.forEach((e) => {
-          const amt = Number(e.amount) || 0;
-          if (e.flow === 'in') {
-            if (e.status === 'pending') {
-              pendingTech += amt;
-            } else {
-              totalInReceived += amt;
-            }
-          } else if (e.flow === 'out') {
-            if (e.subCategory === 'staff_loan') {
-              if (e.status !== 'returned') {
-                activeLoans += amt;
-              }
-            } else {
-              totalOutExpense += amt;
-            }
+          if (status === 'pending') {
+            pendingTech += amt;
+          } else {
+            totalInReceived += amt;
           }
-        });
+        } else {
+          if (status === 'loan_active' || cat === 'Pinjaman / Kasbon Kantor') {
+            if (status !== 'returned') {
+              activeLoans += amt;
+            }
+          } else {
+            totalOutExpense += amt;
+          }
+        }
+      });
 
-        const cashInHand = totalInReceived - totalOutExpense - activeLoans;
-        return {
-          cashInHand,
-          totalInReceived,
-          pendingTech,
-          totalOutExpense,
-          activeLoans
-        };
-      }
+      const cashInHand = totalInReceived - totalOutExpense - activeLoans;
+      return {
+        cashInHand,
+        totalInReceived,
+        pendingTech,
+        totalOutExpense,
+        activeLoans
+      };
+    }
 
-      function buildCashRecapText() {
-        const { cashInHand, totalInReceived, pendingTech, totalOutExpense, activeLoans } = calculateCashStats();
-        const now = new Date();
-        const loans = state.cash.entries.filter((e) => e.flow === 'out' && e.subCategory === 'staff_loan' && e.status !== 'returned');
-        const bcaList = state.cash.entries.filter((e) => e.flow === 'out' && e.subCategory === 'bca_deposit').slice(0, 5);
-
-        return `REKAP CASH IN HAND — PROXINET KARIMUN
+    function buildCashRecapText() {
+      const { cashInHand, totalInReceived, pendingTech, totalOutExpense, activeLoans } = calculateCashStats();
+      const now = new Date();
+      return `REKAP CASH IN HAND — PROXINET KARIMUN
 Update: ${formatDateTimeID(null, now.getTime())}
 
-👛 Cash in Hand (Uang di Tangan): ${formatRupiah(cashInHand)}
+👛 Cash in Hand (Uang Fisik di Tangan): ${formatRupiah(cashInHand)}
 ➕ Total Pemasukan Diterima: ${formatRupiah(totalInReceived)}
-➖ Total Pengeluaran / Setor BCA: ${formatRupiah(totalOutExpense)}
+➖ Pengeluaran / Setor BCA: ${formatRupiah(totalOutExpense)}
 🤝 Pinjaman Kantor Aktif: ${formatRupiah(activeLoans)}
-⏳ Pending Belum Disetor Teknisi: ${formatRupiah(pendingTech)}
+⏳ Pending di Teknisi: ${formatRupiah(pendingTech)}`;
+    }
 
-Pinjaman Kantor Belum Kembali:
-${loans.length ? loans.map((l) => `- ${l.person}: ${formatRupiah(l.amount)} (${formatDateTimeID(l.dateTime, l.createdAt)})`).join('\n') : '- Tidak ada'}
+    function renderCashTab() {
+      const { cashInHand, totalInReceived, pendingTech, totalOutExpense, activeLoans } = calculateCashStats();
 
-Setoran Bank BCA Terakhir:
-${bcaList.length ? bcaList.map((b) => `- ${b.person}: ${formatRupiah(b.amount)} (${formatDateTimeID(b.dateTime, b.createdAt)})`).join('\n') : '- Belum ada'}`;
+      document.getElementById('stat-cash-net').textContent = formatRupiah(cashInHand);
+      document.getElementById('stat-cash-in').textContent = formatRupiah(totalInReceived);
+      document.getElementById('stat-cash-out').textContent = formatRupiah(totalOutExpense);
+      document.getElementById('stat-cash-loans').textContent = formatRupiah(activeLoans);
+      document.getElementById('pending-tech-badge').textContent = `Pending Teknisi: ${formatRupiah(pendingTech)}`;
+      document.getElementById('cash-formula-caption').textContent =
+        `Pemasukan Diterima (${formatRupiah(totalInReceived)}) – Pengeluaran/Setor BCA (${formatRupiah(totalOutExpense)}) – Pinjaman Aktif (${formatRupiah(activeLoans)})`;
+
+      const dtInput = document.getElementById('cash-datetime');
+      if (!dtInput.value) dtInput.value = getNowDateTimeLocal();
+
+      document.querySelectorAll('.cash-filter').forEach((btn) => {
+        btn.className =
+          btn.dataset.filter === appState.cashFilter
+            ? 'btn btn-sm btn-active-filter cash-filter'
+            : 'btn btn-sm btn-outline cash-filter';
+      });
+
+      const clearDateBtn = document.getElementById('clear-date-filter-btn');
+      if (appState.cashDateFilter) {
+        clearDateBtn.classList.remove('hidden');
+      } else {
+        clearDateBtn.classList.add('hidden');
       }
 
-      function renderCashTab() {
-        const { cashInHand, totalInReceived, pendingTech, totalOutExpense, activeLoans } = calculateCashStats();
+      const q = (appState.cashSearch || '').toLowerCase().trim();
+      const dateFilter = appState.cashDateFilter || '';
+      const sorted = [...appState.cashTransactions].sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
 
-        document.getElementById('stat-cash-net').textContent = formatRupiah(cashInHand);
-        document.getElementById('stat-cash-in').textContent = formatRupiah(totalInReceived);
-        document.getElementById('stat-cash-out').textContent = formatRupiah(totalOutExpense);
-        document.getElementById('stat-cash-loans').textContent = formatRupiah(activeLoans);
-        document.getElementById('pending-tech-badge').textContent = `Pending Teknisi: ${formatRupiah(pendingTech)}`;
-        document.getElementById('cash-formula-caption').textContent =
-          `Pemasukan Diterima (${formatRupiah(totalInReceived)}) − Pengeluaran/Setor BCA (${formatRupiah(totalOutExpense)}) − Pinjaman Aktif (${formatRupiah(activeLoans)})`;
+      const filtered = sorted.filter((e) => {
+        if (appState.cashFilter === 'in' && e.flow !== 'in') return false;
+        if (appState.cashFilter === 'out' && e.flow !== 'out') return false;
+        if (appState.cashFilter === 'loan_active' && e.status !== 'loan_active') return false;
+        if (appState.cashFilter === 'pending' && e.status !== 'pending') return false;
+        if (dateFilter && !(e.dateTime || '').startsWith(dateFilter)) return false;
+        if (q && !`${e.person} ${e.note} ${e.category}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
 
-        const dtInput = document.getElementById('cash-datetime');
-        if (!dtInput.value) dtInput.value = getNowDateTimeLocal();
+      document.getElementById('cash-history-count').textContent = `${filtered.length} / ${appState.cashTransactions.length}`;
+      const listEl = document.getElementById('cash-history-list');
 
-        document.querySelectorAll('.cash-filter').forEach((btn) => {
-          btn.className =
-            btn.dataset.filter === state.cash.filter
-              ? 'btn btn-sm btn-active-filter cash-filter'
-              : 'btn btn-sm btn-outline cash-filter';
-        });
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Belum ada riwayat transaksi kas yang sesuai filter. Catat pemasukan atau pengeluaran di formulir atas.</div>`;
+        return;
+      }
 
-        const q = (state.cash.search || '').toLowerCase().trim();
-        const sorted = [...state.cash.entries].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        const filtered = sorted.filter((e) => {
-          if (state.cash.filter === 'in' && e.flow !== 'in') return false;
-          if (state.cash.filter === 'out' && e.flow !== 'out') return false;
-          if (state.cash.filter === 'bca_deposit' && e.subCategory !== 'bca_deposit') return false;
-          if (state.cash.filter === 'loan_active' && !(e.subCategory === 'staff_loan' && e.status !== 'returned')) return false;
-          if (state.cash.filter === 'tech_pending' && !(e.flow === 'in' && e.status === 'pending')) return false;
-          if (q && !`${e.person} ${e.note} ${SUBCAT_LABELS[e.subCategory] || ''}`.toLowerCase().includes(q)) return false;
-          return true;
-        });
+      listEl.innerHTML = filtered
+        .map((item) => {
+          const isIncome = item.flow !== 'out';
+          let statusPill = '';
+          let quickActionBtn = '';
 
-        document.getElementById('cash-history-count').textContent = state.cash.entries.length;
-        const listEl = document.getElementById('cash-history-list');
+          if (item.status === 'pending') {
+            statusPill = '<span class="pill pill-amber">⏳ Pending di Teknisi</span>';
+            quickActionBtn = `<button type="button" class="btn btn-primary btn-sm" data-cash-status="${escapeHtml(item.id)}" data-next-status="received">Terima ✓</button>`;
+          } else if (item.status === 'loan_active') {
+            statusPill = '<span class="pill pill-amber">🤝 Pinjaman Aktif (-Cash)</span>';
+            quickActionBtn = `<button type="button" class="btn btn-primary btn-sm" data-cash-status="${escapeHtml(item.id)}" data-next-status="returned">Lunas / Kembali ✓</button>`;
+          } else if (item.status === 'returned') {
+            statusPill = '<span class="pill pill-green">✓ Pinjaman Sudah Kembali</span>';
+          } else {
+            statusPill = isIncome
+              ? '<span class="pill pill-green">✅ Sudah di Tangan</span>'
+              : '<span class="pill pill-pink">− Mengurangi Cash in Hand</span>';
+          }
 
-        if (filtered.length === 0) {
-          listEl.innerHTML = `<div class="empty-state">Belum ada riwayat transaksi yang sesuai filter. Catat pemasukan (setoran teknisi/pelanggan) atau pengeluaran (setor BCA/pinjaman) di formulir atas.</div>`;
-          return;
-        }
+          const signPrefix = isIncome ? '+' : '−';
 
-        listEl.innerHTML = filtered
-          .map((item) => {
-            const isIncome = item.flow === 'in';
-            const badgeText = SUBCAT_LABELS[item.subCategory] || (isIncome ? '➕ Pemasukan' : '➖ Pengeluaran');
-            let statusPill = '';
-            let quickActionBtn = '';
-            let isSettled = false;
-
-            if (isIncome) {
-              if (item.status === 'pending') {
-                statusPill = '<span class="pill pill-amber">⏳ Belum Disetor Teknisi</span>';
-                quickActionBtn = `<button type="button" class="btn btn-primary btn-sm" data-cash-action="${item.id}">Terima ✓</button>`;
-              } else {
-                statusPill = '<span class="pill pill-green">+ Masuk ke Cash in Hand</span>';
-              }
-            } else if (item.subCategory === 'staff_loan') {
-              if (item.status === 'returned') {
-                statusPill = '<span class="pill pill-green">Sudah Kembali ✓</span>';
-                quickActionBtn = `<button type="button" class="btn btn-outline btn-sm" data-cash-action="${item.id}">Batalkan</button>`;
-                isSettled = true;
-              } else {
-                statusPill = '<span class="pill pill-amber">⏳ Masih Dipinjam (-Cash)</span>';
-                quickActionBtn = `<button type="button" class="btn btn-primary btn-sm" data-cash-action="${item.id}">Kembali ✓</button>`;
-              }
-            } else {
-              statusPill = '<span class="pill pill-pink">− Mengurangi Cash in Hand</span>';
-            }
-
-            const signPrefix = isIncome ? '+' : '−';
-
-            return `
-              <div class="ledger-item ${isIncome ? 'flow-in' : 'flow-out'} ${isSettled ? 'settled' : ''}">
-                <div class="ledger-main">
-                  <div class="ledger-top">
-                    <span class="pill">${badgeText}</span>
-                    <span class="ledger-name">${escapeHtml(item.person)}</span>
-                    ${statusPill}
-                  </div>
-                  <div class="ledger-amount ${isIncome ? 'in' : 'out'}">${signPrefix} ${formatRupiah(item.amount)}</div>
-                  <div class="ledger-time">🕒 ${formatDateTimeID(item.dateTime, item.createdAt)}${item.note ? ` • ${escapeHtml(item.note)}` : ''}</div>
+          return `
+            <div class="ledger-item ${isIncome ? 'flow-in' : 'flow-out'} ${item.status === 'returned' ? 'settled' : ''}">
+              <div class="ledger-main">
+                <div class="ledger-top">
+                  <span class="pill">${escapeHtml(item.category || (isIncome ? 'Pemasukan' : 'Pengeluaran'))}</span>
+                  <span class="ledger-name">${escapeHtml(item.person)}</span>
+                  ${statusPill}
                 </div>
-                <div class="ledger-actions">
-                  ${quickActionBtn}
-                  <button type="button" class="btn btn-outline btn-sm" data-cash-edit="${item.id}" title="Edit">✎</button>
-                  <button type="button" class="btn btn-outline btn-sm" data-cash-del="${item.id}" title="Hapus">✕</button>
-                </div>
+                <div class="ledger-amount ${isIncome ? 'in' : 'out'}">${signPrefix} ${formatRupiah(item.amount)}</div>
+                <div class="ledger-time">🕒 ${formatDateTimeID(item.dateTime, item.timestamp)}${item.note ? ` • ${escapeHtml(item.note)}` : ''}</div>
               </div>
-            `;
-          })
-          .join('');
+              <div class="ledger-actions">
+                ${quickActionBtn}
+                <button type="button" class="btn btn-outline btn-sm" data-cash-edit="${escapeHtml(item.id)}" title="Edit Transaksi">✎ Edit</button>
+                <button type="button" class="btn btn-outline btn-sm" data-cash-del="${escapeHtml(item.id)}" title="Hapus Transaksi">✕</button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
 
-        listEl.querySelectorAll('[data-cash-action]').forEach((btn) => {
-          btn.onclick = () => {
-            const entry = state.cash.entries.find((x) => x.id === btn.dataset.cashAction);
-            if (!entry) return;
-            if (entry.flow === 'in' && entry.status === 'pending') {
-              entry.status = 'received';
-              showToast('✓ Setoran teknisi diterima! Cash in Hand bertambah.');
-            } else if (entry.flow === 'out' && entry.subCategory === 'staff_loan') {
-              entry.status = entry.status === 'returned' ? 'active' : 'returned';
-              showToast(entry.status === 'returned' ? '✓ Pinjaman kembali! Cash in Hand bertambah.' : 'Status pinjaman dikembalikan ke aktif.');
+      listEl.querySelectorAll('[data-cash-status]').forEach((btn) => {
+        btn.onclick = async () => {
+          if (!requireLogin()) return;
+          const id = btn.dataset.cashStatus;
+          const nextStatus = btn.dataset.nextStatus;
+          const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', id);
+          await updateDoc(ref, { status: nextStatus, updatedAt: Date.now() });
+          showToast('✓ Status transaksi kas diperbarui!');
+        };
+      });
+
+      listEl.querySelectorAll('[data-cash-edit]').forEach((btn) => {
+        btn.onclick = () => {
+          const entry = appState.cashTransactions.find((x) => x.id === btn.dataset.cashEdit);
+          if (!entry) return;
+          document.getElementById('cash-edit-id').value = entry.id;
+          setCashFormFlow(entry.flow === 'out' ? 'out' : 'in');
+          document.getElementById('cash-category').value = entry.category || 'Setoran Teknisi (Pro-rata / Tagihan)';
+          document.getElementById('cash-status').value = entry.status || 'received';
+          document.getElementById('cash-person').value = entry.person || '';
+          document.getElementById('cash-amount').value = (Number(entry.amount) || 0).toLocaleString('id-ID');
+          document.getElementById('cash-datetime').value = entry.dateTime || getNowDateTimeLocal();
+          document.getElementById('cash-note').value = entry.note || '';
+          document.getElementById('cash-submit-btn').textContent = 'Update Transaksi';
+          document.getElementById('cash-cancel-edit-btn').classList.remove('hidden');
+          document.getElementById('cash-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+      });
+
+      listEl.querySelectorAll('[data-cash-del]').forEach((btn) => {
+        btn.onclick = () => {
+          if (!requireLogin()) return;
+          const id = btn.dataset.cashDel;
+          const entry = appState.cashTransactions.find((x) => x.id === id);
+          showConfirmDialog(
+            'Hapus Transaksi Kas?',
+            `Transaksi "${entry?.person || ''}" (${formatRupiah(entry?.amount || 0)}) akan dihapus permanen dari Firebase.`,
+            async () => {
+              const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', id);
+              await deleteDoc(ref);
+              showToast('Transaksi kas dihapus.');
             }
-            saveState();
-            renderCashTab();
-          };
-        });
+          );
+        };
+      });
+    }
 
-        listEl.querySelectorAll('[data-cash-edit]').forEach((btn) => {
-          btn.onclick = () => {
-            const entry = state.cash.entries.find((x) => x.id === btn.dataset.cashEdit);
-            if (!entry) return;
-            document.getElementById('cash-edit-id').value = entry.id;
-            setCashFormFlow(entry.flow, entry.subCategory);
-            if (entry.flow === 'in') {
-              document.getElementById('cash-status').value = entry.status === 'pending' ? 'pending' : 'received';
-            }
-            document.getElementById('cash-person').value = entry.person;
-            document.getElementById('cash-amount').value = (Number(entry.amount) || 0).toLocaleString('id-ID');
-            document.getElementById('cash-datetime').value = entry.dateTime || getNowDateTimeLocal();
-            document.getElementById('cash-note').value = entry.note || '';
-            document.getElementById('cash-submit-btn').textContent = 'Update Transaksi';
-            document.getElementById('cash-cancel-edit-btn').classList.remove('hidden');
-            document.getElementById('cash-person').focus();
-          };
-        });
+    // =====================================================================
+    // 7. JSON BACKUP EXPORT & IMPORT INTO FIRESTORE
+    // =====================================================================
+    function normalizeImportedCashItem(item, idx) {
+      let flow = item.flow === 'out' ? 'out' : 'in';
+      let category = item.category || '';
+      let status = item.status || 'received';
 
-        listEl.querySelectorAll('[data-cash-del]').forEach((btn) => {
-          btn.onclick = () => {
-            state.cash.entries = state.cash.entries.filter((x) => x.id !== btn.dataset.cashDel);
-            saveState();
-            renderCashTab();
-            showToast('Transaksi kas dihapus.');
-          };
-        });
+      if (!category) {
+        const sub = item.subCategory || item.type || '';
+        if (sub === 'bca_deposit' || sub === 'bank_deposit') {
+          flow = 'out';
+          category = 'Setor Tunai ke BCA';
+          status = 'received';
+        } else if (sub === 'staff_loan' || sub === 'loan') {
+          flow = 'out';
+          category = 'Pinjaman / Kasbon Kantor';
+          status = item.status === 'returned' || item.done ? 'returned' : 'loan_active';
+        } else if (sub === 'ops_expense') {
+          flow = 'out';
+          category = 'Biaya Operasional Kantor';
+          status = 'received';
+        } else if (sub === 'customer_cash') {
+          flow = 'in';
+          category = 'Pembayaran Pelanggan Tunai';
+          status = 'received';
+        } else {
+          flow = 'in';
+          category = 'Setoran Teknisi (Pro-rata / Tagihan)';
+          status = item.status === 'pending' ? 'pending' : 'received';
+        }
       }
 
-      // =====================================================================
-      // 5. EVENT BINDINGS & INIT
-      // =====================================================================
-      function renderAll() {
-        renderTodayTab();
-        renderBroadcastTab();
-        renderCashTab();
+      if (status === 'active') status = 'loan_active';
+      if (status === 'completed') status = 'received';
+
+      const dtStr = item.dateTime || item.dateTimeStr || getNowDateTimeLocal();
+      const ts = Number(item.timestamp || item.createdAt) || new Date(dtStr).getTime() || Date.now() - idx * 1000;
+
+      return {
+        id: item.id || `imp_${ts}_${idx}`,
+        flow,
+        category,
+        status,
+        person: String(item.person || item.name || 'Tanpa Nama').trim(),
+        amount: Number(item.amount) || 0,
+        dateTime: dtStr,
+        note: String(item.note || '').trim(),
+        timestamp: ts
+      };
+    }
+
+    async function importBackupJsonToFirestore(parsed) {
+      if (!requireLogin()) return;
+      const uid = currentUser.uid;
+      const root = parsed?.state ? parsed.state : parsed;
+
+      // 1. Extract cash entries from both new and old schemas
+      const rawCash = Array.isArray(root?.cashTransactions)
+        ? root.cashTransactions
+        : Array.isArray(root?.cash?.entries)
+        ? root.cash.entries
+        : [];
+      const normalizedCash = rawCash.map((item, idx) => normalizeImportedCashItem(item, idx)).filter((x) => x.amount > 0);
+
+      for (let i = 0; i < normalizedCash.length; i += 400) {
+        const batch = writeBatch(db);
+        normalizedCash.slice(i, i + 400).forEach((tx) => {
+          const ref = doc(db, 'users', uid, 'cashTransactions', tx.id);
+          batch.set(ref, tx);
+        });
+        await batch.commit();
       }
 
-      function bindEvents() {
-        // Google Drive Login & Sync Controls
-        document.getElementById('google-login-btn').onclick = () => {
-          if (!gdrive.tokenClient) {
-            initGoogleAuth();
-            showToast('Menyiapkan login Google, coba klik sekali lagi...');
-            return;
-          }
-          gdrive.tokenClient.requestAccessToken({ prompt: gdrive.email ? '' : 'consent' });
-        };
+      // 2. Extract broadcast queue from both schemas
+      const rawQueue = Array.isArray(root?.broadcastQueue)
+        ? root.broadcastQueue
+        : Array.isArray(root?.wa?.queue)
+        ? root.wa.queue
+        : [];
+      if (rawQueue.length > 0) {
+        const mappedQueue = rawQueue.map((q, idx) => ({
+          docId: q.docId || `bc_imp_${Date.now()}_${idx}`,
+          name: String(q.name || '').trim(),
+          customerId: String(q.customerId || q.id || '-').trim(),
+          amount: Number(q.amount ?? q.bill) || 0,
+          phone: normalizePhoneID(q.phone),
+          status: q.status === 'sent' || q.sent === true ? 'sent' : 'pending',
+          sentDate: q.sentDate || (q.sent ? getTodayISO() : '')
+        }));
+        await saveBatchBroadcastQueue(mappedQueue);
+      }
 
-        document.getElementById('cloud-sync-now-btn').onclick = () => {
-          uploadDriveBackup(false);
-        };
+      // 3. Extract custom templates if present
+      const customTpl = root?.templates || root?.wa?.customTemplates;
+      if (customTpl && typeof customTpl === 'object') {
+        const tplRef = doc(db, 'users', uid, 'settings', 'templates');
+        await setDoc(
+          tplRef,
+          {
+            pra_isolir: customTpl.pra_isolir || DEFAULT_WA_TEMPLATES.pra_isolir,
+            suspend: customTpl.suspend || DEFAULT_WA_TEMPLATES.suspend,
+            pra_dc: customTpl.pra_dc || DEFAULT_WA_TEMPLATES.pra_dc,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+      }
 
-        document.getElementById('cloud-pull-now-btn').onclick = async () => {
-          if (!gdrive.accessToken || Date.now() >= gdrive.expiresAt) {
-            updateCloudUI('expired');
-            showToast('Sesi Gmail habis, silakan login ulang.');
-            return;
-          }
-          updateCloudUI('syncing', 'Menarik backup terbaru dari Google Drive...');
-          try {
-            const existing = await findDriveBackupFile();
-            if (!existing) {
-              updateCloudUI('synced');
-              showToast('Belum ada file backup tersimpan di Google Drive.');
-              return;
-            }
-            gdrive.fileId = existing.id;
-            const cloudData = await downloadDriveBackupContent(existing.id);
-            const incomingState = cloudData?.state ? cloudData.state : cloudData;
-            if (applyIncomingCloudState(incomingState)) {
-              const now = new Date();
-              const pad = (n) => String(n).padStart(2, '0');
-              gdrive.lastSyncTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
-              saveDriveSession();
-              updateCloudUI('synced');
-              showToast('⬇️ Data berhasil dipulihkan dari Google Drive!');
-            }
-          } catch (e) {
-            updateCloudUI('error', 'Gagal menarik data dari Google Drive.');
-            showToast('⚠️ Gagal menarik data dari Drive.');
-          }
+      // 4. Extract PSB & checklist summary if present
+      if (root?.psb || root?.checklistDoc) {
+        const src = root.checklistDoc || root.psb;
+        appState.checklistDoc = {
+          ...appState.checklistDoc,
+          psbToday: Number(src.psbToday ?? src.todayCount) || 0,
+          psbTotal: Number(src.psbTotal ?? src.monthTotal) || 0,
+          dcToday: Number(src.dcToday ?? src.dcCount) || 0,
+          dcMassal: Number(src.dcMassal) || 0,
+          officeNote: src.officeNote || ''
         };
+        await saveChecklistDocToFirestore();
+      }
 
-        document.getElementById('google-logout-btn').onclick = () => {
-          if (gdrive.accessToken && typeof google !== 'undefined' && google.accounts?.oauth2) {
-            google.accounts.oauth2.revoke(gdrive.accessToken, () => {});
+      showToast(`✓ Import berhasil! ${normalizedCash.length} transaksi kas tersimpan ke Firebase.`);
+    }
+
+    // =====================================================================
+    // 8. EVENT BINDINGS & INIT
+    // =====================================================================
+    function renderAll() {
+      renderTodayTab();
+      renderBroadcastTab();
+      renderCashTab();
+    }
+
+    function bindEvents() {
+      // Firebase Auth Login & Logout
+      document.getElementById('firebase-login-btn').onclick = async () => {
+        try {
+          await signInWithPopup(auth, googleProvider);
+          showToast('🔥 Berhasil login ke Firebase Cloud!');
+        } catch (err) {
+          console.error('Firebase signInWithPopup error:', err);
+          showToast(`⚠️ Gagal login: ${err.message || 'Coba ulangi kembali.'}`);
+        }
+      };
+
+      document.getElementById('firebase-logout-btn').onclick = () => {
+        showConfirmDialog(
+          'Keluar dari Akun Firebase?',
+          'Sesi login di browser ini akan diakhiri. Data di Firebase tetap aman tersimpan.',
+          async () => {
+            await signOut(auth);
+            showToast('Berhasil keluar dari Firebase.');
           }
-          gdrive.accessToken = null;
-          gdrive.expiresAt = 0;
-          gdrive.fileId = null;
-          gdrive.lastSyncTime = '';
-          sessionStorage.removeItem(DRIVE_SESSION_KEY);
-          updateCloudUI('disconnected');
-          showToast('Keluar dari sinkronisasi Google Drive.');
-        };
+        );
+      };
 
-        // Scroll to Top Button
-        const scrollTopBtn = document.getElementById('scroll-top-btn');
-        window.addEventListener('scroll', () => {
-          if (window.scrollY > 280) {
+      // Scroll to Top
+      const scrollTopBtn = document.getElementById('scroll-top-btn');
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (window.scrollY > 260) {
             scrollTopBtn.classList.add('visible');
           } else {
             scrollTopBtn.classList.remove('visible');
           }
-        }, { passive: true });
+        },
+        { passive: true }
+      );
+      scrollTopBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
-        scrollTopBtn.onclick = () => {
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.onclick = () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+          btn.classList.add('active');
+          document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
         };
+      });
 
-        // Tabs
-        document.querySelectorAll('.tab-btn').forEach((btn) => {
-          btn.onclick = () => {
-            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
-            document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
-            btn.classList.add('active');
-            document.getElementById(`panel-${btn.dataset.tab}`).classList.add('active');
-          };
-        });
+      // Phase Selector & Burnout Toggle
+      document.getElementById('phase-selector').onchange = (e) => {
+        appState.phasePreview = e.target.value;
+        renderTodayTab();
+      };
 
-        // Phase Selector & Burnout Toggle
-        document.getElementById('phase-selector').onchange = (e) => {
-          state.phasePreview = e.target.value;
-          saveState();
-          renderTodayTab();
+      document.getElementById('burnout-toggle-btn').onclick = () => {
+        appState.burnoutOnly = !appState.burnoutOnly;
+        renderTodayTab();
+      };
+
+      // PSB & Daily Summary Inputs
+      ['psb-today-input', 'psb-total-input', 'dc-today-input', 'dc-massal-input'].forEach((id) => {
+        document.getElementById(id).oninput = () => {
+          appState.checklistDoc.psbToday = Number(document.getElementById('psb-today-input').value) || 0;
+          appState.checklistDoc.psbTotal = Number(document.getElementById('psb-total-input').value) || 0;
+          appState.checklistDoc.dcToday = Number(document.getElementById('dc-today-input').value) || 0;
+          appState.checklistDoc.dcMassal = Number(document.getElementById('dc-massal-input').value) || 0;
+          document.getElementById('psb-preview-text').textContent = buildPsbFormattedText();
         };
+      });
 
-        document.getElementById('burnout-toggle-btn').onclick = () => {
-          state.burnoutOnly = !state.burnoutOnly;
-          saveState();
-          renderTodayTab();
+      document.getElementById('daily-office-note').oninput = (e) => {
+        appState.checklistDoc.officeNote = e.target.value;
+      };
+
+      document.getElementById('copy-psb-btn').onclick = () => {
+        copyToClipboard(buildPsbFormattedText(), '📋 Format PSB siap tempel ke grup WA!');
+      };
+
+      document.getElementById('save-daily-summary-btn').onclick = async () => {
+        if (!requireLogin()) return;
+        await saveChecklistDocToFirestore();
+        showToast('💾 Ringkasan PSB & catatan kantor tersimpan di Firebase!');
+      };
+
+      // Custom Task Form
+      document.getElementById('toggle-add-task-btn').onclick = () => {
+        const form = document.getElementById('custom-task-form');
+        form.classList.toggle('hidden');
+        form.reset();
+      };
+
+      document.getElementById('cancel-task-btn').onclick = () => {
+        document.getElementById('custom-task-form').classList.add('hidden');
+      };
+
+      document.getElementById('custom-task-form').onsubmit = async (e) => {
+        e.preventDefault();
+        if (!requireLogin()) return;
+        const title = document.getElementById('task-title-input').value.trim();
+        const priority = Number(document.getElementById('task-priority-input').value) || 1;
+        const dueDate = document.getElementById('task-due-input').value;
+        const note = document.getElementById('task-note-input').value.trim();
+        if (!title) return;
+
+        const newTask = {
+          id: `custom_${Date.now()}`,
+          title,
+          priority,
+          dueDate,
+          note
         };
+        appState.checklistDoc.customTasks = [newTask, ...(appState.checklistDoc.customTasks || [])];
+        e.target.reset();
+        document.getElementById('custom-task-form').classList.add('hidden');
+        renderTodayTab();
+        await saveChecklistDocToFirestore();
+        showToast('+ Tugas tambahan tersimpan di Firebase!');
+      };
 
-        // PSB Live Inputs
-        ['psb-today-input', 'psb-total-input', 'dc-today-input', 'dc-massal-input'].forEach((id) => {
-          document.getElementById(id).oninput = () => {
-            state.psb.todayCount = Number(document.getElementById('psb-today-input').value) || 0;
-            state.psb.monthTotal = Number(document.getElementById('psb-total-input').value) || 0;
-            state.psb.dcCount = Number(document.getElementById('dc-today-input').value) || 0;
-            state.psb.dcMassal = Number(document.getElementById('dc-massal-input').value) || 0;
-            saveState();
-            document.getElementById('psb-preview-text').textContent = buildPsbFormattedText();
-          };
-        });
+      // WA Broadcast Controls
+      document.getElementById('wa-template-select').onchange = (e) => {
+        appState.waTemplateSelected = e.target.value;
+        renderBroadcastTab();
+      };
 
-        document.getElementById('copy-psb-btn').onclick = () => {
-          copyToClipboard(buildPsbFormattedText(), '📋 Format PSB siap tempel ke grup WA!');
-        };
+      document.getElementById('toggle-edit-template-btn').onclick = () => {
+        const box = document.getElementById('wa-template-editor-box');
+        box.classList.toggle('hidden');
+      };
 
-        document.getElementById('mark-psb-sent-btn').onclick = () => {
-          state.psb.status = 'sent';
-          state.taskHistory.unshift({
-            id: `psb_hist_${Date.now()}`,
-            title: `Kirim Laporan PSB (${state.psb.todayCount} PSB / Total ${state.psb.monthTotal}) ke Grup Cabang`,
-            completedAt: Date.now()
-          });
-          saveState();
-          renderTodayTab();
-          showToast('✓ Laporan PSB ditandai sudah terkirim!');
-        };
+      document.getElementById('save-wa-template-btn').onclick = async () => {
+        if (!requireLogin()) return;
+        const val = document.getElementById('wa-template-textarea').value.trim();
+        if (!val) {
+          showToast('Isi template tidak boleh kosong.');
+          return;
+        }
+        const tplKey = appState.waTemplateSelected || 'pra_isolir';
+        appState.templates[tplKey] = val;
+        const ref = doc(db, 'users', currentUser.uid, 'settings', 'templates');
+        await setDoc(ref, { [tplKey]: val, updatedAt: Date.now() }, { merge: true });
+        renderBroadcastTab();
+        showToast('💾 Template pesan WA disimpan ke Firebase!');
+      };
 
-        // Custom Task Form
-        document.getElementById('toggle-add-task-btn').onclick = () => {
-          const form = document.getElementById('custom-task-form');
-          form.classList.toggle('hidden');
-          document.getElementById('edit-task-id').value = '';
-          form.reset();
-          document.getElementById('save-task-btn').textContent = 'Simpan Tugas';
-        };
+      document.getElementById('reset-wa-template-btn').onclick = async () => {
+        if (!requireLogin()) return;
+        const tplKey = appState.waTemplateSelected || 'pra_isolir';
+        const defVal = DEFAULT_WA_TEMPLATES[tplKey];
+        appState.templates[tplKey] = defVal;
+        const ref = doc(db, 'users', currentUser.uid, 'settings', 'templates');
+        await setDoc(ref, { [tplKey]: defVal, updatedAt: Date.now() }, { merge: true });
+        renderBroadcastTab();
+        showToast('↺ Template dikembalikan ke default.');
+      };
 
-        document.getElementById('cancel-task-btn').onclick = () => {
-          document.getElementById('custom-task-form').classList.add('hidden');
-        };
-
-        document.getElementById('custom-task-form').onsubmit = (e) => {
-          e.preventDefault();
-          const editId = document.getElementById('edit-task-id').value;
-          const title = document.getElementById('task-title-input').value.trim();
-          const priority = Number(document.getElementById('task-priority-input').value) || 1;
-          const dueDate = document.getElementById('task-due-input').value;
-          const note = document.getElementById('task-note-input').value.trim();
-          if (!title) return;
-
-          if (editId) {
-            const existing = state.tasks.find((t) => t.id === editId);
-            if (existing) {
-              existing.title = title;
-              existing.priority = priority;
-              existing.dueDate = dueDate;
-              existing.note = note;
-            }
-            showToast('✓ Tugas diperbarui!');
-          } else {
-            state.tasks.unshift({
-              id: `custom_${Date.now()}`,
-              title,
-              priority,
-              dueDate,
-              note,
-              phases: ['all'],
-              custom: true,
-              done: false
-            });
-            showToast('+ Tugas tambahan berhasil disimpan!');
-          }
-
-          e.target.reset();
-          document.getElementById('custom-task-form').classList.add('hidden');
-          saveState();
-          renderTodayTab();
-        };
-
-        document.getElementById('clear-task-history-btn').onclick = () => {
-          state.taskHistory = [];
-          saveState();
-          renderTodayTab();
-          showToast('Riwayat tugas dibersihkan.');
-        };
-
-        // WA Broadcast Controls
-        document.getElementById('wa-template-select').onchange = (e) => {
-          state.wa.template = e.target.value;
-          saveState();
+      document.querySelectorAll('.wa-filter').forEach((btn) => {
+        btn.onclick = () => {
+          appState.waFilter = btn.dataset.filter;
           renderBroadcastTab();
         };
+      });
 
-        document.getElementById('toggle-edit-template-btn').onclick = () => {
-          const box = document.getElementById('wa-template-editor-box');
-          box.classList.toggle('hidden');
-          if (!box.classList.contains('hidden')) {
-            document.getElementById('wa-template-textarea').value = getActiveWaTemplateRaw(state.wa.template);
-          }
-        };
+      document.getElementById('wa-search-input').oninput = (e) => {
+        appState.waSearch = e.target.value;
+        renderBroadcastTab();
+      };
 
-        document.getElementById('save-wa-template-btn').onclick = () => {
-          const val = document.getElementById('wa-template-textarea').value.trim();
-          if (!val) {
-            showToast('Isi template tidak boleh kosong.');
-            return;
-          }
-          if (!state.wa.customTemplates) state.wa.customTemplates = {};
-          state.wa.customTemplates[state.wa.template] = val;
-          saveState();
-          renderBroadcastTab();
-          showToast('💾 Template pesan berhasil disimpan!');
-        };
-
-        document.getElementById('reset-wa-template-btn').onclick = () => {
-          if (state.wa.customTemplates) {
-            delete state.wa.customTemplates[state.wa.template];
-          }
-          saveState();
-          renderBroadcastTab();
-          showToast('↺ Template dikembalikan ke bawaan.');
-        };
-
-        document.querySelectorAll('.wa-filter').forEach((btn) => {
-          btn.onclick = () => {
-            state.wa.filter = btn.dataset.filter;
-            saveState();
-            renderBroadcastTab();
-          };
-        });
-
-        document.getElementById('wa-search-input').oninput = (e) => {
-          state.wa.search = e.target.value;
-          renderBroadcastTab();
-        };
-
-        document.getElementById('wa-excel-file').onchange = (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (evt) => {
-            try {
-              if (typeof XLSX !== 'undefined') {
-                const wb = XLSX.read(evt.target.result, { type: 'array' });
-                const sheet = wb.Sheets[wb.SheetNames[0]];
-                const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
-                if (rows.length > 1) {
-                  state.wa.rawHeaders = rows[0];
-                  state.wa.rawRows = rows.slice(1).filter((r) => r && r.length > 0);
-                  rows[0].forEach((h, i) => {
-                    const low = String(h || '').toLowerCase();
-                    if (low.includes('nama')) state.wa.mapping.name = i;
-                    if (low.includes('id')) state.wa.mapping.id = i;
-                    if (low.includes('tagih') || low.includes('nominal') || low.includes('total')) state.wa.mapping.bill = i;
-                    if (low.includes('hp') || low.includes('wa') || low.includes('telp')) state.wa.mapping.phone = i;
-                  });
-                  rebuildQueueFromRawRows();
-                  saveState();
-                  renderBroadcastTab();
-                  showToast(`✓ ${state.wa.queue.length} pelanggan dimuat dari Excel!`);
-                }
+      document.getElementById('wa-excel-file').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (evt) => {
+          try {
+            if (typeof XLSX !== 'undefined') {
+              const wb = XLSX.read(evt.target.result, { type: 'array' });
+              const sheet = wb.Sheets[wb.SheetNames[0]];
+              const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 });
+              if (rows.length > 1) {
+                appState.waRawHeaders = rows[0];
+                appState.waRawRows = rows.slice(1).filter((r) => r && r.length > 0);
+                rows[0].forEach((h, i) => {
+                  const low = String(h || '').toLowerCase();
+                  if (low.includes('nama')) appState.waMapping.name = i;
+                  if (low.includes('id')) appState.waMapping.id = i;
+                  if (low.includes('tagih') || low.includes('nominal') || low.includes('total')) appState.waMapping.bill = i;
+                  if (low.includes('hp') || low.includes('wa') || low.includes('telp')) appState.waMapping.phone = i;
+                });
+                renderBroadcastTab();
+                showToast(`✓ ${appState.waRawRows.length} baris terbaca dari Excel. Klik "Proses & Simpan ke Antrean".`);
               }
-            } catch (err) {
-              showToast('Gagal membaca file Excel.');
             }
-          };
-          reader.readAsArrayBuffer(file);
-        };
-
-        ['map-name', 'map-id', 'map-bill', 'map-phone'].forEach((selId, idx) => {
-          const keys = ['name', 'id', 'bill', 'phone'];
-          document.getElementById(selId).onchange = (e) => {
-            state.wa.mapping[keys[idx]] = Number(e.target.value);
-            rebuildQueueFromRawRows();
-            saveState();
-            renderBroadcastTab();
-          };
-        });
-
-        document.getElementById('parse-wa-btn').onclick = () => {
-          const text = document.getElementById('wa-paste-area').value.trim();
-          if (!text) {
-            if (state.wa.rawRows.length > 0) {
-              rebuildQueueFromRawRows();
-              saveState();
-              renderBroadcastTab();
-              showToast('Antrean diperbarui.');
-            } else {
-              showToast('Tempel data pelanggan atau upload file Excel dulu.');
-            }
-            return;
+          } catch (err) {
+            showToast('Gagal membaca file Excel.');
           }
+        };
+        reader.readAsArrayBuffer(file);
+      };
 
+      ['map-name', 'map-id', 'map-bill', 'map-phone'].forEach((selId, idx) => {
+        const keys = ['name', 'id', 'bill', 'phone'];
+        document.getElementById(selId).onchange = (e) => {
+          appState.waMapping[keys[idx]] = Number(e.target.value);
+        };
+      });
+
+      document.getElementById('parse-wa-btn').onclick = async () => {
+        if (!requireLogin()) return;
+        const text = document.getElementById('wa-paste-area').value.trim();
+        let parsedItems = [];
+
+        if (text) {
           const lines = text.split(/\r?\n/).filter((l) => l.trim());
-          state.wa.rawHeaders = [];
-          state.wa.rawRows = [];
-          state.wa.queue = lines
+          parsedItems = lines
             .map((line) => {
               const parts = line.includes('\t') ? line.split('\t') : line.split(/[,;|]/);
               return {
                 name: String(parts[0] || '').trim(),
-                id: String(parts[1] || '-').trim(),
-                bill: parseCleanNumber(parts[2]),
+                customerId: String(parts[1] || '-').trim(),
+                amount: parseCleanNumber(parts[2]),
                 phone: normalizePhoneID(parts[3]),
-                sent: false
+                status: 'pending'
               };
             })
             .filter((c) => c.name.length > 0);
+        } else if (appState.waRawRows.length > 0) {
+          const m = appState.waMapping;
+          parsedItems = appState.waRawRows
+            .map((row) => ({
+              name: String(row[m.name] ?? '').trim(),
+              customerId: String(row[m.id] ?? '-').trim(),
+              amount: parseCleanNumber(row[m.bill]),
+              phone: normalizePhoneID(row[m.phone]),
+              status: 'pending'
+            }))
+            .filter((c) => c.name.length > 0);
+        } else {
+          showToast('Upload Excel atau tempel data pelanggan terlebih dahulu.');
+          return;
+        }
 
-          saveState();
-          renderBroadcastTab();
-          showToast(`✓ ${state.wa.queue.length} pelanggan siap dikirim!`);
-        };
+        if (parsedItems.length === 0) {
+          showToast('Tidak ada baris data pelanggan yang valid.');
+          return;
+        }
 
-        document.getElementById('clear-wa-list-btn').onclick = () => {
-          state.wa.queue = [];
-          state.wa.rawHeaders = [];
-          state.wa.rawRows = [];
-          document.getElementById('wa-paste-area').value = '';
-          saveState();
-          renderBroadcastTab();
-          showToast('Antrean broadcast dikosongkan.');
-        };
+        await saveBatchBroadcastQueue(parsedItems);
+        document.getElementById('wa-paste-area').value = '';
+        appState.waRawHeaders = [];
+        appState.waRawRows = [];
+        renderBroadcastTab();
+        showToast(`✓ ${parsedItems.length} pelanggan disimpan ke antrean Firebase!`);
+      };
 
-        document.getElementById('clear-wa-history-btn').onclick = () => {
-          state.wa.history = [];
-          saveState();
-          renderBroadcastTab();
-          showToast('Riwayat broadcast dihapus.');
-        };
-
-        // Cash in Hand Flow Toggle & Controls
-        document.getElementById('toggle-flow-in').onclick = () => setCashFormFlow('in');
-        document.getElementById('toggle-flow-out').onclick = () => setCashFormFlow('out');
-
-        document.getElementById('cash-category').onchange = () => {
-          if (document.getElementById('cash-flow-type').value === 'out') {
-            updateOutSubCategoryUI();
+      document.getElementById('clear-wa-list-btn').onclick = () => {
+        if (!requireLogin()) return;
+        if (appState.broadcastQueue.length === 0) return;
+        showConfirmDialog(
+          'Kosongkan Antrean Broadcast?',
+          `Seluruh ${appState.broadcastQueue.length} data pelanggan di antrean saat ini akan dihapus dari Firebase.`,
+          async () => {
+            const list = [...appState.broadcastQueue];
+            for (let i = 0; i < list.length; i += 400) {
+              const batch = writeBatch(db);
+              list.slice(i, i + 400).forEach((item) => {
+                batch.delete(doc(db, 'users', currentUser.uid, 'broadcastQueue', item.docId));
+              });
+              await batch.commit();
+            }
+            showToast('Antrean broadcast dikosongkan.');
           }
-        };
+        );
+      };
 
-        // Format Rupiah thousand separators as user types
-        document.getElementById('cash-amount').oninput = (e) => {
-          const num = parseCleanNumber(e.target.value);
-          e.target.value = num > 0 ? num.toLocaleString('id-ID') : '';
-        };
+      // Cash in Hand Form Controls
+      document.getElementById('toggle-flow-in').onclick = () => setCashFormFlow('in');
+      document.getElementById('toggle-flow-out').onclick = () => setCashFormFlow('out');
 
-        document.querySelectorAll('.quick-amt').forEach((btn) => {
-          btn.onclick = () => {
-            const val = Number(btn.dataset.amt) || 0;
-            document.getElementById('cash-amount').value = val.toLocaleString('id-ID');
-          };
-        });
-
-        document.getElementById('cash-cancel-edit-btn').onclick = () => {
-          document.getElementById('cash-edit-id').value = '';
-          document.getElementById('cash-form').reset();
-          document.getElementById('cash-datetime').value = getNowDateTimeLocal();
-          document.getElementById('cash-cancel-edit-btn').classList.add('hidden');
+      document.getElementById('cash-category').onchange = (e) => {
+        const val = e.target.value;
+        const statusSel = document.getElementById('cash-status');
+        if (val === 'Pinjaman / Kasbon Kantor') {
+          setCashFormFlow('out');
+          statusSel.value = 'loan_active';
+        } else if (val === 'Setor Tunai ke BCA' || val === 'Biaya Operasional Kantor') {
+          setCashFormFlow('out');
+          statusSel.value = 'received';
+        } else if (val === 'Pengembalian Pinjaman Kantor') {
           setCashFormFlow('in');
+          statusSel.value = 'received';
+        }
+      };
+
+      document.getElementById('cash-amount').oninput = (e) => {
+        const num = parseCleanNumber(e.target.value);
+        e.target.value = num > 0 ? num.toLocaleString('id-ID') : '';
+      };
+
+      document.querySelectorAll('.quick-amt').forEach((btn) => {
+        btn.onclick = () => {
+          const val = Number(btn.dataset.amt) || 0;
+          document.getElementById('cash-amount').value = val.toLocaleString('id-ID');
         };
+      });
 
-        document.getElementById('cash-form').onsubmit = (e) => {
-          e.preventDefault();
-          const editId = document.getElementById('cash-edit-id').value;
-          const flow = document.getElementById('cash-flow-type').value;
-          const subCategory = document.getElementById('cash-category').value;
-          const person = document.getElementById('cash-person').value.trim();
-          const amount = parseCleanNumber(document.getElementById('cash-amount').value);
-          const dateTime = document.getElementById('cash-datetime').value || getNowDateTimeLocal();
-          const note = document.getElementById('cash-note').value.trim();
+      document.getElementById('cash-cancel-edit-btn').onclick = () => {
+        document.getElementById('cash-edit-id').value = '';
+        document.getElementById('cash-form').reset();
+        document.getElementById('cash-datetime').value = getNowDateTimeLocal();
+        document.getElementById('cash-cancel-edit-btn').classList.add('hidden');
+        setCashFormFlow('in');
+      };
 
-          let status = 'received';
-          if (flow === 'in') {
-            status = document.getElementById('cash-status').value;
-          } else {
-            status = subCategory === 'staff_loan' ? 'active' : 'completed';
-          }
+      document.getElementById('cash-form').onsubmit = async (e) => {
+        e.preventDefault();
+        if (!requireLogin()) return;
 
-          if (!person || amount <= 0) {
-            showToast('Isi nama/keterangan dan nominal dengan benar.');
-            return;
-          }
+        const editId = document.getElementById('cash-edit-id').value;
+        const flow = document.getElementById('cash-flow-type').value;
+        const category = document.getElementById('cash-category').value;
+        const status = document.getElementById('cash-status').value;
+        const person = document.getElementById('cash-person').value.trim();
+        const amount = parseCleanNumber(document.getElementById('cash-amount').value);
+        const dateTime = document.getElementById('cash-datetime').value || getNowDateTimeLocal();
+        const note = document.getElementById('cash-note').value.trim();
 
-          const ts = new Date(dateTime).getTime() || Date.now();
+        if (!person || amount <= 0) {
+          showToast('Isi nama/keterangan dan nominal dengan benar.');
+          return;
+        }
 
-          if (editId) {
-            const entry = state.cash.entries.find((x) => x.id === editId);
-            if (entry) {
-              entry.flow = flow;
-              entry.subCategory = subCategory;
-              entry.status = status;
-              entry.person = person;
-              entry.amount = amount;
-              entry.dateTime = dateTime;
-              entry.note = note;
-              entry.createdAt = ts;
-            }
-            showToast('✓ Transaksi kas diperbarui!');
-          } else {
-            state.cash.entries.unshift({
-              id: `cash_${Date.now()}`,
-              flow,
-              subCategory,
-              status,
-              person,
-              amount,
-              dateTime,
-              note,
-              createdAt: ts
-            });
-            showToast(
-              flow === 'in'
-                ? '➕ Pemasukan kas tersimpan!'
-                : subCategory === 'bca_deposit'
-                ? '🏦 Setoran Bank BCA tercatat & mengurangi Cash in Hand!'
-                : '➖ Pengeluaran kas tersimpan!'
-            );
-          }
+        const ts = new Date(dateTime).getTime() || Date.now();
+        const docId = editId || `tx_${Date.now()}`;
+        const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', docId);
 
-          e.target.reset();
-          document.getElementById('cash-edit-id').value = '';
-          document.getElementById('cash-datetime').value = getNowDateTimeLocal();
-          document.getElementById('cash-cancel-edit-btn').classList.add('hidden');
-          setCashFormFlow(flow);
-          saveState();
+        await setDoc(
+          ref,
+          {
+            flow,
+            category,
+            status,
+            person,
+            amount,
+            dateTime,
+            note,
+            timestamp: ts,
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+
+        showToast(editId ? '✓ Transaksi kas diperbarui di Firebase!' : '🔥 Transaksi kas tersimpan real-time!');
+        e.target.reset();
+        document.getElementById('cash-edit-id').value = '';
+        document.getElementById('cash-datetime').value = getNowDateTimeLocal();
+        document.getElementById('cash-cancel-edit-btn').classList.add('hidden');
+        setCashFormFlow(flow);
+      };
+
+      document.querySelectorAll('.cash-filter').forEach((btn) => {
+        btn.onclick = () => {
+          appState.cashFilter = btn.dataset.filter;
           renderCashTab();
         };
+      });
 
-        document.querySelectorAll('.cash-filter').forEach((btn) => {
-          btn.onclick = () => {
-            state.cash.filter = btn.dataset.filter;
-            saveState();
-            renderCashTab();
-          };
-        });
+      document.getElementById('cash-search-input').oninput = (e) => {
+        appState.cashSearch = e.target.value;
+        renderCashTab();
+      };
 
-        document.getElementById('cash-search-input').oninput = (e) => {
-          state.cash.search = e.target.value;
-          renderCashTab();
+      document.getElementById('cash-date-filter').onchange = (e) => {
+        appState.cashDateFilter = e.target.value;
+        renderCashTab();
+      };
+
+      document.getElementById('clear-date-filter-btn').onclick = () => {
+        appState.cashDateFilter = '';
+        document.getElementById('cash-date-filter').value = '';
+        renderCashTab();
+      };
+
+      document.getElementById('copy-cash-rekap-btn').onclick = () => {
+        copyToClipboard(buildCashRecapText(), '📋 Rekap Cash in Hand disalin!');
+      };
+
+      // Backup & Restore Modal
+      document.getElementById('open-backup-btn').onclick = () => {
+        document.getElementById('backup-summary-info').textContent =
+          `Tersimpan di Firebase: ${appState.cashTransactions.length} transaksi kas & ${appState.broadcastQueue.length} antrean broadcast.`;
+        document.getElementById('backup-modal').classList.add('open');
+      };
+
+      document.getElementById('close-backup-btn').onclick = () => {
+        document.getElementById('backup-modal').classList.remove('open');
+      };
+
+      document.getElementById('copy-all-recap-btn').onclick = () => {
+        const recap = `${buildCashRecapText()}\n\n----------------------------\n${buildPsbFormattedText()}`;
+        copyToClipboard(recap, '📋 Rekap kas & PSB disalin!');
+      };
+
+      document.getElementById('download-json-btn').onclick = () => {
+        const exportObj = {
+          app: 'PROXINET Daily (Firebase)',
+          exportedAt: new Date().toISOString(),
+          cashTransactions: appState.cashTransactions,
+          broadcastQueue: appState.broadcastQueue,
+          checklistDoc: appState.checklistDoc,
+          templates: appState.templates
         };
+        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `proxinet-daily-firebase-${getTodayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('⬇️ File backup (.json) berhasil diunduh!');
+      };
 
-        document.getElementById('copy-cash-rekap-btn').onclick = () => {
-          copyToClipboard(buildCashRecapText(), '📋 Rekap Cash in Hand disalin!');
+      document.getElementById('restore-json-input').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (evt) => {
+          try {
+            const parsed = JSON.parse(evt.target.result);
+            await importBackupJsonToFirestore(parsed);
+            document.getElementById('backup-modal').classList.remove('open');
+          } catch (err) {
+            console.error('Import JSON error:', err);
+            showToast('Gagal mengimpor file backup JSON.');
+          } finally {
+            e.target.value = '';
+          }
         };
+        reader.readAsText(file);
+      };
+    }
 
-        // Backup & Restore Modal
-        document.getElementById('open-backup-btn').onclick = () => {
-          document.getElementById('backup-summary-info').textContent =
-            `Data tersimpan saat ini: ${state.cash.entries.length} transaksi Cash in Hand & ${state.taskHistory.length} riwayat tugas selesai.`;
-          document.getElementById('backup-modal').classList.add('open');
-        };
-
-        document.getElementById('close-backup-btn').onclick = () => {
-          document.getElementById('backup-modal').classList.remove('open');
-        };
-
-        document.getElementById('copy-all-recap-btn').onclick = () => {
-          const recap = `${buildCashRecapText()}\n\n----------------------------\n${buildPsbFormattedText()}`;
-          copyToClipboard(recap, '📋 Rekap kas & PSB disalin!');
-        };
-
-        document.getElementById('download-json-btn').onclick = () => {
-          const blob = new Blob([JSON.stringify({ app: 'PROXINET Daily', exportedAt: new Date().toISOString(), state }, null, 2)], {
-            type: 'application/json'
-          });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `proxinet-daily-backup-${getTodayISO()}.json`;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          URL.revokeObjectURL(url);
-          showToast('⬇️ File backup (.json) berhasil diunduh!');
-        };
-
-        document.getElementById('restore-json-input').onchange = (e) => {
-          const file = e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = (evt) => {
-            try {
-              const parsed = JSON.parse(evt.target.result);
-              const incoming = parsed?.state ? parsed.state : parsed;
-              if (!incoming || typeof incoming !== 'object') {
-                showToast('Format file backup tidak valid.');
-                return;
-              }
-              state = {
-                ...state,
-                ...incoming,
-                psb: { ...state.psb, ...(incoming.psb || {}) },
-                wa: { ...state.wa, ...(incoming.wa || {}) },
-                cash: { ...state.cash, ...(incoming.cash || {}) }
-              };
-              state.cash.entries = (state.cash.entries || []).map((item, idx) => normalizeCashEntry(item, idx));
-              saveState();
-              renderAll();
-              document.getElementById('backup-modal').classList.remove('open');
-              showToast(`✓ Restore berhasil! ${state.cash.entries.length} transaksi kas dipulihkan.`);
-            } catch (err) {
-              showToast('Gagal membaca file backup.');
-            }
-          };
-          reader.readAsText(file);
-        };
-      }
-
-      // Initialize App
-      loadAndMigrateState();
-      setCashFormFlow('in');
-      bindEvents();
-      renderAll();
-      restoreDriveSession();
-      initGoogleAuth();
-    })();
+    // Boot UI
+    setCashFormFlow('in');
+    bindEvents();
+    renderAll();
   </script>
 </body>
 </html>
