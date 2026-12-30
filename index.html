@@ -165,6 +165,44 @@
       font-weight: 700;
     }
 
+    /* Monthly Period Selector Bar */
+    .period-bar {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-white);
+      border: 1px solid var(--border-pink);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .period-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .period-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .period-controls select {
+      min-width: 170px;
+      font-weight: 700;
+      background: var(--bg-cream-soft);
+      border-color: var(--border-pink);
+      padding: 7px 11px;
+    }
+
     /* Sticky Navigation Tabs */
     .tab-nav {
       position: sticky;
@@ -902,6 +940,18 @@
         </div>
       </div>
 
+      <!-- Monthly Period Selector (Pemisah Data Per Bulan & Tahun) -->
+      <div class="period-bar">
+        <div class="period-label">
+          <span>📅 Periode Aktif:</span>
+          <span id="period-badge-text" style="color:var(--text-main);">Memuat...</span>
+        </div>
+        <div class="period-controls">
+          <select id="month-period-selector" aria-label="Pilih Bulan & Tahun"></select>
+          <button type="button" class="btn btn-soft btn-sm" id="add-custom-month-btn" title="Tambah bulan/tahun lain">+ Bulan Lainnya</button>
+        </div>
+      </div>
+
       <div class="phase-bar">
         <span class="phase-badge" id="active-phase-badge">🌸 Fase Siklus Aktif</span>
         <div style="min-width: 240px;">
@@ -948,22 +998,25 @@
       <div class="card">
         <div class="card-header">
           <div class="card-title">📋 Checklist Tugas Operasional</div>
-          <button type="button" class="btn btn-primary btn-sm" id="toggle-add-task-btn">+ Tambah Tugas</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft btn-sm" id="load-default-tasks-btn">↻ Muat Template Harian Admin</button>
+            <button type="button" class="btn btn-primary btn-sm" id="toggle-add-task-btn">+ Tambah Tugas</button>
+          </div>
         </div>
 
+        <!-- Custom Task Form (Collapsible) -->
         <form id="custom-task-form" class="hidden" style="background:var(--bg-cream-soft); padding:14px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-bottom:14px;">
-          <input type="hidden" id="edit-task-id" value="" />
           <div class="form-grid">
             <div class="form-group full">
-              <label for="task-title-input">Nama Tugas / Permintaan Atasan</label>
-              <input type="text" id="task-title-input" placeholder="Contoh: Rekap setoran teknisi & kirim laporan ke pusat" required />
+              <label for="task-title-input">Nama Tugas Baru</label>
+              <input type="text" id="task-title-input" placeholder="Contoh: Follow up pemasangan baru Pak Budi" required />
             </div>
             <div class="form-group">
-              <label for="task-priority-input">Tingkat Urgensi</label>
+              <label for="task-priority-input">Prioritas</label>
               <select id="task-priority-input">
-                <option value="1">🔴 Urgent Hari Ini</option>
-                <option value="2">🌸 Rutin / Fase Berjalan</option>
-                <option value="3">🌿 Ringan (&lt;15m)</option>
+                <option value="1">Urgent</option>
+                <option value="2" selected>Rutin / Fase Ini</option>
+                <option value="3">Ringan (&lt;15 menit)</option>
               </select>
             </div>
             <div class="form-group">
@@ -971,26 +1024,25 @@
               <input type="date" id="task-due-input" />
             </div>
             <div class="form-group full">
-              <label for="task-note-input">Catatan Singkat (Opsional)</label>
-              <input type="text" id="task-note-input" placeholder="Detail tambahan..." />
+              <label for="task-note-input">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="task-note-input" placeholder="Catatan singkat jika diperlukan" />
             </div>
           </div>
-          <div style="display:flex; gap:8px; margin-top:10px;">
-            <button type="submit" class="btn btn-primary btn-sm" id="save-task-btn">Simpan Tugas</button>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
             <button type="button" class="btn btn-outline btn-sm" id="cancel-task-btn">Batal</button>
+            <button type="submit" class="btn btn-primary btn-sm">Simpan Tugas</button>
           </div>
         </form>
 
         <div class="task-list" id="active-task-list"></div>
       </div>
 
-      <!-- Quick Daily Summary / Catatan Operasional -->
+      <!-- Daily PSB & DC Summary -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">📝 Ringkasan Harian &amp; Laporan PSB / DC</div>
-          <span class="pill pill-pink" id="psb-status-pill">Wajib 15.50–16.00 WIB</span>
+          <div class="card-title">📊 Ringkasan PSB &amp; DC Harian</div>
         </div>
-        <div class="form-grid-4">
+        <div class="form-grid-4" style="margin-bottom:10px;">
           <div class="form-group">
             <label for="psb-today-input">PSB Hari Ini</label>
             <input type="number" id="psb-today-input" min="0" value="0" />
@@ -1000,17 +1052,17 @@
             <input type="number" id="psb-total-input" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label for="dc-today-input">Disconnect</label>
+            <label for="dc-today-input">Disconnect Hari Ini</label>
             <input type="number" id="dc-today-input" min="0" value="0" />
           </div>
           <div class="form-group">
-            <label for="dc-massal-input">Disconnect Massal</label>
+            <label for="dc-massal-input">DC Massal</label>
             <input type="number" id="dc-massal-input" min="0" value="0" />
           </div>
-          <div class="form-group full" style="margin-top:4px;">
-            <label for="daily-office-note">Catatan Operasional Kantor (Tersimpan Otomatis)</label>
-            <textarea id="daily-office-note" style="min-height:66px;" placeholder="Catat info penting kantor, kendala teknisi, atau reminder besok..."></textarea>
-          </div>
+        </div>
+        <div class="form-group">
+          <label for="daily-office-note">Catatan Kantor / Operasional Hari Ini</label>
+          <textarea id="daily-office-note" placeholder="Catat kendala lapangan, stok perangkat, atau pesan penting hari ini..."></textarea>
         </div>
 
         <div class="preview-box" id="psb-preview-text"></div>
@@ -1057,7 +1109,7 @@
           </button>
           <div id="wa-template-editor-box" class="hidden" style="background:var(--bg-cream-soft); padding:13px; border-radius:var(--radius-md); border:1px solid var(--border-pink); margin-top:8px;">
             <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">
-              Variabel tersedia: <strong>{nama}</strong>, <strong>{id}</strong>, dan <strong>{tagihan}</strong>.
+              Variabel tersedia: <strong>{nama}</strong> dan <strong>{id}</strong>. (Tanpa nominal tagihan agar bisa disesuaikan jika ada diskon).
             </div>
             <textarea id="wa-template-textarea" style="min-height:140px; background:var(--bg-white);"></textarea>
             <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
@@ -1264,12 +1316,32 @@
         Ekspor seluruh data ke file JSON atau impor file cadangan lama langsung ke Firebase Firestore agar tidak ada data yang terlewat.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
-        <button type="button" class="btn btn-soft" id="copy-all-recap-btn">📋 Copy Rekap Kas &amp; PSB (Untuk WA / Notes)</button>
-        <button type="button" class="btn btn-primary" id="download-json-btn">⬇️ Download Backup (.json)</button>
+        <button type="button" class="btn btn-soft" id="copy-all-recap-btn">📋 Copy Rekap Kas &amp; PSB (Bulan Aktif)</button>
+        <button type="button" class="btn btn-primary" id="download-json-btn">⬇️ Download Backup Bulan Aktif (.json)</button>
+        <button type="button" class="btn btn-soft" id="migrate-old-data-btn">🔄 Tarik Data Lama ke Desember 2026</button>
         <label class="btn btn-outline" style="cursor:pointer;">
-          ⬆️ Restore / Import Backup (.json) ke Firebase
+          ⬆️ Restore / Import Backup (.json) ke Bulan Aktif
           <input type="file" id="restore-json-input" accept=".json,application/json" class="hidden" />
         </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADD CUSTOM MONTH MODAL -->
+  <div class="modal-backdrop" id="custom-month-modal">
+    <div class="modal-box">
+      <div class="card-header">
+        <div class="card-title">📅 Tambah / Buka Bulan Lainnya</div>
+        <button type="button" class="btn btn-outline btn-sm" id="close-custom-month-btn">✕</button>
+      </div>
+      <p class="card-desc">Pilih bulan dan tahun yang ingin dibuka atau ditambahkan ke daftar periode aktif.</p>
+      <div class="form-group" style="margin-bottom:14px;">
+        <label for="custom-month-input">Pilih Bulan &amp; Tahun</label>
+        <input type="month" id="custom-month-input" />
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px;">
+        <button type="button" class="btn btn-outline btn-sm" id="cancel-custom-month-btn">Batal</button>
+        <button type="button" class="btn btn-primary btn-sm" id="confirm-custom-month-btn">Buka Periode</button>
       </div>
     </div>
   </div>
@@ -1308,6 +1380,8 @@
     import {
       getFirestore,
       doc,
+      getDoc,
+      getDocs,
       setDoc,
       updateDoc,
       deleteDoc,
@@ -1351,16 +1425,15 @@
     const DEFAULT_WA_TEMPLATES = {
       pra_isolir: `Selamat Pagi pelanggan terbaik PROXINET KARIMUN☺️
 
-Berikut kami informasikan tagihan bulanan Anda:
+Berikut kami informasikan pengingat tagihan bulanan Anda:
 👤 Bapak/Ibu: *{nama}*
 🆔 ID Pelanggan: *{id}*
-💰 Tagihan: *{tagihan}*
 
 Mohon lakukan pelunasan sebelum jatuh tempo ya. Pembayaran dapat dilakukan setiap awal bulan antara tanggal 1 - 8 setiap bulannya guna menghindari suspend (isolir internet sementara) otomatis oleh sistem.
 
 Pembayaran bisa tunai langsung di kantor, atau lebih praktis via transfer melalui Aplikasi PROXINET:📲 https://play.google.com/store/apps/details?id=id.erpro.proxinet
 
-Jika sudah bayar, mohon kirimkan bukti transfernya ke nomor ini. Kalau ada pertanyaan atau kendala seputar jaringan, langsung balas pesan ini saja ya.
+Jika sudah bayar, mohon kirimkan bukti transfernya ke nomor ini. Kalau ada pertanyaan atau kendala seputar jaringan (atau info promo/diskon), langsung balas pesan ini saja ya.
 
 Terima kasih banyak atas kerja samanya! 🙏🏼😊`,
       suspend: `Halo Kak *{nama}* (ID: *{id}*), pemberitahuan dari *PROXINET KARIMUN* 🙏🏼
@@ -1437,8 +1510,31 @@ Mohon konfirmasinya ya Kak kalau berencana melakukan pelunasan agar nomor pelang
     let currentUser = null;
     let unsubscribers = [];
 
-    // Local reactive cache fed by Firestore onSnapshot (or local fallback if logged out)
+    function getCurrentMonthKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+    }
+
+    function formatMonthKeyLabel(monthKey) {
+      const [y, m] = String(monthKey || '').split('-');
+      const idx = (Number(m) || 1) - 1;
+      return `${MONTHS_ID[idx] || 'Januari'} ${y || new Date().getFullYear()}`;
+    }
+
+    function generateDefaultMonthKeys() {
+      const now = new Date();
+      const keys = [];
+      for (let offset = -1; offset <= 12; offset++) {
+        const d = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+        keys.push(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`);
+      }
+      return keys;
+    }
+
+    // Local reactive cache fed by Firestore onSnapshot per active month
     let appState = {
+      activeMonth: getCurrentMonthKey(),
+      availableMonths: generateDefaultMonthKeys(),
       phasePreview: 'auto',
       burnoutOnly: false,
       cashTransactions: [],
@@ -1593,62 +1689,31 @@ Mohon konfirmasinya ya Kak kalau berencana melakukan pelunasan agar nomor pelang
 
     function subscribeUserFirestore(uid) {
       detachAllListeners();
-      const todayStr = getTodayISO();
+      const activeMonth = appState.activeMonth || getCurrentMonthKey();
 
-      // 1. Real-time Cash Transactions (users/{uid}/cashTransactions)
-      const cashColRef = collection(db, 'users', uid, 'cashTransactions');
-      const unsubCash = onSnapshot(
-        cashColRef,
-        (snapshot) => {
-          const items = [];
-          snapshot.forEach((docSnap) => {
-            items.push({ id: docSnap.id, ...docSnap.data() });
-          });
-          appState.cashTransactions = items;
-          renderCashTab();
-        },
-        (err) => {
-          console.error('Firestore cashTransactions error:', err);
-          showToast('⚠️ Gagal memuat data kas dari Firebase. Cek koneksi atau Rules Firestore.');
-        }
-      );
-      unsubscribers.push(unsubCash);
-
-      // 2. Real-time Broadcast Queue (users/{uid}/broadcastQueue)
-      const bcColRef = collection(db, 'users', uid, 'broadcastQueue');
-      const unsubBc = onSnapshot(
-        bcColRef,
-        (snapshot) => {
-          const items = [];
-          snapshot.forEach((docSnap) => {
-            items.push({ docId: docSnap.id, ...docSnap.data() });
-          });
-          appState.broadcastQueue = items.sort((a, b) => (a.orderIndex || 0) - (b.orderIndex || 0));
-          renderBroadcastTab();
-        },
-        (err) => {
-          console.error('Firestore broadcastQueue error:', err);
-        }
-      );
-      unsubscribers.push(unsubBc);
-
-      // 3. Real-time Daily Checklist & Summary (users/{uid}/checklists/{dateStr})
-      const checklistDocRef = doc(db, 'users', uid, 'checklists', todayStr);
-      const unsubCheck = onSnapshot(
-        checklistDocRef,
+      // 1. Real-time Monthly Document: users/{uid}/months/{YYYY-MM}
+      const monthDocRef = doc(db, 'users', uid, 'months', activeMonth);
+      const unsubMonth = onSnapshot(
+        monthDocRef,
         (docSnap) => {
           if (docSnap.exists()) {
             const d = docSnap.data();
+            appState.cashTransactions = Array.isArray(d.cashTransactions) ? d.cashTransactions : [];
+            appState.broadcastQueue = Array.isArray(d.broadcastQueue) ? d.broadcastQueue : [];
+            const chk = d.checklistDoc || {};
             appState.checklistDoc = {
-              completedIds: Array.isArray(d.completedIds) ? d.completedIds : [],
-              customTasks: Array.isArray(d.customTasks) ? d.customTasks : [],
-              psbToday: Number(d.psbToday) || 0,
-              psbTotal: Number(d.psbTotal) || 0,
-              dcToday: Number(d.dcToday) || 0,
-              dcMassal: Number(d.dcMassal) || 0,
-              officeNote: d.officeNote || ''
+              completedIds: Array.isArray(chk.completedIds) ? chk.completedIds : [],
+              customTasks: Array.isArray(chk.customTasks) ? chk.customTasks : [],
+              psbToday: Number(chk.psbToday) || 0,
+              psbTotal: Number(chk.psbTotal) || 0,
+              dcToday: Number(chk.dcToday) || 0,
+              dcMassal: Number(chk.dcMassal) || 0,
+              officeNote: chk.officeNote || ''
             };
           } else {
+            // New month starts cleanly at Rp 0 & empty lists
+            appState.cashTransactions = [];
+            appState.broadcastQueue = [];
             appState.checklistDoc = {
               completedIds: [],
               customTasks: [],
@@ -1659,15 +1724,16 @@ Mohon konfirmasinya ya Kak kalau berencana melakukan pelunasan agar nomor pelang
               officeNote: ''
             };
           }
-          renderTodayTab();
+          renderAll();
         },
         (err) => {
-          console.error('Firestore checklist error:', err);
+          console.error('Firestore month doc error:', err);
+          showToast('⚠️ Gagal memuat data bulan ini dari Firebase.');
         }
       );
-      unsubscribers.push(unsubCheck);
+      unsubscribers.push(unsubMonth);
 
-      // 4. Real-time Custom WA Templates (users/{uid}/settings/templates)
+      // 2. Real-time Custom WA Templates (shared across months): users/{uid}/settings/templates
       const tplDocRef = doc(db, 'users', uid, 'settings', 'templates');
       const unsubTpl = onSnapshot(
         tplDocRef,
@@ -1689,6 +1755,97 @@ Mohon konfirmasinya ya Kak kalau berencana melakukan pelunasan agar nomor pelang
         }
       );
       unsubscribers.push(unsubTpl);
+    }
+
+    async function saveActiveMonthPatch(patchObj) {
+      if (!currentUser) return;
+      const monthKey = appState.activeMonth || getCurrentMonthKey();
+      const ref = doc(db, 'users', currentUser.uid, 'months', monthKey);
+      await setDoc(
+        ref,
+        {
+          ...patchObj,
+          updatedAt: Date.now()
+        },
+        { merge: true }
+      );
+    }
+
+    async function migrateLegacyDataToMonth(targetMonthKey = '2026-12') {
+      if (!requireLogin()) return;
+      const uid = currentUser.uid;
+      try {
+        showToast('🔄 Memeriksa data lama di Firebase...');
+        const legacyCashSnap = await getDocs(collection(db, 'users', uid, 'cashTransactions'));
+        const legacyBcSnap = await getDocs(collection(db, 'users', uid, 'broadcastQueue'));
+
+        const cashItems = [];
+        legacyCashSnap.forEach((docSnap) => {
+          cashItems.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        const bcItems = [];
+        legacyBcSnap.forEach((docSnap) => {
+          bcItems.push({ docId: docSnap.id, ...docSnap.data() });
+        });
+
+        if (cashItems.length === 0 && bcItems.length === 0) {
+          showToast('Tidak ditemukan data lama di root Firestore.');
+          return;
+        }
+
+        const targetRef = doc(db, 'users', uid, 'months', targetMonthKey);
+        await setDoc(
+          targetRef,
+          {
+            cashTransactions: cashItems,
+            broadcastQueue: bcItems,
+            migratedAt: Date.now(),
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        );
+
+        if (!appState.availableMonths.includes(targetMonthKey)) {
+          appState.availableMonths.push(targetMonthKey);
+          appState.availableMonths.sort();
+        }
+        appState.activeMonth = targetMonthKey;
+        renderMonthSelector();
+        subscribeUserFirestore(uid);
+        showToast(`✓ Berhasil menarik ${cashItems.length} transaksi & ${bcItems.length} antrean WA ke ${formatMonthKeyLabel(targetMonthKey)}!`);
+      } catch (err) {
+        console.error('Migration error:', err);
+        showToast('⚠️ Gagal menarik data lama dari Firebase.');
+      }
+    }
+
+    function renderMonthSelector() {
+      const sel = document.getElementById('month-period-selector');
+      if (!sel) return;
+      const sorted = Array.from(new Set(appState.availableMonths)).sort();
+      sel.innerHTML = sorted
+        .map((key) => `<option value="${key}">${escapeHtml(formatMonthKeyLabel(key))}</option>`)
+        .join('');
+      sel.value = appState.activeMonth;
+      document.getElementById('period-badge-text').textContent = formatMonthKeyLabel(appState.activeMonth);
+    }
+
+    function switchActiveMonth(newMonthKey) {
+      if (!newMonthKey || newMonthKey === appState.activeMonth) return;
+      if (!appState.availableMonths.includes(newMonthKey)) {
+        appState.availableMonths.push(newMonthKey);
+      }
+      appState.activeMonth = newMonthKey;
+      renderMonthSelector();
+      if (currentUser) {
+        subscribeUserFirestore(currentUser.uid);
+      } else {
+        appState.cashTransactions = [];
+        appState.broadcastQueue = [];
+        renderAll();
+      }
+      showToast(`📅 Menampilkan data periode ${formatMonthKeyLabel(newMonthKey)}`);
     }
 
     onAuthStateChanged(auth, (user) => {
@@ -1772,16 +1929,7 @@ Update Tanggal ${day} ${monthUpper} ${year}
 
     async function saveChecklistDocToFirestore() {
       if (!currentUser) return;
-      const todayStr = getTodayISO();
-      const ref = doc(db, 'users', currentUser.uid, 'checklists', todayStr);
-      await setDoc(
-        ref,
-        {
-          ...appState.checklistDoc,
-          updatedAt: Date.now()
-        },
-        { merge: true }
-      );
+      await saveActiveMonthPatch({ checklistDoc: appState.checklistDoc });
     }
 
     function renderTodayTab() {
@@ -1912,13 +2060,11 @@ Update Tanggal ${day} ${monthUpper} ${year}
     }
 
     function buildBroadcastMessage(cust) {
-      const billFormatted = `Rp ${(Number(cust.amount) || 0).toLocaleString('id-ID')}`;
       const tplKey = appState.waTemplateSelected || 'pra_isolir';
       const rawTpl = appState.templates[tplKey] || DEFAULT_WA_TEMPLATES[tplKey] || DEFAULT_WA_TEMPLATES.pra_isolir;
       return rawTpl
         .replace(/\{nama\}/gi, String(cust.name || '').trim())
-        .replace(/\{id\}/gi, String(cust.customerId || '-').trim())
-        .replace(/\{tagihan\}/gi, billFormatted);
+        .replace(/\{id\}/gi, String(cust.customerId || '-').trim());
     }
 
     function renderBroadcastTab() {
@@ -2034,36 +2180,36 @@ Update Tanggal ${day} ${monthUpper} ${year}
 
     async function updateBroadcastItemStatus(docId, newStatus) {
       if (!currentUser) return;
-      const ref = doc(db, 'users', currentUser.uid, 'broadcastQueue', docId);
-      await updateDoc(ref, {
-        status: newStatus,
-        sentDate: newStatus === 'sent' ? getTodayISO() : '',
-        updatedAt: Date.now()
-      });
+      appState.broadcastQueue = appState.broadcastQueue.map((item) =>
+        item.docId === docId
+          ? {
+              ...item,
+              status: newStatus,
+              sentDate: newStatus === 'sent' ? getTodayISO() : '',
+              updatedAt: Date.now()
+            }
+          : item
+      );
+      renderBroadcastTab();
+      await saveActiveMonthPatch({ broadcastQueue: appState.broadcastQueue });
     }
 
     async function saveBatchBroadcastQueue(items) {
       if (!requireLogin()) return;
-      const CHUNK_SIZE = 400;
-      for (let i = 0; i < items.length; i += CHUNK_SIZE) {
-        const chunk = items.slice(i, i + CHUNK_SIZE);
-        const batch = writeBatch(db);
-        chunk.forEach((item, idx) => {
-          const docId = item.docId || `bc_${Date.now()}_${i + idx}`;
-          const ref = doc(db, 'users', currentUser.uid, 'broadcastQueue', docId);
-          batch.set(ref, {
-            name: item.name,
-            customerId: item.customerId || '-',
-            amount: Number(item.amount) || 0,
-            phone: item.phone || '',
-            status: item.status || 'pending',
-            sentDate: item.sentDate || '',
-            orderIndex: i + idx,
-            createdAt: Date.now()
-          });
-        });
-        await batch.commit();
-      }
+      const newEntries = items.map((item, idx) => ({
+        docId: item.docId || `bc_${Date.now()}_${idx}`,
+        name: item.name,
+        customerId: item.customerId || '-',
+        amount: Number(item.amount) || 0,
+        phone: item.phone || '',
+        status: item.status || 'pending',
+        sentDate: item.sentDate || '',
+        orderIndex: appState.broadcastQueue.length + idx,
+        createdAt: Date.now()
+      }));
+      appState.broadcastQueue = [...appState.broadcastQueue, ...newEntries];
+      renderBroadcastTab();
+      await saveActiveMonthPatch({ broadcastQueue: appState.broadcastQueue });
     }
 
     // =====================================================================
@@ -2247,8 +2393,11 @@ Update: ${formatDateTimeID(null, now.getTime())}
           if (!requireLogin()) return;
           const id = btn.dataset.cashStatus;
           const nextStatus = btn.dataset.nextStatus;
-          const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', id);
-          await updateDoc(ref, { status: nextStatus, updatedAt: Date.now() });
+          appState.cashTransactions = appState.cashTransactions.map((tx) =>
+            tx.id === id ? { ...tx, status: nextStatus, updatedAt: Date.now() } : tx
+          );
+          renderCashTab();
+          await saveActiveMonthPatch({ cashTransactions: appState.cashTransactions });
           showToast('✓ Status transaksi kas diperbarui!');
         };
       });
@@ -2278,10 +2427,11 @@ Update: ${formatDateTimeID(null, now.getTime())}
           const entry = appState.cashTransactions.find((x) => x.id === id);
           showConfirmDialog(
             'Hapus Transaksi Kas?',
-            `Transaksi "${entry?.person || ''}" (${formatRupiah(entry?.amount || 0)}) akan dihapus permanen dari Firebase.`,
+            `Transaksi "${entry?.person || ''}" (${formatRupiah(entry?.amount || 0)}) akan dihapus permanen dari bulan ${formatMonthKeyLabel(appState.activeMonth)}.`,
             async () => {
-              const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', id);
-              await deleteDoc(ref);
+              appState.cashTransactions = appState.cashTransactions.filter((tx) => tx.id !== id);
+              renderCashTab();
+              await saveActiveMonthPatch({ cashTransactions: appState.cashTransactions });
               showToast('Transaksi kas dihapus.');
             }
           );
@@ -2354,33 +2504,21 @@ Update: ${formatDateTimeID(null, now.getTime())}
         : [];
       const normalizedCash = rawCash.map((item, idx) => normalizeImportedCashItem(item, idx)).filter((x) => x.amount > 0);
 
-      for (let i = 0; i < normalizedCash.length; i += 400) {
-        const batch = writeBatch(db);
-        normalizedCash.slice(i, i + 400).forEach((tx) => {
-          const ref = doc(db, 'users', uid, 'cashTransactions', tx.id);
-          batch.set(ref, tx);
-        });
-        await batch.commit();
-      }
-
       // 2. Extract broadcast queue from both schemas
       const rawQueue = Array.isArray(root?.broadcastQueue)
         ? root.broadcastQueue
         : Array.isArray(root?.wa?.queue)
         ? root.wa.queue
         : [];
-      if (rawQueue.length > 0) {
-        const mappedQueue = rawQueue.map((q, idx) => ({
-          docId: q.docId || `bc_imp_${Date.now()}_${idx}`,
-          name: String(q.name || '').trim(),
-          customerId: String(q.customerId || q.id || '-').trim(),
-          amount: Number(q.amount ?? q.bill) || 0,
-          phone: normalizePhoneID(q.phone),
-          status: q.status === 'sent' || q.sent === true ? 'sent' : 'pending',
-          sentDate: q.sentDate || (q.sent ? getTodayISO() : '')
-        }));
-        await saveBatchBroadcastQueue(mappedQueue);
-      }
+      const mappedQueue = rawQueue.map((q, idx) => ({
+        docId: q.docId || `bc_imp_${Date.now()}_${idx}`,
+        name: String(q.name || '').trim(),
+        customerId: String(q.customerId || q.id || '-').trim(),
+        amount: Number(q.amount ?? q.bill) || 0,
+        phone: normalizePhoneID(q.phone),
+        status: q.status === 'sent' || q.sent === true ? 'sent' : 'pending',
+        sentDate: q.sentDate || (q.sent ? getTodayISO() : '')
+      }));
 
       // 3. Extract custom templates if present
       const customTpl = root?.templates || root?.wa?.customTemplates;
@@ -2399,9 +2537,10 @@ Update: ${formatDateTimeID(null, now.getTime())}
       }
 
       // 4. Extract PSB & checklist summary if present
+      let checklistToSave = appState.checklistDoc;
       if (root?.psb || root?.checklistDoc) {
         const src = root.checklistDoc || root.psb;
-        appState.checklistDoc = {
+        checklistToSave = {
           ...appState.checklistDoc,
           psbToday: Number(src.psbToday ?? src.todayCount) || 0,
           psbTotal: Number(src.psbTotal ?? src.monthTotal) || 0,
@@ -2409,22 +2548,67 @@ Update: ${formatDateTimeID(null, now.getTime())}
           dcMassal: Number(src.dcMassal) || 0,
           officeNote: src.officeNote || ''
         };
-        await saveChecklistDocToFirestore();
       }
 
-      showToast(`✓ Import berhasil! ${normalizedCash.length} transaksi kas tersimpan ke Firebase.`);
+      appState.cashTransactions = normalizedCash;
+      appState.broadcastQueue = mappedQueue;
+      appState.checklistDoc = checklistToSave;
+      await saveActiveMonthPatch({
+        cashTransactions: normalizedCash,
+        broadcastQueue: mappedQueue,
+        checklistDoc: checklistToSave
+      });
+      renderAll();
+
+      showToast(`✓ Import berhasil ke ${formatMonthKeyLabel(appState.activeMonth)}! (${normalizedCash.length} transaksi kas)`);
     }
 
     // =====================================================================
     // 8. EVENT BINDINGS & INIT
     // =====================================================================
     function renderAll() {
+      renderMonthSelector();
       renderTodayTab();
       renderBroadcastTab();
       renderCashTab();
     }
 
     function bindEvents() {
+      // Month Period Selector & Custom Month Modal
+      document.getElementById('month-period-selector').onchange = (e) => {
+        switchActiveMonth(e.target.value);
+      };
+
+      document.getElementById('add-custom-month-btn').onclick = () => {
+        document.getElementById('custom-month-input').value = appState.activeMonth;
+        document.getElementById('custom-month-modal').classList.add('open');
+      };
+
+      const closeCustomMonthModal = () => {
+        document.getElementById('custom-month-modal').classList.remove('open');
+      };
+      document.getElementById('close-custom-month-btn').onclick = closeCustomMonthModal;
+      document.getElementById('cancel-custom-month-btn').onclick = closeCustomMonthModal;
+      document.getElementById('confirm-custom-month-btn').onclick = () => {
+        const val = document.getElementById('custom-month-input').value;
+        if (!val) return;
+        closeCustomMonthModal();
+        switchActiveMonth(val);
+      };
+
+      document.getElementById('migrate-old-data-btn').onclick = () => {
+        document.getElementById('backup-modal').classList.remove('open');
+        migrateLegacyDataToMonth('2026-12');
+      };
+
+      document.getElementById('load-default-tasks-btn').onclick = async () => {
+        if (!requireLogin()) return;
+        appState.checklistDoc.completedIds = [];
+        renderTodayTab();
+        await saveChecklistDocToFirestore();
+        showToast('↻ Template tugas harian dimuat ulang!');
+      };
+
       // Firebase Auth Login & Logout
       document.getElementById('firebase-login-btn').onclick = async () => {
         try {
@@ -2683,16 +2867,11 @@ Update: ${formatDateTimeID(null, now.getTime())}
         if (appState.broadcastQueue.length === 0) return;
         showConfirmDialog(
           'Kosongkan Antrean Broadcast?',
-          `Seluruh ${appState.broadcastQueue.length} data pelanggan di antrean saat ini akan dihapus dari Firebase.`,
+          `Seluruh ${appState.broadcastQueue.length} data pelanggan di antrean bulan ${formatMonthKeyLabel(appState.activeMonth)} akan dihapus.`,
           async () => {
-            const list = [...appState.broadcastQueue];
-            for (let i = 0; i < list.length; i += 400) {
-              const batch = writeBatch(db);
-              list.slice(i, i + 400).forEach((item) => {
-                batch.delete(doc(db, 'users', currentUser.uid, 'broadcastQueue', item.docId));
-              });
-              await batch.commit();
-            }
+            appState.broadcastQueue = [];
+            renderBroadcastTab();
+            await saveActiveMonthPatch({ broadcastQueue: [] });
             showToast('Antrean broadcast dikosongkan.');
           }
         );
@@ -2757,25 +2936,28 @@ Update: ${formatDateTimeID(null, now.getTime())}
 
         const ts = new Date(dateTime).getTime() || Date.now();
         const docId = editId || `tx_${Date.now()}`;
-        const ref = doc(db, 'users', currentUser.uid, 'cashTransactions', docId);
+        const txPayload = {
+          id: docId,
+          flow,
+          category,
+          status,
+          person,
+          amount,
+          dateTime,
+          note,
+          timestamp: ts,
+          updatedAt: Date.now()
+        };
 
-        await setDoc(
-          ref,
-          {
-            flow,
-            category,
-            status,
-            person,
-            amount,
-            dateTime,
-            note,
-            timestamp: ts,
-            updatedAt: Date.now()
-          },
-          { merge: true }
-        );
+        if (editId) {
+          appState.cashTransactions = appState.cashTransactions.map((x) => (x.id === editId ? txPayload : x));
+        } else {
+          appState.cashTransactions = [txPayload, ...appState.cashTransactions];
+        }
+        renderCashTab();
+        await saveActiveMonthPatch({ cashTransactions: appState.cashTransactions });
 
-        showToast(editId ? '✓ Transaksi kas diperbarui di Firebase!' : '🔥 Transaksi kas tersimpan real-time!');
+        showToast(editId ? '✓ Transaksi kas diperbarui!' : `🔥 Tersimpan di ${formatMonthKeyLabel(appState.activeMonth)}!`);
         e.target.reset();
         document.getElementById('cash-edit-id').value = '';
         document.getElementById('cash-datetime').value = getNowDateTimeLocal();
@@ -2828,7 +3010,8 @@ Update: ${formatDateTimeID(null, now.getTime())}
 
       document.getElementById('download-json-btn').onclick = () => {
         const exportObj = {
-          app: 'PROXINET Daily (Firebase)',
+          app: 'PROXINET Daily (Firebase Monthly)',
+          month: appState.activeMonth,
           exportedAt: new Date().toISOString(),
           cashTransactions: appState.cashTransactions,
           broadcastQueue: appState.broadcastQueue,
@@ -2839,12 +3022,12 @@ Update: ${formatDateTimeID(null, now.getTime())}
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `proxinet-daily-firebase-${getTodayISO()}.json`;
+        a.download = `proxinet-daily-${appState.activeMonth}.json`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('⬇️ File backup (.json) berhasil diunduh!');
+        showToast(`⬇️ File backup ${formatMonthKeyLabel(appState.activeMonth)} berhasil diunduh!`);
       };
 
       document.getElementById('restore-json-input').onchange = (e) => {
